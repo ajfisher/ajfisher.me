@@ -34,25 +34,26 @@ const seo = {
   </Fragment>
 
   <section class="content" aria-labelledby="talk-slides">
-    <h2 id="talk-slides">Talk slides</h2>
+    <h3 id="talk-slides">Talk slides</h3>
     <p><a href={slidesUrl}>Open the slides full screen</a> ·
       <a href="#resources">Jump to resources</a></p>
-    <iframe class="slides" title="Can't stop, won't stop talk slides"
-      src={`${slidesUrl}embed/`} width="1280" height="720" loading="lazy"
-      allowfullscreen></iframe>
+    <p class="mediacontainer">
+      <iframe title="Can't stop, won't stop talk slides"
+        src={`${slidesUrl}embed/`} loading="lazy" allowfullscreen></iframe>
+    </p>
     <p>Slides made with <a href="https://github.com/ajfisher/presso">Presso</a> ·
       <a href={conferenceUrl}>AI Engineer Sydney 2026 session</a></p>
   </section>
 
   <section class="content" aria-labelledby="resources">
-    <h2 id="resources">Resources</h2>
+    <h3 id="resources">Resources</h3>
 
     <p><a href={checklistUrl} download>Agent verification checklist (PDF)</a>.
       Pick one thing you usually check yourself and try handing it over. Use
       the sheet to try the new check alongside your usual review and work out
       when the agent should stop and ask you.</p>
 
-    <h3>Checks and code review</h3>
+    <h4>Checks and code review</h4>
     <ul>
       <li><a
         href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging"
@@ -77,7 +78,7 @@ const seo = {
         It gives the next person or agent somewhere to look.</li>
     </ul>
 
-    <h3>Running longer loops</h3>
+    <h4>Running longer loops</h4>
     <ul>
       <li><a href="https://ghuntley.com/loop/">Everything is a Ralph loop</a>.
         Geoffrey Huntley explains how to give an agent a task and let it have
@@ -109,12 +110,19 @@ const seo = {
         on the same task with the same checks.</li>
     </ul>
 
-    <h3 id="wayline">Wayline</h3>
+    <h4 id="wayline">Wayline</h4>
     <p>When I come back to a stack of PRs, I want to see what changed, how it
-      was checked and which decisions still need me. That’s what I’m building
-      Wayline for. I’ll add the project link here when it’s public.</p>
+      was checked and which decisions still need me. <a
+        href="https://github.com/ajfisher/wayline">Wayline</a> is my experiment
+      in making that review easier.</p>
+    <p>The current tool runs locally and gives you a read-only overview of
+      one PR. It points to files to read first, shows which checks and reviews
+      apply to the commit you’re looking at, and flags what it couldn’t
+      confirm. In one of the <a
+        href="https://github.com/ajfisher/wayline/blob/main/docs/implementation/m1c-reviews.md#live-wayline-examples"
+        >worked examples</a>, test fixtures make up 94% of the lines added.</p>
 
-    <h3>Worked examples from public 3FC project</h3>
+    <h4>Worked examples from public 3FC project</h4>
     <ul>
       <li><a href={`${examplesUrl}pull/238`}>Testing a faster 3FC home page</a>.
         Start with the table of checks. It shows how the data update picked
@@ -150,26 +158,3 @@ const seo = {
     <PostData {...data} />
   </Fragment>
 </BaseLayout>
-
-<style>
-  section h2 {
-    font-size: 3rem;
-  }
-
-  section h3 {
-    margin-top: calc(0.75 * var(--gutter));
-    font-size: 2.4rem;
-  }
-
-  section li + li {
-    margin-top: 0.55em;
-  }
-
-  .slides {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border: 0;
-  }
-</style>
