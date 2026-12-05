@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import PostAttribution from '../components/PostAttribution.astro';
+import PostData from '../components/PostData.astro';
+import featureimage from '../../../content/img/posts/presentations/aiesyd26/workbench-handoff.webp';
+
+const title = "Can't stop, won't stop: AI Engineer Sydney 2026 Resources";
+const slug = 'aiesyd26/';
+const date = '2026-12-07';
+const excerpt = "Slides, references and resources for Can't Stop, Won't Stop "
+  + 'talk delivered at AI Engineer Sydney, 2026';
+const slidesUrl = 'https://aiesyd26.ajf.io/';
+const checklistUrl = '/assets/aiesyd26/verification-checklist.pdf';
+const conferenceUrl = 'https://webdirections.org/ai-engineer/speakers/aj-fisher/';
+const examplesUrl = 'https://github.com/ajfisher/3fc/';
+const examplesSourceUrl = `${examplesUrl}blob/main/`;
+const tags = ['ai', 'agents', 'development', 'presentation']
+  .map(name => ({ name, slug: name }));
+
+const data = { title, date, excerpt, featureimage, tags, uri: slug };
+
+const seo = {
+  title,
+  description: 'Slides, a downloadable verification checklist, worked '
+    + 'examples and further reading from AJ Fisher’s AI Engineer Sydney talk.',
+  image: featureimage,
+  type: 'article',
+};
+---
+<BaseLayout title={title} slug={slug} seo={seo}>
+  <Fragment slot="header">
+    <Header {...data} />
+  </Fragment>
+
+  <section class="content" aria-labelledby="talk-slides">
+    <h2 id="talk-slides">Talk slides</h2>
+    <p><a href={slidesUrl}>Open the slides full screen</a> ·
+      <a href="#resources">Jump to resources</a></p>
+    <iframe class="slides" title="Can't stop, won't stop talk slides"
+      src={`${slidesUrl}embed/`} width="1280" height="720" loading="lazy"
+      allowfullscreen></iframe>
+    <p>Slides made with <a href="https://github.com/ajfisher/presso">Presso</a> ·
+      <a href={conferenceUrl}>AI Engineer Sydney 2026 session</a></p>
+  </section>
+
+  <section class="content" aria-labelledby="resources">
+    <h2 id="resources">Resources</h2>
+
+    <p><a href={checklistUrl} download>Agent verification checklist (PDF)</a>.
+      Pick one thing you usually check yourself and try handing it over. Use
+      the sheet to try the new check alongside your usual review and work out
+      when the agent should stop and ask you.</p>
+
+    <h3>Checks and code review</h3>
+    <ul>
+      <li><a
+        href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging"
+        >Required status checks</a>. Set GitHub to wait for checks to pass on
+        the latest commit before someone can merge a PR.</li>
+      <li><a href="https://claude.com/resources/articles/introducing-claude-ship"
+        >Claude Ship</a>. See how Anthropic puts PR review, fixes and approval
+        rules into one workflow.</li>
+      <li><a
+        href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+        >Demystifying evals for AI agents</a>. Anthropic shows how to use a
+        script, another model or a person to check an agent’s work, and how to
+        turn a mistake into a test you can run again.</li>
+      <li><a href="https://www.sei.cmu.edu/library/assurance-cases-overview/"
+        >Assurance cases</a>. Carnegie Mellon’s introduction to making a case
+        that a system is safe. It’s useful for thinking through what your tests
+        show and what someone still needs to check.</li>
+      <li><a
+        href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+        >Documenting Architecture Decisions</a>. Michael Nygard’s short format
+        for writing down what the team decided, why and what follows from it.
+        It gives the next person or agent somewhere to look.</li>
+    </ul>
+
+    <h3>Running longer loops</h3>
+    <ul>
+      <li><a href="https://ghuntley.com/loop/">Everything is a Ralph loop</a>.
+        Geoffrey Huntley explains how to give an agent a task and let it have
+        another go when it gets feedback.</li>
+      <li><a href="https://yegge.ai/essays/welcome-to-gas-town/">Welcome to Gas
+        Town</a>. Steve Yegge explains how he gives work to several coding
+        agents and keeps track of it across sessions.</li>
+      <li><a href="https://yegge.ai/essays/the-shape-of-things-to-come/">The
+        Continuous Thunderdome</a>. Yegge describes how he divided up work in
+        Wheelhouse, the setup he built for Wyvern, and what happened when his
+        agents produced changes faster than his merge queue could handle.</li>
+      <li><a href="https://mitchellh.com/writing/my-ai-adoption-journey">My AI
+        Adoption Journey</a>. Mitchell Hashimoto shows how a mistake the agent
+        keeps making can become a check the next agent can run itself.</li>
+      <li><a
+        href="https://www.anthropic.com/research/harness-design-long-running-apps"
+        >Harness design for long-running application development</a>. See
+        what a separate agent found when it tried using the app Anthropic’s
+        coding agent had built.</li>
+      <li><a href="https://openai.com/index/harness-engineering/">Harness
+        engineering</a>. See how OpenAI gives coding agents logs and checks
+        they can use to spot problems and fix them on their own.</li>
+      <li><a
+        href="https://every.to/chain-of-thought/compound-engineering-how-every-codes-with-agents"
+        >Compound Engineering</a>. Write down what the team learned
+        from a change so the next agent can use it.</li>
+      <li><a href="/aieng26/">Fail fast, fix faster</a>. The benchmark from
+        my Melbourne talk. The code and timings show how different models did
+        on the same task with the same checks.</li>
+    </ul>
+
+    <h3 id="wayline">Wayline</h3>
+    <p>When I come back to a stack of PRs, I want to see what changed, how it
+      was checked and which decisions still need me. That’s what I’m building
+      Wayline for. I’ll add the project link here when it’s public.</p>
+
+    <h3>Worked examples from public 3FC project</h3>
+    <ul>
+      <li><a href={`${examplesUrl}pull/238`}>Testing a faster 3FC home page</a>.
+        Start with the table of checks. It shows how the data update picked
+        up after an interruption, how I checked that the same leagues still
+        appeared and how fast the new page loaded on the test site. The
+        rollback section shows how to switch back.</li>
+      <li><a
+        href={`${examplesSourceUrl}.github/pull_request_template.md`}>3FC pull
+        request template</a>. See what an agent has to write down before
+        looking at a PR. The companion <a
+        href={`${examplesSourceUrl}docs/architecture/invariants.md`}>system
+        rules</a> say what needs to keep working and how to check it.</li>
+      <li><a href={`${examplesSourceUrl}docs/review-process.md`}>3FC review
+        process</a>. I ask for more checks when a change affects things like
+        who can access data. The <a
+        href={`${examplesSourceUrl}.github/workflows/review-gate.yml`}>GitHub
+        Actions workflow</a> shows how the repo enforces those rules.</li>
+      <li><a href={`${examplesSourceUrl}docs/design/stack-acceptance.md`}>3FC
+        stack acceptance map</a>. See how I kept track of what each PR delivered,
+        which checks had passed and what still needed a look.</li>
+    </ul>
+
+    <h3>Where to next?</h3>
+
+    <p>The <a href="/">home page</a> will give you featured articles and recent
+      posts.</p>
+    <p>You can also check out <a href="/blog/">the full list of articles</a>
+      that have ever been published.</p>
+  </section>
+
+  <PostAttribution {...data} />
+  <Fragment slot="postdata">
+    <PostData {...data} />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  section h2 {
+    font-size: 3rem;
+  }
+
+  section h3 {
+    margin-top: calc(0.75 * var(--gutter));
+    font-size: 2.4rem;
+  }
+
+  section li + li {
+    margin-top: 0.55em;
+  }
+
+  .slides {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+</style>
