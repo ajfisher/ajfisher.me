@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import PostAttribution from '../components/PostAttribution.astro';
+import PostData from '../components/PostData.astro';
+import featureimage from '../../../content/img/posts/presentations/ai2investor26/software-cost-curves.webp';
+
+const title = 'The application opportunity';
+const slug = 'ai2investor26/';
+const date = '2026-12-11';
+const excerpt = 'What becomes worth building when AI makes software cheaper? '
+  + 'And where does the value go once that software is doing the work?';
+const slidesUrl = 'https://ai2investor26.ajf.io/';
+const eventUrl = 'https://noops.au/ai-investor';
+const tags = ['ai', 'business', 'economics', 'presentation']
+  .map(name => ({ name, slug: name }));
+
+const data = { title, date, excerpt, featureimage, tags, uri: slug };
+
+const seo = {
+  title: `${title} | AI² Investor 2026`,
+  description: 'Slides and resources from AJ Fisher’s AI² Investor briefing '
+    + 'on what AI makes economical to build, how it changes work and who '
+    + 'captures the gains.',
+  image: featureimage,
+  type: 'article',
+};
+---
+<BaseLayout title={title} slug={slug} seo={seo}>
+  <Fragment slot="header">
+    <Header {...data} />
+  </Fragment>
+
+  <section class="content" aria-labelledby="talk-slides">
+    <h2 id="talk-slides">Talk slides</h2>
+    <p>AI² Investor · The Mint, Sydney · <a href={eventUrl}>NOOPS programme</a></p>
+    <p><a href={slidesUrl}>Open the slides full screen</a> ·
+      <a href="#resources">Jump to resources</a></p>
+    <p class="mediacontainer">
+      <iframe title="The application opportunity, AI² Investor talk slides"
+        src={`${slidesUrl}embed/`} loading="lazy" allowfullscreen></iframe>
+    </p>
+    <p>Slides made with <a href="https://github.com/ajfisher/presso">Presso</a>.</p>
+  </section>
+
+  <section class="content" aria-labelledby="about-the-talk">
+    <h2 id="about-the-talk">About the talk</h2>
+    <p>Take a business that makes and sells a product. Someone has to decide
+      what to make, how much and when. They pull together sales, stock levels,
+      supplier lead times and production capacity. AI can make it economical
+      to build a tool for that one planner. It can also do some of the work
+      inside the tool, like reading a supplier’s message about a delay and
+      preparing an update for the planner to review.</p>
+    <p>One person might use the application, but their decisions affect how
+      much cash the business ties up in stock and what it can promise its
+      customers. If a change to the plan reaches production and sales sooner,
+      both teams can act sooner. Shortening the whole product cycle gives the
+      business more chances to learn what customers want and act on it.</p>
+    <p>The opportunity is in businesses that can make these improvements
+      repeatedly and keep some of the value they create as competitors get
+      access to the same tools.</p>
+
+    <h3>Questions for investors and operators</h3>
+    <ul>
+      <li>What becomes worth building once you count the cost of running and
+        checking the application? Who can you now afford to serve?</li>
+      <li>Where does the work wait today? What would change in cycle time,
+        working capital or outcomes for customers?</li>
+      <li>How much of the gain does the business keep after paying its
+        suppliers and responding to competition?</li>
+      <li>When the next model arrives, what can the business do better? What
+        would a competitor still have to learn for themselves?</li>
+    </ul>
+  </section>
+
+  <section class="content" aria-labelledby="resources">
+    <h2 id="resources">Resources</h2>
+
+    <h3>Examples from the talk</h3>
+    <ul>
+      <li>Lightspeed reported that Fin resolved 45–65% of its support volume
+        across workspaces. <a
+          href="https://www.intercom.com/blog/lightspeed-pioneer-innovator-spotlight"
+          >Intercom’s 2024 interview with Lightspeed</a>.</li>
+      <li>In December 2026, Fin listed US$0.99 per billable outcome for text
+        support. Its pricing page explains which resolutions and handoffs
+        count. <a
+          href="https://fin.ai/pricing">Fin pricing</a>.</li>
+      <li>Stile Education’s science writers started building lesson
+        interactives with AI while engineers reviewed and shipped them. Ben
+        Taylor describes how Stile went from shipping two in 2024 to 50 in
+        2025. <a
+          href="https://webdirections.org/ai-engineer-melbourne-26/speakers/ben-taylor.php"
+          >Engineering without reading code</a>.</li>
+    </ul>
+
+    <h3>Research and further reading</h3>
+    <ul>
+      <li>Wilbur Chen, Bullipe R. Chintha and Suraj Srinivasan study how AI
+        exposure relates to valuation and profitability. Table 9 is the source
+        for the slide on adjusted return on assets. <a
+          href="https://www.hbs.edu/ris/Publication%20Files/26-083_0b8cd8b2-87af-418e-8ee6-b2f55d1c6b1d.pdf#page=48"
+          >Generative AI and Market Expectations of Superstar Firms (PDF)</a>.</li>
+      <li>Erik Brynjolfsson, Danielle Li and Lindsey Raymond study what happens
+        when a support team gets an AI assistant, and how the results vary
+        with worker experience. <a href="https://doi.org/10.1093/qje/qjae044"
+          >Generative AI at Work</a>.</li>
+      <li>I wrote about the gap between what existing models can do and the
+        economic value organisations realise when they put those models to
+        work. <a href="/2026/07/14/ai-deployment-gap-economic-value/"
+          >What happens if this is as good as it gets for AI?</a></li>
+    </ul>
+  </section>
+
+  <PostAttribution {...data} />
+  <Fragment slot="postdata">
+    <PostData {...data} />
+  </Fragment>
+</BaseLayout>
