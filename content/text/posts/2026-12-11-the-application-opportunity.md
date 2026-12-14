@@ -6,12 +6,12 @@ slug: the-application-opportunity
 title: "The application opportunity"
 tags: ai, business, economics, strategy, presentation
 excerpt: >
-  When does it make sense to build software for just one person? And if your
+  When does building software for one person make sense? If your
   competitors can do the same thing, how much of the benefit do you get to keep?
   Transcript and slides from my AI² Investor talk in Sydney.
 twitter_excerpt: >
-  One person uses the software. Their decisions affect every item in stock. Who
-  gets to keep the value? Slides and transcript from AI² Investor.
+  One person uses an application & their decisions affect every item in stock
+  Who keeps the value? Slides and transcript from AI² Investor.
 featureimage: ../../img/posts/presentations/ai2investor26/planning-desk.webp
 imageby: ajfisher - ChatGPT Images
 listimage: ../../img/posts/presentations/ai2investor26/paper-factory.webp
@@ -133,15 +133,15 @@ A team's got a particular problem, and the software they have doesn't deal
 with it properly. In many cases, they may not have any software to deal with
 it at all. So they need an application.
 
-![A planner combines demand, stock, supplier lead times and production capacity
-in spreadsheets, conversations and Teams chats.](../../img/posts/presentations/ai2investor26/planning-by-hand.webp)
-*What do we make, how much and when?*
-
 Take a business that makes and sells a product.
 
 Someone's got to decide what to make, how much to make and when to make it.
 
 They're joining up demand, stock, supplier lead times and production capacity.
+
+![A planner combines demand, stock, supplier lead times and production capacity
+in spreadsheets, conversations and Teams chats.](../../img/posts/presentations/ai2investor26/planning-by-hand.webp)
+*What do we make, how much and when?*
 
 The information is probably resident in a whole bunch of systems already. But
 a lot of the joining up happens in spreadsheets, in someone's head, in
@@ -299,7 +299,7 @@ A shorter product cycle means we get into market much faster. We can find out
 sooner whether the thing that we made was actually wanted. We can use that
 result to inform and change the next product or the next delivery cycle.
 
-### More shots at goal
+### More cycles means more learning
 
 ![In the same time one business gets three rounds of customer feedback, another
 with a shorter product cycle gets five.](../../img/posts/presentations/ai2investor26/more-shots.webp)
@@ -366,8 +366,6 @@ Now, if competitors can make the same improvements just as quickly,
 competition can pass much of those savings on to customers. So a useful
 application can create tons of value, but it doesn't mean the business gets to
 keep hold of it.
-
-> What can't be copied?
 
 So we need to understand what lets this business get a result that its
 competitors can't easily reproduce.
@@ -445,7 +443,7 @@ That's what I want to leave you with.
 
 > AI expands what a business can do economically.
 >
-> Who can do it **repeatedly**, and **keep the value**?
+> Who can do it repeatedly, and keep the value?
 
 ### Get in touch
 
