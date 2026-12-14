@@ -51,7 +51,7 @@ The problem is everything they don't know. Why does your system exist? What's
 already been decided? What needs to stay consistent? Where does their
 authority begin and end?
 
-Our engineering environments are inherently social.
+> Our engineering environments are inherently social.
 
 In a human team, most of that lives in our relationships and our shared
 history, alongside what we've written down over the life of the product.
@@ -63,14 +63,14 @@ So that's what I want to talk about today. How do our systems, processes and
 people all need to change so we can trust agents to work for extended periods
 of time?
 
-### Phase 0 – The ordinary loop
-
-![A person sets the goal and assesses the result. Failed tests send the agent
-back to its build step.](../../img/posts/presentations/aiesyd26/phase-0.webp)
-*The loop most of us start with.*
+### The tests pass. Did we build the right thing?
 
 Let's start with the development loop that everyone knows. This is your basic
 [Ralph loop](https://ghuntley.com/loop/).
+
+![In phase 0 a person sets the goal and assesses the result. Failed tests send
+the agent back to its build step.](../../img/posts/presentations/aiesyd26/phase-0.webp)
+*The loop most of us start with.*
 
 The human supplies the intent. The agent goes away and builds. Tests and CI
 provide backpressure when things fail so the agent can repair them. At the
@@ -96,15 +96,15 @@ it](/2026/06/13/fail-fast-fix-faster/).
 So the obvious next thing is to throw a little constructive sand in the gears.
 We add some independent review into the feedback loop.
 
-### Phase 1 – Add independent critique
-
-![An independent reviewer feeds findings back to the coding agent alongside test
-failures.](../../img/posts/presentations/aiesyd26/phase-1.webp)
-*A second source of feedback for the agent.*
+### Who catches what the tests miss?
 
 Our original loop stays in place, but we're adding more sources of feedback.
 Maybe it's a specialist subagent looking at security or QA, or an adversarial
 reviewer challenging the approach.
+
+![In phase 1 an independent reviewer feeds findings back to the coding agent
+alongside test failures.](../../img/posts/presentations/aiesyd26/phase-1.webp)
+*The coding agent gets a second pair of eyes on its work.*
 
 Now the agent can implement, test, receive critique, make repairs and do more
 of the review-and-fix cycle without human intervention all the time.
@@ -121,6 +121,11 @@ The review agent spotted that someone could approve the timesheet without
 seeing those details.
 
 So it fed that back and the coding agent went and fixed it.
+
+![The reviewer flags that a manager can approve a week without seeing who
+edited it or why. The agent fixes the problem and tests the change in the
+same loop.](../../img/posts/presentations/aiesyd26/timesheets-missing-details.webp)
+*Nobody had to step in between the review and the fix.*
 
 That's useful backpressure that allows the loop to progress towards the
 intent.
@@ -139,6 +144,10 @@ Reviewers disagree.
 We get nitpicks and invented work based on assumptions that aren't even true
 for this system.
 
+![Two reviewers tell the agent to add and remove the same thing. A third
+asks it to fix a passing test.](../../img/posts/presentations/aiesyd26/phase-1-breaks.webp)
+*That “failing” test? All 93 tests in the file passed.*
+
 The development agent may accept it because it hasn't got a reliable basis for
 pushing back against somewhat reasonable suggestions.
 
@@ -150,20 +159,24 @@ assessment any easier.
 
 In fact, we've probably made it harder.
 
+![A growing pile of changes sits between the agent's review loop and the
+person assessing the result.](../../img/posts/presentations/aiesyd26/harder-handoff.webp)
+*By the time it gets back to us, there's a lot more to review.*
+
 We've added critique, but now we need a common definition of what good looks
 like for everyone working on the change.
 
-### Phase 2 – A common definition of good
-
-![The builder, tests and reviewer all refer to the same criteria, decisions and
-invariants.](../../img/posts/presentations/aiesyd26/phase-2.webp)
-*What are we judging the change against?*
+### When should the agent push back?
 
 We need to put common context somewhere it can be accessed by all agent
 sessions. The builder and the reviewers all use the same references. What's
 the intended behaviour? What are the acceptance criteria? What architectural
 decisions have we made? What are the system invariants, the things that have
 to stay true?
+
+![In phase 2 the builder, tests and reviewer all refer to the same criteria,
+decisions and invariants.](../../img/posts/presentations/aiesyd26/phase-2.webp)
+*What are we judging the change against?*
 
 And when the agent says it's done, it has to show how it checked the change
 against what was asked for and those references.
@@ -178,10 +191,20 @@ Sounds completely reasonable.
 But say an employee moves teams. Their old manager would then be able to read
 private notes added after the employee stopped reporting to them.
 
+![A reviewer asks for a fuller audit trail. The reply explains how that would
+expose later HR notes to a former
+manager.](../../img/posts/presentations/aiesyd26/reasonable-suggestion.webp)
+*This came up in the same pull request as the missing timesheet details.*
+
 So that came back to us and we said no.
 
 We kept the privacy rule, made it clearer in the documentation and added
 tests.
+
+![The team rejects the request and records the privacy rule in ADR 0015.
+A test checks that former approvers only see the reasons tied to their own
+decisions.](../../img/posts/presentations/aiesyd26/timesheets-private-history.webp)
+*The next reviewer can check the decision and the test that goes with it.*
 
 That gave the agents something concrete to judge the critique against.
 
@@ -203,16 +226,16 @@ been checked.
 If we're going to use evidence to decide whether work can progress, we need to
 be able to enforce it. Which brings us to the next phase.
 
-### Phase 3 – The repo enforces the checks
-
-![The repository checks the evidence before handing the change back for human
-assessment.](../../img/posts/presentations/aiesyd26/phase-3.webp)
-*The agent doing the work can’t waive the checks.*
+### When is the work ready to hand back?
 
 Now we get the repo to enforce those rules directly. Before the agent hands
 the work back as finished, the required checks and reviews must all be
 complete. Anything the reviewers found needs a proper fix or a clear
 explanation of why it doesn't apply. That's part of the check.
+
+![In phase 3 the repository checks the evidence before handing the change
+back for human assessment.](../../img/posts/presentations/aiesyd26/phase-3.webp)
+*The agent doing the work can’t waive the checks.*
 
 Those checks only apply to the latest code in the PR. If the agent has a clean
 review and then makes another change, those earlier reviews don't count. They
@@ -290,8 +313,8 @@ behaving exactly as we want it to.
 
 That's the system working as designed.
 
-**To make agents that keep going, we've got to engineer when they have to
-stop.**
+> To make agents that keep going, we've got to engineer when they have to
+> stop.
 
 ### Where do you start?
 
@@ -314,15 +337,28 @@ Find a point where a human has to intervene.
 Understand what it is they're checking and what delegating a small,
 constrained piece of that work would look like.
 
+![A small part of the human review is marked out as a candidate for
+automation.](../../img/posts/presentations/aiesyd26/next-intervention.webp)
+*Which bit of your last review could you turn into a check?*
+
 Then add the smallest reliable feedback or verification mechanism that enables
 that check.
 
 Be explicit about what the agent can do and what still needs to come back to
 you.
 
+![The agent can now build, run tests and perform the new check. A person
+still assesses the result.](../../img/posts/presentations/aiesyd26/smallest-mechanism.webp)
+*In the timesheet example we can test what a former manager sees. Who gets
+access is still our decision.*
+
 Run it alongside your existing process. Look at how it's failing, look at the
 false positives, and iterate. Then update the responsibilities of the human
 and the agents together.
+
+![The new check runs alongside the existing review so the team can compare
+the results and spot false positives.](../../img/posts/presentations/aiesyd26/run-alongside.webp)
+*Where did the check and the human reviewer disagree?*
 
 That last part is key. If the process changes but nobody knows who's
 responsible, you've created a whole different set of problems. You either
@@ -331,6 +367,11 @@ engineer the system to be trustworthy or you'll just second guess it.
 Your risks, systems and team determine how you do this. The goal is to
 progressively grow what you can safely delegate, so the system can run more
 autonomously for extended periods of time.
+
+![Four nested boxes show how tests, critique, shared criteria and evidence
+checks extend what the agent can do before handing back to a
+person.](../../img/posts/presentations/aiesyd26/grow-the-envelope.webp)
+*Each phase moves the point where we need to step in.*
 
 Now, for the non-routine work, we end up back with a human having to perform
 some kind of review.
@@ -368,8 +409,8 @@ need to ask for help.
 As we grow the amount of independently delegated work, the environment,
 processes and human oversight all have to evolve too.
 
-The human is not removed from the system. What changes is where we intervene
-and what decisions we are now responsible for.
+> The human is never removed from the system. Where we intervene is what
+> changes.
 
 ### Get in touch
 
