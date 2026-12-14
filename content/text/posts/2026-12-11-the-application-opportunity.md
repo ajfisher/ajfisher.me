@@ -83,6 +83,10 @@ the business models are changing to be more outcome focussed.
 And this extends out into everyday life as well, from learning and shopping
 through to travel, wellness and creating things.
 
+![Consumer AI products grouped by use, including Duolingo for languages,
+Canva for design, Suno for music and KAYAK for travel.](../../img/posts/presentations/ai2investor26/consumer-applications.webp)
+*AI applications in everyday life.*
+
 Many of you in this room are probably using some of these applications
 already. AI applications are springing up all over the place.
 
@@ -164,6 +168,8 @@ business has got more time to respond and possibly do something else.
 
 Those are concrete, real business outcomes.
 
+> Outcomes over output.
+
 Spitting 20 plans out of Claude doesn't imply anything improved.
 
 We've hit the point of an abundance of output. When scarcity disappears, what
@@ -191,36 +197,61 @@ need and the business kept doing it by hand, probably in spreadsheets.
 
 So this creates a huge backlog of demand for applications.
 
-At one end, we've got applications for things that almost every business does.
-Finance systems, customer management, ecommerce, that sort of stuff. They've
-got lots of potential customers and enough in common to support a shared
-product that you can largely buy off the shelf. You can spread the development
-cost across all those customers.
+Let me sketch out why. The dashed line is what a user will pay. The curve
+is what it costs us to build the software per user. Where the curve drops
+below that line, the numbers start to stack up.
 
-As the work gets more and more specific, you might be targeting a particular
-industry or particular processes. Eventually we're looking at one team or one
-person inside a business that the application is actually relevant for. The
-work may still be extremely valuable, but the cost of bespoke software just
-doesn't stack up.
+![Development cost per user falls as the number of potential users grows.
+Only the largest markets fall below the dashed line showing what a user
+will pay.](../../img/posts/presentations/ai2investor26/long-tail.webp)
+*Spreading the development cost across many users. The curves are illustrative.*
+
+Start over on the right. We've got applications for things that almost every
+business does. Finance systems, customer management, ecommerce, that sort of
+stuff. They've got lots of potential customers and enough in common to support
+a shared product that you can largely buy off the shelf. You can spread the
+development cost across all those customers.
+
+As you move to the left, the work gets more and more specific. You might be
+targeting a particular industry or particular processes. Eventually we're
+looking at one team or one person inside a business.
+
+![The planning application sits near the one-person end of the chart, where
+development costs exceed what a user will pay. The shaded area marks work
+done in spreadsheets and email.](../../img/posts/presentations/ai2investor26/long-tail-specific.webp)
+*Our planner is over on the left, still working in spreadsheets.*
+
+The work may still be extremely valuable, but the cost of bespoke software
+just doesn't stack up.
+
+### What happens when the cost comes down?
 
 Now, we've seen this economic story of change before. The web gave us browser
 distribution and the ability to serve customers from a shared product. This
 meant SaaS could reach markets that were hard to serve via traditional
 enterprise software.
 
-### Software for one
-
-![As development costs fall, the planning application crosses below what a user
-will pay, even with very few users.](../../img/posts/presentations/ai2investor26/boundary-shifts.webp)
-*How the economics shift. These curves are illustrative.*
+![The web and SaaS move the break-even point to the left, from a mass market
+to a smaller group of customers. The planner is still outside that
+group.](../../img/posts/presentations/ai2investor26/seen-before.webp)
+*A smaller market can now support a product. Our planner still misses out.*
 
 Now AI can change the cost of creating and adapting the applications we need.
 If that cost falls far enough, and it is falling, then more of this work
 becomes worth building software for.
 
-And ultimately that ends up as software for a single person. A planning
-application can pay for itself inside a single business, potentially for a
-single user. And it never needs another customer to justify its creation.
+![The orange AI cost curve crosses the dashed line just to the left of the
+planning application. It now costs less to build per user than the user
+will pay.](../../img/posts/presentations/ai2investor26/boundary-shifts.webp)
+*The cost curve now dips below the line before it reaches our planner.*
+
+So where does that get us?
+
+> Custom software for one user.
+
+A planning application can pay for itself inside a single business,
+potentially for a single user. And it never needs another customer to justify
+its creation.
 
 And that same change means a software company could profitably target a
 smaller niche audience, or a business can offer a product to customers that it
@@ -253,6 +284,11 @@ For example, a change to the plan can flow to production and sales together.
 Now both teams can act without waiting for somebody else to pass it on. And
 that can remove waiting and rework across several parts of the business at the
 same time.
+
+![Production and sales work in parallel after development and testing.
+The business gets customer feedback sooner, with the time saved shown
+in orange.](../../img/posts/presentations/ai2investor26/connected-change.webp)
+*One change to the plan lets two teams act at once.*
 
 Now, making one step faster can be really useful, especially if it's long.
 
@@ -331,7 +367,7 @@ competition can pass much of those savings on to customers. So a useful
 application can create tons of value, but it doesn't mean the business gets to
 keep hold of it.
 
-### What can't be copied?
+> What can't be copied?
 
 So we need to understand what lets this business get a result that its
 competitors can't easily reproduce.
@@ -355,9 +391,11 @@ Now, a competitor might be able to use the same model and application. But it
 still has to reproduce all of that operating knowledge. And that will create
 waste trying to catch up.
 
-So a pile of data, just by itself, doesn't confer an advantage. A competitor's
-got to find it difficult to replicate the same results. That's where the moat
-sits.
+> How hard is it for a competitor to replicate results?
+
+So a pile of data, just by itself, doesn't confer an advantage. If a
+competitor has to spend years running those same experiments to catch up,
+that's where the moat sits.
 
 ### What happens when the next model arrives?
 
@@ -366,8 +404,9 @@ happens. It's already got the operating knowledge and a process for testing
 out what works. If a better model helps it get more out of that knowledge,
 then the business can improve again and we start to get a compounding effect.
 
-So this becomes the test. **Does a new model make the business better, or just
-easier to copy?**
+So this becomes the test.
+
+> Does a new model make the business better, or just easier to copy?
 
 That's why the ability to do this repeatedly matters. The organisation has to
 keep finding where new capabilities change the economics, work out where it
@@ -398,11 +437,15 @@ Then across all the businesses doing those things.
 This is where the scale comes from that justifies all of this investment we've
 been discussing today.
 
+The opportunity is in organisations that can repeatedly turn AI capabilities
+into better operations or newly viable products or services and retain the
+value they create.
+
 That's what I want to leave you with.
 
-AI expands what a business can do economically. The opportunity is in
-organisations that can repeatedly turn that capability into better operations
-or newly viable products or services and retain the value they create.
+> AI expands what a business can do economically.
+>
+> Who can do it **repeatedly**, and **keep the value**?
 
 ### Get in touch
 
