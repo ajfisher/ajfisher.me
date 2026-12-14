@@ -12,9 +12,9 @@ excerpt: >
 twitter_excerpt: >
   An agent can fix a broken test. Who decides whether a former manager can see
   an employee's new notes? Slides and transcript from AI Engineer Sydney.
-featureimage: ../../img/posts/presentations/aiesyd26/inspection-loop.webp
+featureimage: ../../img/posts/presentations/aiesyd26/engineering-handover.webp
 imageby: ajfisher - ChatGPT Images
-listimage: ../../img/posts/presentations/aiesyd26/stop-signal.webp
+listimage: ../../img/posts/presentations/aiesyd26/review-markup.webp
 smalltitle: true
 ---
 
