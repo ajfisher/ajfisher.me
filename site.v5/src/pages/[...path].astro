@@ -48,16 +48,13 @@ const buildMarkdownHref = (entryData, entryCollection) => {
   return undefined;
 };
 
-// Related posts logic
-const currentSlug = entry.data.slug;
-const similarityData = similarityScores.find(item => item.slug === currentSlug)
-const relatedSlugs = similarityData
-  ? similarityData.post_similarity.sort((a, b) => b.similarity - a.similarity)
-    .slice(0, 2).map(p => p.slug)
-  : [];
-
+// Follow the embedding generator's ranking, skipping unavailable posts.
+const matches = similarityScores.find(item => item.slug === entry.data.slug);
 const allPosts = await getCollection('posts');
-const relatedPosts = allPosts.filter(p => relatedSlugs.includes(p.data.slug));
+const relatedPosts = (matches?.post_similarity ?? [])
+  .map(match => allPosts.find(post => post.data.slug === match.slug))
+  .filter(Boolean)
+  .slice(0, 2);
 
 entry.data.featureimage = imageTransform(entry.data.featureimage);
 
