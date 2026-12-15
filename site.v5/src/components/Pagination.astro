@@ -14,7 +14,7 @@ for (let i = 1; i <= page.lastPage; i++) {
   archivePages.push(archivePage);
 }
 ---
-<nav class="pagination" aria-label="Pagination navigation">
+<nav aria-label="Pagination navigation">
   { page.url.prev && (
     <a href={page.url.prev} rel="prev" aria-label="Previous page">
       <Icon name="fa7-solid:angle-left" />
@@ -24,7 +24,6 @@ for (let i = 1; i <= page.lastPage; i++) {
   { archivePages.map(archivePage => (
     <a
       href={archivePage.uri}
-      class={archivePage.current ? 'current' : ''}
       aria-current={archivePage.current ? 'page' : null}
     >
       {archivePage.page}
@@ -38,27 +37,27 @@ for (let i = 1; i <= page.lastPage; i++) {
   )}
 </nav>
 <style>
-  .pagination {
+  nav {
     margin-top: 4rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     font: 600 1.8rem/1 var(--heading-font-family);
-  }
 
-  a {
-    display: grid;
-    place-items: center;
-    min-width: 4.4rem;
-    min-height: 4.4rem;
-    text-decoration: none;
-  }
+    a {
+      display: grid;
+      place-items: center;
+      min-width: 4.4rem;
+      min-height: 4.4rem;
+      text-decoration: none;
 
-  a:hover { text-decoration: underline }
+      &:hover { text-decoration: underline }
 
-  .current {
-    background: var(--pink);
-    color: var(--paper);
-    border-radius: .6rem;
+      &[aria-current="page"] {
+        background: var(--pink);
+        color: var(--paper);
+        border-radius: .6rem;
+      }
+    }
   }
 </style>

@@ -8,6 +8,10 @@
     min-width: 0;
     /* Keep the controls clear even when long lines scroll beneath them. */
     padding-block: 5rem 1.6rem;
+
+    @media (pointer: coarse) {
+      padding-block-start: 6rem;
+    }
   }
 
   &[data-code-block-wrapped='true'] > pre.astro-code {
@@ -23,6 +27,13 @@
     inset-inline-end: 0.8rem;
     display: flex;
     gap: 0.4rem;
+
+    @supports (anchor-name: --code-block) and (top: anchor(top)) {
+      inset: auto;
+      top: anchor(top);
+      left: anchor(right);
+      translate: calc(-100% - 0.8rem) 0.8rem;
+    }
 
     > button {
       position: relative;
@@ -42,6 +53,16 @@
         opacity 0.18s ease,
         color 0.18s ease,
         background-color 0.18s ease;
+
+      @media (pointer: coarse) {
+        width: 4.4rem;
+        height: 4.4rem;
+        opacity: 0.86;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
 
       &:hover,
       &:focus-visible,
@@ -63,6 +84,15 @@
         transition:
           opacity 0.16s ease,
           transform 0.16s ease;
+
+        @media (pointer: coarse) {
+          width: 1.8rem;
+          height: 1.8rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       > [data-code-block-icon='check'] {
@@ -104,6 +134,10 @@
         transition:
           opacity 0.16s ease,
           translate 0.16s ease;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:hover::after,
@@ -136,12 +170,22 @@
 
     &:popover-open {
       display: block;
+
+      @supports (anchor-name: --code-block) and (top: anchor(top)) {
+        top: anchor(bottom);
+        left: anchor(center);
+        translate: -50% 0.5rem;
+      }
     }
 
     &[data-code-block-visible='true'] {
       display: block;
       inset-block-start: 4.9rem;
       inset-inline-end: 0.8rem;
+
+      @media (pointer: coarse) {
+        inset-block-start: 5.7rem;
+      }
     }
   }
 }
@@ -156,55 +200,4 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@supports (anchor-name: --code-block) and (top: anchor(top)) {
-  .code-block {
-    > [role='group'] {
-      inset: auto;
-      top: anchor(top);
-      left: anchor(right);
-      translate: calc(-100% - 0.8rem) 0.8rem;
-    }
-
-    > [data-code-block-status]:popover-open {
-      top: anchor(bottom);
-      left: anchor(center);
-      translate: -50% 0.5rem;
-    }
-  }
-}
-
-@media (pointer: coarse) {
-  .code-block {
-    > pre.astro-code {
-      padding-block-start: 6rem;
-    }
-
-    > [role='group'] > button {
-      width: 4.4rem;
-      height: 4.4rem;
-      opacity: 0.86;
-
-      > [data-code-block-icon] {
-        width: 1.8rem;
-        height: 1.8rem;
-      }
-    }
-
-    > [data-code-block-status][data-code-block-visible='true'] {
-      inset-block-start: 5.7rem;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .code-block > [role='group'] > button {
-    transition: none;
-
-    > [data-code-block-icon],
-    &::after {
-      transition: none;
-    }
-  }
 }

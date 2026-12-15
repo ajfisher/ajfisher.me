@@ -68,19 +68,19 @@
     background: none;
     color: var(--ink);
     cursor: pointer;
+
+    &:hover { color: var(--pink) }
+
+    svg {
+      width: 2.4rem;
+      height: 2.4rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 2;
+    }
+
+    &[data-theme-toggle="dark"] .sun,
+    &[data-theme-toggle="light"] .moon { display: none }
   }
-
-  button:hover { color: var(--pink) }
-
-  svg {
-    width: 2.4rem;
-    height: 2.4rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-width: 2;
-  }
-
-  [data-theme-toggle="dark"] .sun,
-  [data-theme-toggle="light"] .moon { display: none }
 </style>

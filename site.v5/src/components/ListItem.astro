@@ -20,6 +20,8 @@ const {
   compact = false,
 } = Astro.props;
 
+const Headline = compact ? 'p' : 'h3';
+
 // get a random placeholder image if none is supplied.
 const placeholderModules = import.meta.glob('../../../content/img/posts/listimages/*.{png,jpg,jpeg,webp}', {
   eager: true,
@@ -37,7 +39,6 @@ const image = listimage || featureimage || placeholderImage;
 const publishDate = (new Date(date)).toISOString().slice(0,10);
 ---
 <li
-  class:list={['listitem', { compact }]}
   itemprop="blogPost"
   itemscope
   itemtype="https://schema.org/BlogPosting"
@@ -50,17 +51,15 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
       width="600" height={imagePosition ? undefined : 316} loading="lazy"
       style={{ objectPosition: imagePosition }} />
   </div>
-  { compact && (
-    <p itemprop="headline">
-      <a itemprop="url" href={`/${uri}`}>{title}</a>
-    </p>
-  )}
+  <Headline itemprop="headline">
+    <a itemprop="url" href={`/${uri}`}>{title}</a>
+  </Headline>
   { !compact && (
-    <h3 itemprop="headline"><a itemprop="url" href={`/${uri}`}>{title}</a></h3>
-    <p class="postdate">
-      <time itemprop="datePublished" datetime={publishDate}>{longDate(date)}</time></p>
+    <p>
+      <time itemprop="datePublished" datetime={publishDate}>{longDate(date)}</time>
+    </p>
     <p itemprop="abstract">{excerpt}</p>
-    <p class="postdata">
+    <p>
       <meta itemprop="timeRequired" content={`PT${readingTime}M`} />
       <span>
         <Icon name="fa7-regular:clock" aria-hidden="true" />
@@ -71,64 +70,79 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
 </li>
 
 <style>
-  .listitem {
+  li {
     position: relative;
+    min-width: 0;
     font-size: 1.7rem;
     line-height: 1.55;
-    min-width: 0;
-  }
 
-  .listitem img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+    > div {
+      aspect-ratio: 1.9;
+      overflow: hidden;
+      border-radius: var(--image-radius);
+      background: var(--surface);
 
-  .listitem > div {
-    aspect-ratio: 1.9;
-    overflow: hidden;
-    border-radius: var(--image-radius);
-    background: var(--surface);
-  }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
 
-  .listitem h3, .listitem.compact p {
-    font: 750 clamp(2.35rem, 2.2vw, 2.95rem)/1.12 var(--heading-font-family);
-    letter-spacing: -.035em;
-    margin: 1.8rem 0 0;
-    text-wrap: balance;
-  }
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform .35s ease;
+        }
+      }
+    }
 
-  .listitem a {
-    color: var(--ink);
-    text-decoration: none;
-  }
+    [itemprop="headline"] {
+      font: 750 clamp(2.35rem, 2.2vw, 2.95rem)/1.12 var(--heading-font-family);
+      letter-spacing: -.035em;
+      margin: 1.8rem 0 0;
+      text-wrap: balance;
 
-  .listitem a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: var(--image-radius);
-  }
+      a {
+        color: var(--ink);
+        text-decoration: none;
 
-  .listitem a:focus-visible { outline: none }
-  .listitem a:focus-visible::after {
-    outline: .3rem solid var(--pink);
-    outline-offset: .5rem;
-  }
+        &:is(:hover, :focus) { color: var(--pink) }
 
-  .listitem:is(:hover, :focus-within) a { color: var(--pink) }
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: var(--image-radius);
+        }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .listitem img { transition: transform .35s ease }
-    .listitem:hover img { transform: scale(1.035) }
-  }
+        &:focus-visible {
+          outline: none;
 
-  p { margin: 1.1rem 0 0 }
-  p[itemprop="abstract"] { text-wrap: pretty }
-  .postdata, .postdate {
-    color: var(--muted);
-    font: 500 1.45rem/1.45 var(--heading-font-family);
+          &::after {
+            outline: .3rem solid var(--pink);
+            outline-offset: .5rem;
+          }
+        }
+      }
+    }
+
+    p {
+      margin: 1.1rem 0 0;
+
+      &[itemprop="abstract"] { text-wrap: pretty }
+
+      &:has(> time, > meta) {
+        color: var(--muted);
+        font: 500 1.45rem/1.45 var(--heading-font-family);
+      }
+
+      &:has(> meta) {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover img { transform: scale(1.035) }
+    }
   }
-  .postdata { display: flex; align-items: center; gap: .6rem }
 </style>

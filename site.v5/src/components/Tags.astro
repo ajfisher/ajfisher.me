@@ -19,22 +19,18 @@ if (tags && tags.length > 0) {
 
 ---
 { tags.length > 0 && (
-  <nav class="tags" aria-label="Post tags">
+  <nav aria-label="Post tags">
     {tags.map(tag => (
       <a href=`/tagged/${tag.slug}/`>{tag.name}</a>
     ))}
   </nav>
 )}
 <style>
-  .tags { display: none }
-
-  @media (min-width: 821px) {
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      margin-top: 1.2rem;
-      gap: .8rem 1.2rem;
-      font: 600 1.55rem/1.4 var(--heading-font-family);
-    }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+    gap: .8rem 1.2rem;
+    font: 600 1.55rem/1.4 var(--heading-font-family);
   }
 </style>

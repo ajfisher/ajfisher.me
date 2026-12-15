@@ -4,7 +4,6 @@ import { Icon } from 'astro-icon/components';
 import Navigation from './Navigation.astro';
 ---
 <button
-  class="nav-menu-toggle"
   type="button"
   aria-label="Open navigation"
   popovertarget="nav-menu"
@@ -14,7 +13,6 @@ import Navigation from './Navigation.astro';
 </button>
 <nav id="nav-menu" popover="auto">
   <button
-    class="nav-menu-toggle nav-close"
     type="button"
     aria-label="Close navigation"
     popovertarget="nav-menu"
@@ -29,7 +27,7 @@ import Navigation from './Navigation.astro';
 </nav>
 
 <style>
-  .nav-menu-toggle {
+  button {
     position: absolute;
     z-index: 3;
     top: 1.2rem;
@@ -45,13 +43,9 @@ import Navigation from './Navigation.astro';
     font-size: 2.2rem;
     cursor: pointer;
 
-    &:hover {
-      color: var(--pink);
-    }
-  }
+    &:hover { color: var(--pink) }
 
-  .nav-close {
-    border-color: transparent;
+    @media (min-width: 821px) { display: none }
   }
 
   #nav-menu {
@@ -67,27 +61,21 @@ import Navigation from './Navigation.astro';
     color: var(--ink);
     border: none;
 
-    &::backdrop {
-      background: rgb(0 0 0 / 60%);
-    }
-  }
+    > button { border-color: transparent }
+    &::backdrop { background: rgb(0 0 0 / 60%) }
 
-  @media (prefers-reduced-motion: no-preference) {
-    #nav-menu {
+    @media (min-width: 821px) { display: none }
+
+    @media (prefers-reduced-motion: no-preference) {
       transition: opacity 180ms ease;
-    }
 
-    @starting-style {
-      #nav-menu:popover-open {
-        opacity: 0;
+      @starting-style {
+        &:popover-open { opacity: 0 }
       }
     }
   }
 
-  #side-nav { display: none }
-
-  @media (min-width: 821px) {
-    .nav-menu-toggle, #nav-menu { display: none }
-    #side-nav { display: block }
+  #side-nav {
+    @media (width < 821px) { display: none }
   }
 </style>

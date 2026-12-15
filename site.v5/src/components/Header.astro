@@ -36,16 +36,16 @@ const addStop = !/[.!?…]$/.test(title);
     )}
   </div>
   <div class="wrapper">
-    <div class="intro">
+    <div>
       <div class="title-block">
-        {isFeatured && <p class="featured">Featured post</p>}
+        {isFeatured && <p>Featured post</p>}
         <Heading class:list={{ enlarge: largetitle, shrink: smalltitle }}>
           {isFeatured
             ? <a href={`/${uri}`} class:list={{ 'full-stop': addStop }}>{title}</a>
             : <span class:list={{ 'full-stop': addStop }}>{title}</span>}
         </Heading>
       </div>
-      {excerpt && <p class="lede">{excerpt}</p>}
+      {excerpt && <p>{excerpt}</p>}
       <div class="details">
         {date && <span>{longDate(date)}</span>}
         {updated && <span>Updated {longDate(updated)}</span>}
@@ -73,102 +73,110 @@ const addStop = !/[.!?…]$/.test(title);
   header {
     background: var(--surface);
     border-bottom: 1px solid var(--rule);
-  }
 
-  .art {
-    height: clamp(30rem, min(47vw, 56vh), 68rem);
-    background: linear-gradient(110deg, #fc307b 30%, #ff825e);
-    background: linear-gradient(110deg,
-      light-dark(#fc307b, #81234a) 30%, light-dark(#ff825e, #a1452e));
-  }
+    .art {
+      height: clamp(30rem, min(47vw, 56vh), 68rem);
+      background: linear-gradient(110deg, #fc307b 30%, #ff825e);
+      background: linear-gradient(110deg,
+        light-dark(#fc307b, #81234a) 30%, light-dark(#ff825e, #a1452e));
 
-  .art:not(:has(img)) {
-    height: clamp(16rem, 16vw, 24rem);
-  }
+      @media (max-width: 820px) {
+        height: clamp(28rem, 44vh, 46rem);
+      }
 
-  .art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+      &:not(:has(img)) { height: clamp(16rem, 16vw, 24rem) }
 
-  .wrapper {
-    width: var(--page-width);
-    max-width: 74rem;
-    margin-inline: auto;
-    padding-bottom: clamp(2.6rem, 3vw, 4rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
 
-  @media (min-width: 821px) {
     .wrapper {
-      max-width: none;
-      grid-template-columns: var(--columns);
-      gap: var(--column-gap);
+      width: var(--page-width);
+      max-width: 74rem;
+      margin-inline: auto;
+      padding-bottom: clamp(2.6rem, 3vw, 4rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @media (min-width: 821px) {
+        max-width: none;
+        grid-template-columns: var(--columns);
+        gap: var(--column-gap);
+      }
     }
-  }
 
-  .title-block {
-    @supports (color: light-dark(white, black)) {
-      --orange: light-dark(#d34010, #ff825e);
+    .title-block {
+      position: relative;
+      background: var(--title-bg);
+      margin: clamp(-15rem, -10vw, -8rem) calc(-1 * var(--gutter)) 0;
+      padding: calc(var(--gutter) * .9) var(--gutter);
+
+      @supports (color: light-dark(white, black)) {
+        --orange: light-dark(#d34010, #ff825e);
+      }
+
+      @media (max-width: 820px) { margin-right: 0 }
+
+      p {
+        margin: 0 0 1.2rem;
+        color: var(--ink);
+        font: 700 1.35rem/1.25 var(--heading-font-family);
+        text-transform: uppercase;
+        letter-spacing: .1em;
+      }
+
+      h1, h2 {
+        margin: 0;
+        font-size: clamp(3.7rem, 4.7vw, 6.4rem);
+        line-height: 1.02;
+        letter-spacing: -.035em;
+        color: var(--pink);
+
+        @media (max-width: 410px) {
+          font-size: clamp(2.8rem, 9vw, 3.7rem);
+        }
+
+        &.enlarge { font-size: clamp(4.2rem, 5.3vw, 7.6rem) }
+        &.shrink { font-size: clamp(min(8.8vw, 3.2rem), 4vw, 5.4rem) }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+
+          &:hover { color: var(--ink) }
+        }
+      }
+
+      + p {
+        margin: 2.2rem 0 0;
+        font-size: clamp(1.9rem, 1.8vw, 2.4rem);
+        line-height: 1.45;
+        letter-spacing: -.015em;
+        text-wrap: pretty;
+      }
     }
-    position: relative;
-    background: var(--title-bg);
-    margin: clamp(-15rem, -10vw, -8rem) calc(-1 * var(--gutter)) 0;
-    padding: calc(var(--gutter) * .9) var(--gutter);
-  }
 
-  h1, h2 {
-    margin: 0;
-    font-size: clamp(3.7rem, 4.7vw, 6.4rem);
-    line-height: 1.02;
-    letter-spacing: -.035em;
-    color: var(--pink);
-  }
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 2rem;
+      font: 550 1.5rem/1.4 var(--heading-font-family);
+      color: var(--muted);
 
-  .enlarge { font-size: clamp(4.2rem, 5.3vw, 7.6rem) }
-  .shrink { font-size: clamp(min(8.8vw, 3.2rem), 4vw, 5.4rem) }
+      &:not(:empty) { margin-top: 1.8rem }
 
-  h2 a { color: inherit; text-decoration: none }
-  h2 a:hover { color: var(--ink) }
+      span {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
 
-  .featured {
-    margin: 0 0 1.2rem;
-    color: var(--ink);
-    font: 700 1.35rem/1.25 var(--heading-font-family);
-    text-transform: uppercase;
-    letter-spacing: .1em;
-  }
-
-  .lede {
-    margin: 2.2rem 0 0;
-    font-size: clamp(1.9rem, 1.8vw, 2.4rem);
-    line-height: 1.45;
-    letter-spacing: -.015em;
-    text-wrap: pretty;
-  }
-
-  .details {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .6rem 2rem;
-    font: 550 1.5rem/1.4 var(--heading-font-family);
-    color: var(--muted);
-  }
-
-  .details:not(:empty) { margin-top: 1.8rem }
-  .details span { display: flex; align-items: center; gap: .6rem }
-  .details svg { flex-shrink: 0 }
-
-  @media (max-width: 820px) {
-    .title-block { margin-right: 0 }
-    .art { height: clamp(28rem, 44vh, 46rem) }
-  }
-
-  @media (max-width: 410px) {
-    h1, h2 { font-size: clamp(2.8rem, 9vw, 3.7rem) }
+        svg { flex-shrink: 0 }
+      }
+    }
   }
 </style>

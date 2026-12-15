@@ -34,17 +34,17 @@ a {
   color: var(--link);
   text-underline-offset: .18em;
   text-decoration-thickness: .07em;
-}
 
-a:hover { color: var(--pink); text-decoration-thickness: .12em }
+  &:hover { color: var(--pink); text-decoration-thickness: .12em }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color .18s;
+  }
+}
 
 :focus-visible {
   outline: .3rem solid var(--pink);
   outline-offset: .35rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a { transition: color .18s }
 }
 
 hr {
@@ -57,9 +57,12 @@ img, video, iframe, audio { max-width: 100%; vertical-align: middle }
 img { height: auto }
 svg { vertical-align: middle }
 
-.list > :is(h1, h2), article > aside > h2 { color: var(--pink) }
+.list {
+  > :is(h1, h2) { color: var(--pink) }
+  > h2:not(:first-child) { margin-top: 1.3em }
+}
 
-.list > h2:not(:first-child) { margin-top: 1.3em }
+article > aside > h2 { color: var(--pink) }
 
 .full-stop::after {
   content: "." / "";
@@ -67,18 +70,27 @@ svg { vertical-align: middle }
 }
 
 .content {
-  & + .content { margin-top: 2em }
+  & + & { margin-top: 2em }
 
-  & :is(h1, h2, h3, h4, h5, h6) { margin-top: 1.5em }
-  & > :first-child { margin-top: 0 }
-  & :is(h2, h3) { color: var(--pink) }
-  & p { margin: 0 0 1.2em }
-  & :is(ol, ul) { padding-left: 1.35em }
-  & li::marker { color: var(--pink) }
-  & li + li { margin-top: .4em }
-  & p > b { font-weight: inherit }
+  h1, h2, h3, h4, h5, h6 { margin-top: 1.5em }
+  > :first-child { margin-top: 0 }
+  h2, h3 { color: var(--pink) }
 
-  & blockquote:not(.twitter-tweet), & p.has-pullquote::before {
+  p {
+    margin: 0 0 1.2em;
+
+    > b { font-weight: inherit }
+    &.caption { margin-bottom: 3rem }
+  }
+
+  ol, ul { padding-left: 1.35em }
+
+  li {
+    &::marker { color: var(--pink) }
+    + li { margin-top: .4em }
+  }
+
+  blockquote:not(.twitter-tweet), p.has-pullquote::before {
     display: block;
     margin: 1.2em 0;
     padding-left: 1.22em;
@@ -89,30 +101,35 @@ svg { vertical-align: middle }
     text-wrap: balance;
   }
 
-  & blockquote > p { margin: 0 }
-  & blockquote > p + p { margin-top: .55em }
-
-  /* Keep the tweet and its attribution readable without the widget. */
-  & blockquote.twitter-tweet {
-    margin: 1.6em 0;
-    font: 500 1.55rem/1.5 var(--heading-font-family);
-    color: var(--muted);
-
-    & p {
-      margin-bottom: .5em;
-      color: var(--ink);
-      font: italic 400 1.35em/1.45 var(--main-font-family);
-    }
-  }
-
-  & p.has-pullquote::before {
+  p.has-pullquote::before {
     content: attr(data-pullquote);
     content: attr(data-pullquote) / "";
   }
 
-  & sup:has(> [data-footnote-ref]) { line-height: 0 }
+  blockquote {
+    > p {
+      margin: 0;
 
-  & .footnotes {
+      + p { margin-top: .55em }
+    }
+
+    /* Keep the tweet and its attribution readable without the widget. */
+    &.twitter-tweet {
+      margin: 1.6em 0;
+      font: 500 1.55rem/1.5 var(--heading-font-family);
+      color: var(--muted);
+
+      p {
+        margin-bottom: .5em;
+        color: var(--ink);
+        font: italic 400 1.35em/1.45 var(--main-font-family);
+      }
+    }
+  }
+
+  sup:has(> [data-footnote-ref]) { line-height: 0 }
+
+  .footnotes {
     margin-top: 4rem;
     padding-top: 2.4rem;
     border-top: 1px solid var(--rule);
@@ -120,13 +137,13 @@ svg { vertical-align: middle }
     line-height: 1.55;
     color: var(--muted);
 
-    & h2 { margin-top: 0; font-size: 2.6rem }
-    & ol { margin: 0 }
-    & p { margin-bottom: .7em }
-    & [data-footnote-backref] { text-decoration: none }
+    h2 { margin-top: 0; font-size: 2.6rem }
+    ol { margin: 0 }
+    p { margin-bottom: .7em }
+    [data-footnote-backref] { text-decoration: none }
   }
 
-  & pre {
+  pre {
     font-size: 1.5rem;
     line-height: 1.5;
     padding: 1.6rem;
@@ -134,14 +151,14 @@ svg { vertical-align: middle }
     border-radius: var(--image-radius);
   }
 
-  & :not(pre) > code {
+  :not(pre) > code {
     font-size: .88em;
     background: var(--surface);
     padding: .12em .3em;
     border-radius: .3rem;
   }
 
-  & table {
+  table {
     display: block;
     max-width: 100%;
     overflow-x: auto;
@@ -150,103 +167,109 @@ svg { vertical-align: middle }
     border-collapse: collapse;
     font-size: 1.6rem;
     line-height: 1.4;
-  }
 
-  & :is(td, th) {
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--rule);
-    padding: .55em .7em;
-  }
+    td, th {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+      padding: .55em .7em;
 
-  & th { background: var(--surface); font-family: var(--heading-font-family) }
-
-  @media (max-width: 600px) {
-    & :is(td, th) { padding-inline: .35em }
-  }
-
-  & .benchmark-results-table + table {
-    font-size: 1.45rem;
-    & :is(td, th) { padding: .4rem }
-    & :is(td, th):nth-child(n+3) { text-align: right }
-    & th:nth-child(n+3) { min-width: 9ch; text-wrap: balance }
-    & td:not(:first-child) { white-space: nowrap }
-
-    /* Keep the model in sight when scrolling through its results. */
-    & :is(td, th):first-child {
-      position: sticky;
-      left: 0;
-      min-width: 8em;
-      padding-right: .8rem;
-      box-shadow: inset -1px 0 var(--rule);
+      @media (max-width: 600px) { padding-inline: .35em }
     }
-    & td:first-child { background: var(--paper) }
+
+    th {
+      background: var(--surface);
+      font-family: var(--heading-font-family);
+    }
   }
 
-  & form {
-    & :is(input, button) {
+  .benchmark-results-table + table {
+    font-size: 1.45rem;
+
+    td, th {
+      padding: .4rem;
+
+      &:nth-child(n+3) { text-align: right }
+
+      /* Keep the model in sight when scrolling through its results. */
+      &:first-child {
+        position: sticky;
+        left: 0;
+        min-width: 8em;
+        padding-right: .8rem;
+        box-shadow: inset -1px 0 var(--rule);
+      }
+    }
+
+    th:nth-child(n+3) { min-width: 9ch; text-wrap: balance }
+    td:not(:first-child) { white-space: nowrap }
+    td:first-child { background: var(--paper) }
+  }
+
+  form {
+    input, button {
       font: inherit;
       max-width: 100%;
       border: 1px solid var(--rule);
       padding: .3em;
     }
-    & button { cursor: pointer; background: var(--surface); color: var(--pink) }
+
+    button { cursor: pointer; background: var(--surface); color: var(--pink) }
   }
-}
 
-/* Preserve the full frame of drawings, screenshots and slides. */
-.content > p:has(> img, > a:only-child > img), .content .mediacontainer {
-  margin: 1.8em 0;
-}
+  /* Preserve the full frame of drawings, screenshots and slides. */
+  > p:has(> img, > a:only-child > img), .mediacontainer {
+    margin: 1.8em 0;
+  }
 
-.content > p img, .content video, .ss-slide img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--image-radius);
-}
-
-.content .mediacontainer {
-  aspect-ratio: 16 / 9;
-  & iframe { display: block; width: 100%; height: 100%; border: 0 }
-
-  &:has(iframe[width="595"][height="485"]) { aspect-ratio: 595 / 485 }
-  &.podcast { aspect-ratio: auto; height: clamp(30rem, 50vw, 45rem) }
-}
-
-.content > :is(p:has(img, video, iframe), video):has(+ p.caption) {
-  margin-bottom: 0;
-}
-
-/* Markdown captions, legacy HTML captions and slides share a baseline. */
-.content :is(p.caption, figcaption, img + em, .ss-slide > em, .ss-slide > p + p > em:only-child) {
-  display: block;
-  margin-top: 1.1rem;
-  color: var(--muted);
-  font: 500 1.5rem/1.5 var(--heading-font-family);
-  text-wrap: pretty;
-}
-
-.content p.caption { margin-bottom: 3rem }
-
-.latency-animation-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
-  gap: 1.5rem;
-  margin: 1.5em 0;
-  & figure { margin: 0 }
-  & iframe {
+  > p img, video, .ss-slide img {
     display: block;
     width: 100%;
-    aspect-ratio: 680 / 460;
-    border: 0;
+    height: auto;
     border-radius: var(--image-radius);
-    background: #080808;
   }
 
-  /* The standalone demos loop continuously. Keep their links available. */
-  @media (prefers-reduced-motion: reduce) {
-    & iframe { display: none }
-    & figcaption { margin: 0 }
+  .mediacontainer {
+    aspect-ratio: 16 / 9;
+
+    iframe { display: block; width: 100%; height: 100%; border: 0 }
+
+    &:has(iframe[width="595"][height="485"]) { aspect-ratio: 595 / 485 }
+    &.podcast { aspect-ratio: auto; height: clamp(30rem, 50vw, 45rem) }
+  }
+
+  > :is(p:has(img, video, iframe), video):has(+ p.caption) {
+    margin-bottom: 0;
+  }
+
+  /* Markdown captions, legacy HTML captions and slides share a baseline. */
+  p.caption, figcaption, img + em, .ss-slide > em,
+  .ss-slide > p + p > em:only-child {
+    display: block;
+    margin-top: 1.1rem;
+    color: var(--muted);
+    font: 500 1.5rem/1.5 var(--heading-font-family);
+    text-wrap: pretty;
+  }
+
+  .latency-animation-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+    gap: 1.5rem;
+    margin: 1.5em 0;
+
+    figure { margin: 0 }
+
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 680 / 460;
+      border: 0;
+      border-radius: var(--image-radius);
+      background: #080808;
+
+      /* The demos loop continuously. Keep their links available. */
+      @media (prefers-reduced-motion: reduce) { display: none }
+    }
   }
 }

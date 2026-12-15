@@ -198,24 +198,18 @@ const structuredDataJson = structuredData
     background: var(--paper);
     padding: .6em 1em;
     font: 600 1.7rem/1.4 var(--heading-font-family);
-  }
 
-  .skip-link:focus { transform: none }
+    &:focus { transform: none }
 
-  .back-to-top {
-    display: inline-block;
-    padding-block: 1.2rem;
-    font: 600 1.7rem/1.4 var(--heading-font-family);
+    @media print { display: none }
   }
 
   main {
     width: var(--page-width);
     max-width: 74rem;
     margin: clamp(3.2rem, 4vw, 5.6rem) auto 7rem;
-  }
 
-  @media (min-width: 821px) {
-    main {
+    @media (min-width: 821px) {
       max-width: none;
       display: grid;
       grid-template-columns: var(--columns);
@@ -223,30 +217,39 @@ const structuredDataJson = structuredData
       align-items: start;
     }
 
-    main > aside {
-      grid-area: 1 / 2;
-      display: flex;
-      flex-direction: column;
-      gap: 3.2rem;
+    @media print { display: block }
+
+    > aside {
+      @media (min-width: 821px) {
+        grid-area: 1 / 2;
+        display: flex;
+        flex-direction: column;
+        gap: 3.2rem;
+
+        /* Keep navigation reachable on short screens and at high zoom. */
+        @media (min-height: 700px) {
+          position: sticky;
+          top: 2rem;
+          max-height: calc(100dvh - 4rem);
+          overflow: auto;
+          padding: .8rem;
+          margin: -.8rem;
+        }
+      }
+
+      @media (width < 821px) {
+        > section { display: none }
+      }
+
+      @media print { display: none }
     }
 
-    .back-to-top { display: none }
-  }
+    .back-to-top {
+      display: inline-block;
+      padding-block: 1.2rem;
+      font: 600 1.7rem/1.4 var(--heading-font-family);
 
-  /* Keep the full navigation reachable on short screens and at high zoom. */
-  @media (min-width: 821px) and (min-height: 700px) {
-    main > aside {
-      position: sticky;
-      top: 2rem;
-      max-height: calc(100dvh - 4rem);
-      overflow: auto;
-      padding: .8rem;
-      margin: -.8rem;
+      @media print, (min-width: 821px) { display: none }
     }
-  }
-
-  @media print {
-    main { display: block }
-    main > aside, .back-to-top, .skip-link { display: none }
   }
 </style>

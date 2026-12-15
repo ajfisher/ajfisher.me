@@ -24,6 +24,11 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
 
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+      transition: none;
+    }
+
     &::-webkit-scrollbar {
       width: 0;
       height: 0;
@@ -45,13 +50,6 @@
       > p {
         margin: 0;
         padding: 0 !important;
-      }
-
-      > img,
-      > p > img {
-        width: 100%;
-        height: auto;
-        display: block;
       }
     }
   }
@@ -81,6 +79,11 @@
       justify-content: center;
       cursor: pointer;
 
+      @media only screen and (max-width: 680px) {
+        width: 4.2rem;
+        height: 4.2rem;
+      }
+
       &:hover {
         background: var(--orange);
         color: #201e20;
@@ -100,6 +103,11 @@
         width: 2.2rem;
         height: 2.2rem;
         pointer-events: none;
+
+        @media only screen and (max-width: 680px) {
+          width: 1.9rem;
+          height: 1.9rem;
+        }
       }
     }
 
@@ -114,6 +122,10 @@
     > [data-ss-action='toggle'] {
       left: 50%;
       transform: translate(-50%, -50%);
+
+      @media (prefers-reduced-motion: reduce) {
+        display: none;
+      }
 
       .ss-icon-play {
         display: none;
@@ -146,6 +158,12 @@
     overflow: hidden;
     padding: 0.2rem 0.6rem 0.45rem;
 
+    @media only screen and (max-width: 680px) {
+      font-size: 1.4rem;
+      top: 0.6rem;
+      right: 0.6rem;
+    }
+
     > .ss-status-progress {
       position: absolute;
       left: 0;
@@ -158,6 +176,10 @@
       transform: scaleX(1);
       background: var(--orange);
       pointer-events: none;
+
+      @media (prefers-reduced-motion: reduce) {
+        display: none;
+      }
     }
   }
 
@@ -188,37 +210,5 @@
 
   to {
     transform: scaleX(0);
-  }
-}
-
-@media only screen and (max-width: 680px) {
-  .ss {
-    > .ss-controls > button {
-      width: 4.2rem;
-      height: 4.2rem;
-
-      .ss-icon {
-        width: 1.9rem;
-        height: 1.9rem;
-      }
-    }
-
-    > .ss-status {
-      font-size: 1.4rem;
-      top: 0.6rem;
-      right: 0.6rem;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ss {
-    > .ss-controls > [data-ss-action='toggle'],
-    > .ss-status > .ss-status-progress { display: none }
-
-    > .ss-track {
-      scroll-behavior: auto;
-      transition: none;
-    }
   }
 }

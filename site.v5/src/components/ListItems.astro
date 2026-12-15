@@ -7,19 +7,17 @@ const {
   compact = false,
 } = Astro.props;
 
-const compactStyle = compact ? 'compact' : '';
-
 const resolvedItems = items.map(mergeEntryData);
 
 ---
-<ul class={`listitems ${compactStyle}`}>
+<ul>
   {resolvedItems.map((item) => (
     <ListItem {...item} compact={compact} />
   ))}
 </ul>
 
 <style>
-  .listitems {
+  ul {
     list-style: none;
     padding: 0;
     margin: 0;

@@ -50,7 +50,7 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
       isFeatured={true}
     />
   </Fragment>
-  <section itemscope itemtype="https://schema.org/Blog" class="list home">
+  <section itemscope itemtype="https://schema.org/Blog" class="list">
     <h1>Observations, insights, images and code from ajfisher exploring the
       intersection of AI, web, media and digital innovation.</h1>
 
@@ -65,13 +65,15 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
 </BaseLayout>
 
 <style>
-  .home > h1 {
-    font: 400 1.1em/1.5 var(--main-font-family);
-    letter-spacing: -.015em;
-    text-wrap: pretty;
-    color: var(--ink);
-    margin: 0;
-  }
+  section {
+    > h1 {
+      font: 400 1.1em/1.5 var(--main-font-family);
+      letter-spacing: -.015em;
+      text-wrap: pretty;
+      color: var(--ink);
+      margin: 0;
+    }
 
-  .home > p { margin-top: 3rem }
+    > p { margin-top: 3rem }
+  }
 </style>

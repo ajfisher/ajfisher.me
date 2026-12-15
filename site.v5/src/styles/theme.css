@@ -40,14 +40,16 @@
   --columns: minmax(0, 1fr) clamp(22rem, 25vw, 27rem);
   --column-gap: clamp(4rem, 7vw, 9rem);
   --image-radius: 1.2rem;
+
+  &:where([data-theme="light"]) { color-scheme: light }
+  &:where([data-theme="dark"]) { color-scheme: dark }
+
+  @media print { color-scheme: light }
 }
 
-:root[data-theme="light"] { color-scheme: light }
-:root[data-theme="dark"] { color-scheme: dark }
-
-/* Keep the title panel opaque and the charcoal footer legible on older browsers. */
+/* Keep these fallbacks available even in browsers without CSS nesting. */
 @supports not (color: light-dark(white, black)) {
-  :root, :root[data-theme] {
+  :root {
     color-scheme: light;
     --paper: #fff5f8;
     --surface: #ffe3ee;
@@ -65,8 +67,4 @@
     --orange: #ff825e;
     --rule: #514c4f;
   }
-}
-
-@media print {
-  :root[data-theme], :root { color-scheme: light }
 }
