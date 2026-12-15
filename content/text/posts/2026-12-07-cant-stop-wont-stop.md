@@ -6,12 +6,12 @@ slug: cant-stop-wont-stop
 title: "Can't stop, won't stop: Automated verification of long-running agentic loops"
 tags: ai, development, agents, presentation, conference
 excerpt: >
-  How do you get a coding agent to keep working for hours and still know when to
+  How do you get a coding agent to work for hours and still know when to
   stop and ask you a question? Transcript and slides from my AI Engineer Sydney
   2026 talk.
 twitter_excerpt: >
   An agent can fix a broken test. Who decides whether a former manager can see
-  an employee's new notes? Slides and transcript from AI Engineer Sydney.
+  an employee's update? Slides and transcript from AI Engineer Sydney.
 featureimage: ../../img/posts/presentations/aiesyd26/engineering-handover.webp
 imageby: ajfisher - ChatGPT Images
 listimage: ../../img/posts/presentations/aiesyd26/review-markup.webp
@@ -35,9 +35,8 @@ You can [open the slides full screen](https://aiesyd26.ajf.io/) or grab the
 
 ## Can't stop, won't stop
 
-Thank you, David, for that wonderful introduction. Hello, everybody. I'm
-really pleased to be here today to talk about engineering our systems and our
-processes for long-running autonomous development.
+Hello, everybody. I'm really pleased to be here today to talk about
+engineering our systems and our processes for long-running autonomous development.
 
 ### A different engineer every day
 
@@ -257,15 +256,15 @@ bureaucracies of rules and governance.
 
 ### Success creates the next bottleneck
 
-![Twenty pull requests in one stack, with 21,775 lines added and 26 review
-rounds.](../../img/posts/presentations/aiesyd26/scale-and-comprehension.webp)
-*One stack of pull requests. Each dot is a round of review.*
-
 And then there's the volume.
 
 Here's a single stack. Twenty PRs, nearly 22,000 lines added and a couple of
 dozen review rounds on GitHub. The agent can progress much further than our
 review tools can meaningfully explain.
+
+![Twenty pull requests in one stack, with 21,775 lines added and 26 review
+rounds.](../../img/posts/presentations/aiesyd26/scale-and-comprehension.webp)
+*One stack of pull requests. Each dot is a round of review.*
 
 I'll come back to that in a moment, but first let's consider what we've done
 as we've evolved our base loop.
@@ -409,8 +408,8 @@ need to ask for help.
 As we grow the amount of independently delegated work, the environment,
 processes and human oversight all have to evolve too.
 
-> The human is never removed from the system. Where we intervene is what
-> changes.
+The human is never removed from the system. Where we intervene is what
+changes.
 
 ### Get in touch
 
