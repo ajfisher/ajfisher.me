@@ -6,8 +6,8 @@
     box-sizing: border-box;
     margin: 0;
     min-width: 0;
-    padding-block: 1rem;
-    padding-inline-end: max(var(--gutter), 9.2rem);
+    /* Keep the controls clear even when long lines scroll beneath them. */
+    padding-block: 5rem 1.6rem;
   }
 
   &[data-code-block-wrapped='true'] > pre.astro-code {
@@ -34,8 +34,8 @@
       padding: 0;
       border: 0;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--dark-grey) 78%, transparent);
-      color: var(--light-text-colour);
+      background: color-mix(in srgb, #2b2b2b 78%, transparent);
+      color: #fff;
       opacity: 0.78;
       cursor: pointer;
       transition:
@@ -46,13 +46,13 @@
       &:hover,
       &:focus-visible,
       &[aria-pressed='true'] {
-        background: var(--highlight);
-        color: var(--light-text-colour);
+        background: var(--orange);
+        color: #201e20;
         opacity: 1;
       }
 
       &:focus-visible {
-        outline: 2px solid var(--highlight);
+        outline: 2px solid var(--orange);
         outline-offset: 2px;
       }
 
@@ -88,14 +88,14 @@
         position: absolute;
         z-index: 3;
         inset-block-start: calc(100% + 0.5rem);
-        inset-inline-start: 50%;
-        translate: -50% -0.2rem;
+        inset-inline-end: 0;
+        translate: 0 -0.2rem;
         width: max-content;
         max-width: 16rem;
         padding: 0.3rem 0.6rem;
         border-radius: 0.2rem;
-        background: var(--darkened-grey);
-        color: var(--light-text-colour);
+        background: #201e20;
+        color: #fff;
         font-family: var(--main-font-family);
         font-size: 1.4rem;
         line-height: 1.2;
@@ -109,7 +109,7 @@
       &:hover::after,
       &:focus-visible::after {
         opacity: 1;
-        translate: -50% 0;
+        translate: 0 0;
       }
 
       &[data-copy-state='success']::after,
@@ -128,8 +128,8 @@
     padding: 0.3rem 0.6rem;
     border: 0;
     border-radius: 0.2rem;
-    background: var(--darkened-grey);
-    color: var(--light-text-colour);
+    background: #201e20;
+    color: #fff;
     font-family: var(--main-font-family);
     font-size: 1.4rem;
     line-height: 1.2;
@@ -178,7 +178,7 @@
 @media (pointer: coarse) {
   .code-block {
     > pre.astro-code {
-      padding-inline-end: max(var(--gutter), 10.8rem);
+      padding-block-start: 6rem;
     }
 
     > [role='group'] > button {

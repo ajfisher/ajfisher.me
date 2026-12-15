@@ -5,6 +5,7 @@ const {
   title = "This is a title",
   author = 'ajfisher',
   date,
+  featureimage,
   imageby = '',
   imagelink = '',
   uri = '',
@@ -41,7 +42,7 @@ const attributes = [
 
     { imageby !== '' && (
       <Fragment>
-        <dt>Title image</dt>
+        <dt>{featureimage ? 'Title image' : 'Image'}</dt>
         { imagelink !== '' && (
           <dd><a href={imagelink} target="_blank">{imageby}</a></dd>
         )}
@@ -62,54 +63,28 @@ const attributes = [
 </aside>
 
 <style>
-  aside.attribution {
-    padding: calc(0.25 * var(--gutter)) 0;
-    background: var(--light-bg-tint);
-    border-bottom: 0.4rem solid var(--light-base);
+  .attribution {
+    border-top: 1px solid var(--rule);
+    margin-top: 4.8rem;
+    padding-top: 2.4rem;
+    font: 500 1.55rem/1.5 var(--heading-font-family);
+  }
 
-    @media only screen and (min-width: 821px) {
-      border-radius: 0.2rem;
-      border-bottom: none;
-      border-top: 0.4rem solid var(--light-base);
-      margin-bottom: var(--gutter);
-    }
-    & dl {
-      margin: calc(0.5 * var(--gutter)) var(--gutter);
+  h2 { font-size: 2.6rem }
+  dl { margin: 0 }
+  dt { font-weight: 650 }
+  dd { margin: 0 0 1rem; color: var(--muted) }
+
+  @media (min-width: 601px) {
+    dl {
       display: grid;
-
-      grid-template-rows: auto;
-
-      @media only screen and (min-width: 601px) {
-        grid-template-columns: 20% auto;
-      }
-
-      & dt {
-        font-weight: bold;
-        font-size: 1.8rem;
-
-        @media only screen and (min-width: 601px) {
-          font-weight: normal;
-        }
-      }
-
-      & dd {
-        margin: 0;
-        margin-bottom: var(--gutter);
-        font-size: 1.5rem;
-        min-height: 2.4rem;
-
-        @media only screen and (min-width: 601px) {
-          margin-left: var(--gutter);
-          margin-bottom: 0;
-          font-size: 1.8rem;
-        }
-      }
-
-      & dt.displaysmall, dd.displaysmall {
-        @media only screen and (min-width: 821px) {
-          display: none;
-        }
-      }
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: .9rem 2.4rem;
     }
+    dd { margin: 0 }
+  }
+
+  @media (min-width: 821px) {
+    .displaysmall { display: none }
   }
 </style>

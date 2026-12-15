@@ -121,7 +121,16 @@ const structuredDataJson = structuredData
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="theme-color" content="#FF5E9A" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Restore an explicit choice before paint. CSS follows the OS otherwise.
+      try {
+        const savedTheme = localStorage.getItem('ajf-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch { /* Storage is optional. */ }
+    </script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href={faviconPath} />
     {ICON_SIZES.map((size) => (
@@ -153,296 +162,91 @@ const structuredDataJson = structuredData
       </Fragment>
     )}
   </head>
-  <body>
+  <body id="top">
+    <a class="skip-link" href="#article">Skip to content</a>
     {hasSlideshow && <SlideshowAssets />}
     {hasCodeBlocks && <CodeBlockControls />}
     {Astro.slots.has('header') && (
       <slot name="header" />
     )}
     <main>
-      <article>
-        <slot />
-      </article>
       <aside>
+        <Nav />
         {Astro.slots.has('postdata') && (
           <section>
             <slot name="postdata" />
           </section>
         )}
-        <Nav />
       </aside>
+      <article id="article">
+        <slot />
+      </article>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
     </main>
 
     <Footer slug={slug} />
   </body>
 </html>
 
-<style is:global>
-  /** CORE LAYOUT STYLES **/
+<style>
+  .skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 4;
+    transform: translateY(-150%);
+    background: var(--paper);
+    padding: .6em 1em;
+    font: 600 1.7rem/1.4 var(--heading-font-family);
+  }
+
+  .skip-link:focus { transform: none }
+
+  .back-to-top {
+    display: inline-block;
+    padding-block: 1.2rem;
+    font: 600 1.7rem/1.4 var(--heading-font-family);
+  }
+
   main {
-    width: 100%;
-    box-sizing: border-box;
+    width: var(--page-width);
+    max-width: 74rem;
+    margin: clamp(3.2rem, 4vw, 5.6rem) auto 7rem;
+  }
 
-    @media only screen and (min-width: 821px) {
-      /** Main is a flex container when it's bigger*/
+  @media (min-width: 821px) {
+    main {
+      max-width: none;
+      display: grid;
+      grid-template-columns: var(--columns);
+      gap: var(--column-gap);
+      align-items: start;
+    }
+
+    main > aside {
+      grid-area: 1 / 2;
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 3.2rem;
     }
 
-    @media only screen and (min-width: 1051px) {
-      width: 1020px;
-      margin: 0 auto;
+    .back-to-top { display: none }
+  }
+
+  /* Keep the full navigation reachable on short screens and at high zoom. */
+  @media (min-width: 821px) and (min-height: 700px) {
+    main > aside {
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100dvh - 4rem);
+      overflow: auto;
+      padding: .8rem;
+      margin: -.8rem;
     }
+  }
 
-    & article {
-      width: 100%;
-
-      @media only screen and (min-width: 821px) {
-        /** Article is a flex item when it's bigger **/
-        flex-grow: 2;
-        align-self: flex-start;
-        width: 62%;
-      }
-
-      @media only screen and (min-width: 1051px) {
-        width: 66%;
-      }
-
-      & section {
-        margin-top: var(--gutter);
-
-        & h2, & h3 {
-          margin: 0;
-          margin-left: var(--gutter);
-          padding: 0px 0px 0.5rem;
-        }
-
-        & h4, & h5 {
-          margin: calc(0.5 * var(--gutter)) var(--gutter);
-        }
-
-        & p, & pre {
-          padding: 0 var(--gutter);
-
-          > code {
-            font-size: 1.5rem;
-          }
-
-          & b {
-            font-weight: inherit;
-          }
-        }
-
-        /** use this for inline code snippets **/
-        & p > code.language-text {
-          background-color: var(--lightened-grey);
-          border-radius: 0.2rem;
-          font-size: initial;
-          color: var(--light-text-colour);
-          padding: 0.2rem 0.5rem;
-        }
-
-        /** lists and the like **/
-        & p, & ul > li, & blockquote, & ol > li {
-          font-size: 2rem;
-
-          @media only screen and (min-width: 821px) {
-            font-size: 2.2rem;
-          }
-        }
-
-        & ul, & ol {
-          margin: 0 var(--gutter);
-          margin-left: calc(-1 * var(--gutter));
-
-          @media only screen and (min-width: 821px) {
-            margin-left: -2rem;
-          }
-
-          @media only screen and (min-width: 1051px) {
-            margin-left: -1rem;
-          }
-        }
-
-        /** image styles **/
-        & p:has(img) {
-          margin-bottom: 0px;
-          padding: 0;
-          margin-left: 0px !important;
-          margin-right: 0px !important;
-        }
-
-        & p img {
-          max-width: 1000px !important;
-          width: 100%;
-          height: auto;
-        }
-
-        /** pullquote and blockquote styles **/
-        & blockquote, & p.has-pullquote::before {
-          font-style: italic;
-          margin: auto var(--margin-indent);
-          margin-right: 0;
-          padding: 0 calc(var(--gutter) - var(--margin-indent) - 2px);
-          padding-right: var(--gutter);
-          border-left: 2px solid var(--accent);
-        }
-
-        & blockquote > p {
-          padding: 0 !important;
-          font-family: var(--quote-font-family);
-          font-weight: var(--heading-font-weight);
-          font-style: normal;
-          font-size: 4rem;
-          color: var(--highlight);
-        }
-
-        & p.has-pullquote::before {
-          content: attr(data-pullquote);
-          display: block;
-          font-family: var(--quote-font-family);
-          font-weight: var(--heading-font-weight);
-          font-style: normal;
-          font-size: 4rem;
-          color: var(--highlight);
-
-          margin: inherit !important;
-          margin-left: calc(-1 * var(--gutter) + var(--margin-indent)) !important;
-        }
-
-        /** iframe presentation containers **/
-        & p.mediacontainer {
-          height: 50vh;
-          padding:0;
-          margin-bottom: calc(0.25 * var(--gutter));
-        }
-
-        & p.mediacontainer.letterbox {
-          height: 40vh;
-        }
-
-        & p > iframe {
-          max-width: calc(100% + 2 * var(--gutter)) !important;
-          width: 100%;
-          height: 100%;
-          border: none;
-        }
-      }
-
-      /** used for listing pages like tags, home etc **/
-      & section.list {
-        > h1 {
-          color: var(--dark-base);
-          font-size: 3.5rem;
-          padding: 0 var(--gutter);
-          margin-bottom: 0;
-        }
-
-        > h1::first-letter {
-          text-transform: uppercase;
-        }
-
-        > h2 {
-          font-size: 3rem;
-        }
-
-        > h3,
-        > h2 {
-          margin: calc(0.5 * var(--gutter)) var(--gutter);
-          display: block;
-          background: none;
-          color: var(--dark-base);
-          box-shadow: none;
-          padding: 0;
-        }
-
-        & p {
-          font-size: 2rem;
-        }
-      }
-    }
-    > aside {
-      /** Aside is a flex item **/
-      width: 100%;
-
-      @media only screen and (min-width: 821px) {
-        /** aside is a flex item at bigger resolutions **/
-        flex-grow: 1;
-        align-self: flex-start;
-        top: var(--gutter);
-        margin-top: var(--gutter);
-        position: sticky;
-        padding: 0 var(--gutter);
-        height: min-content;
-        width: 27%;
-
-        /** But it is also a container of the nav and post data **/
-        display: flex;
-        flex-direction: column;
-        flex-wrap: wrap;
-      }
-
-      /** change the order if it's a row layout.**/
-      & nav {
-
-        @media only screen and (min-width: 821px) {
-          order: 1;
-        }
-      }
-
-      & section {
-
-        @media only screen and (min-width: 821px) {
-          order: 2;
-        }
-      }
-
-      /** post data styles **/
-      & section {
-        padding: 0 var(--gutter);
-
-        @media only screen and (min-width: 821px) {
-          padding: 0;
-        }
-
-        & h2 {
-          display: none;
-
-          @media only screen and (min-width: 821px) {
-            display: block;
-            font-size: 3rem;
-            color: var(--dark-base);
-            margin: var(--gutter) 0;
-            line-height: 0.9;
-          }
-
-          @media only screen and (min-width: 1051px) {
-            font-size: 4rem;
-          }
-        }
-
-        & p.published {
-          display: none;
-
-          @media only screen and (min-width: 821px) {
-            display: inline;
-
-            font-size: 2rem;
-            color: var(--light-text-colour);
-            background: var(--dark-grey);
-            box-decoration-break: clone;
-            -webkit-box-decoration-break: clone;
-
-            box-shadow: none;
-            padding: 0.5rem;
-            border-bottom: 0.4rem solid var(--light-base);
-            border-radius: 0.2rem;
-          }
-        }
-      }
-    }
+  @media print {
+    main { display: block }
+    main > aside, .back-to-top, .skip-link { display: none }
   }
 </style>

@@ -45,13 +45,13 @@ const featuredImg = imageTransform(featured.data.listimage);
     <section>
       <h2>Recent Media</h2>
       <div class="image-link">
-        <a href="/2023/02/13/podcast-enterprise-ai/">
+        <a href="/2023/02/12/podcast-enterprise-ai/">
           <Image src={enterpriseAiImage} alt="Illustration of an office"
             width="750" height="300" position="center"/>
         </a>
       </div>
       <p>
-        <a href="/2023/02/13/podcast-enterprise-ai/">
+        <a href="/2023/02/12/podcast-enterprise-ai/">
           ChatGPT and Generative AI in the enterprise
         </a>
       </p>
@@ -63,122 +63,79 @@ const featuredImg = imageTransform(featured.data.listimage);
 
     <section>
       <h2>My Books</h2>
-      <div class="image-link" style={`--image-position: ${"50% 10%"}`}>
+      <div class="image-link" style="--image-position: 50% 16%">
         <a href="https://www.amazon.com/JavaScript-Robotics-Johnny-Five-Raspberry-BeagleBone/dp/1457186950/">
           <Image src={roboticsBookImage} alt="Make JavaScript Robotics Book Cover"
-            width="750" height="400" position="bottom"/>
+            width="750"/>
         </a>
       </div>
       <p>
         <a href="https://www.amazon.com/JavaScript-Robotics-Johnny-Five-Raspberry-BeagleBone/dp/1457186950/">Make: JavaScript Robotics</a>
       </p>
-      <div class="image-link" style={`--image-position: ${"50% 28%"}`}>
+      <div class="image-link" style="--image-position: 50% 28%">
         <a href="https://www.amazon.com/Jump-Start-Responsive-Web-Design/dp/0987332163/">
           <Image src={responsiveDesignImage} alt="Jump Start Responsive Design Book Cover"
             width="750" height="500" position="bottom"/>
         </a>
       </div>
       <p>
-        <a href="https://www.amazon.com/Jump-Start-Responsive-Web-Design/dp/0987332163/">Make: JavaScript Robotics</a>
+        <a href="https://www.amazon.com/Jump-Start-Responsive-Web-Design/dp/0987332163/">Jump Start Responsive Web Design</a>
       </p>
     </section>
   </div>
 </footer>
 
 <style>
-  /* 4. Styles: Conversion from Styled Components */
   footer {
-    box-sizing: border-box;
-    border-top: 2px solid var(--highlight);
-    margin: 0;
-    padding-bottom: var(--gutter);
-
-    /** Put the background gradient in**/
-    background: var(--darkened-grey);
-    background: -moz-radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
-    background: -webkit-radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
-    background: radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
-
-    & ::selection {
-      background: var(--light-base);
-    }
+    color-scheme: dark;
+    color: var(--ink);
+    background: #191819;
+    border-top: 1px solid var(--rule);
+    font-size: 1.7rem;
+    line-height: 1.5;
   }
 
   footer > div {
-    margin:0;
-    width: 100vw;
-    padding-top: 0rem;
+    width: var(--page-width);
+    margin-inline: auto;
+    padding-block: 4.8rem;
+    display: grid;
+    gap: var(--gutter);
 
-    color: var(--light-text-colour);
-
-    @media only screen and (min-width: 601px) {
-    }
-
-    @media only screen and (min-width: 821px) {
-      margin: 0 auto;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: flex-start;
-      justify-content: space-between;
-
-    }
-
-    @media only screen and (min-width: 1051px) {
-      max-width: 1020px;
-    }
-
-    & section {
-      padding: 0 var(--gutter);
-
-      @media only screen and (min-width: 821px) {
-        align-self: flex-start;
-        width: 30%;
-      }
-
-      & p {
-        font-size: 2rem;
-        margin: var(--gutter) 0;
-
-        @media only screen and (min-width: 821px) {
-          margin: calc(0.5 * var(--gutter)) 0;
-        }
-
-        & a, & a:visited {
-          background: none;
-          padding: 0;
-        }
-      }
-
-      & div {
-
-        & a, & a:visited {
-          background: none;
-          padding: 0;
-        }
-      }
-
-      & div.image-link {
-        border-bottom: 0.5rem solid var(--highlight);
-        border-radius: 0.2rem;
-
-        :hover {
-          border-bottom: 0.5rem solid var(--light-base);
-          border-radius: 0.2rem;
-        }
-      }
+    @media (min-width: 821px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-
 
   h2 {
-    color: var(--highlight);
-    font-size: 3rem;
-    margin: var(--gutter) 0;
-
-    @media only screen and (min-width: 821px) {
-      margin: calc(0.5 * var(--gutter)) 0;
-    }
+    color: var(--orange);
+    font-size: 2.8rem;
   }
 
+  .image-link {
+    overflow: hidden;
+    border-radius: var(--image-radius);
+    aspect-ratio: 2;
+  }
+
+  .image-link:focus-within {
+    outline: .3rem solid var(--pink);
+    outline-offset: .4rem;
+  }
+
+  .image-link :is(a, div, img) {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: var(--image-position, center);
+  }
+
+  p { margin: 1.3rem 0 }
+  p:has(a) { text-wrap: balance }
+  p a {
+    color: var(--orange);
+    font: 650 1.8rem/1.3 var(--heading-font-family);
+  }
+  p a:hover { color: var(--ink) }
 </style>

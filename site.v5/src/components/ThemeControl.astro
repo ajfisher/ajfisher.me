@@ -1,0 +1,86 @@
+<button type="button" data-theme-toggle hidden>
+  <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.5" />
+    <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2" />
+  </svg>
+  <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z" />
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const key = 'ajf-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const supportsThemes = CSS.supports('color', 'light-dark(white, black)');
+  const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+  function systemTheme() {
+    return system.matches ? 'dark' : 'light';
+  }
+
+  function updateButtons() {
+    const current = root.dataset.theme ?? systemTheme();
+    const next = current === 'light' ? 'dark' : 'light';
+    const follow = next === systemTheme() ? ' and follow system' : '';
+    const label = `Switch to ${next} theme${follow}`;
+    buttons.forEach(button => {
+      button.setAttribute('data-theme-toggle', next);
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+      if (supportsThemes) button.removeAttribute('hidden');
+    });
+  }
+
+  function applyTheme(theme = '') {
+    if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    updateButtons();
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const next = button.getAttribute('data-theme-toggle');
+      // Switching back to the OS colour scheme restores automatic changes.
+      applyTheme(next === systemTheme() ? '' : next);
+      try {
+        if (root.dataset.theme) localStorage.setItem(key, root.dataset.theme);
+        else localStorage.removeItem(key);
+      } catch { /* The choice still works for this page. */ }
+    });
+  });
+
+  system.addEventListener('change', updateButtons);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) applyTheme(event.newValue);
+  });
+  updateButtons();
+</script>
+
+<style>
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  button:hover { color: var(--pink) }
+
+  svg {
+    width: 2.4rem;
+    height: 2.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  [data-theme-toggle="dark"] .sun,
+  [data-theme-toggle="light"] .moon { display: none }
+</style>

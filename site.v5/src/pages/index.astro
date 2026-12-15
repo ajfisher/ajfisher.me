@@ -54,10 +54,10 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
     <h1>Observations, insights, images and code from ajfisher exploring the
       intersection of AI, web, media and digital innovation.</h1>
 
-    <h2>Featured posts</h2>
+    <h2 class="full-stop">Featured posts</h2>
     <ListItems items={featured} />
 
-    <h2>Recent posts</h2>
+    <h2 class="full-stop">Recent posts</h2>
     <ListItems items={recent} />
 
     <p><a href="/blog/">See all posts</a></p>
@@ -65,24 +65,13 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
 </BaseLayout>
 
 <style>
-  section.home {
-    > h1 {
-      margin: var(--gutter) 0 !important;
-      font-size: 2.2rem !important;
-      font: var(--main-font-family);
-      color: var(--dark-text-colour) !important;
-    }
-
-    > h2 {
-      font-size: 4rem;
-    }
-
-    > p {
-      font-size: 2rem;
-
-      @media only screen and (min-width: 821px) {
-        font-size: 2.3rem;
-      }
-    }
+  .home > h1 {
+    font: 400 1.1em/1.5 var(--main-font-family);
+    letter-spacing: -.015em;
+    text-wrap: pretty;
+    color: var(--ink);
+    margin: 0;
   }
+
+  .home > p { margin-top: 3rem }
 </style>

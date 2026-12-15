@@ -182,16 +182,22 @@ If you look at these two animations side by side you can see how different model
 architectures solve the same problem with two different approaches.
 
 <div class="latency-animation-pair">
-  <iframe
-    src="/animation/aieng26/terminal-stream.html"
-    title="Autoregressive stream"
-    loading="lazy"
-  ></iframe>
-  <iframe
-    src="/animation/aieng26/diffusion-stream.html"
-    title="Diffusion stream"
-    loading="lazy"
-  ></iframe>
+  <figure>
+    <iframe
+      src="/animation/aieng26/terminal-stream.html"
+      title="Autoregressive stream"
+      loading="lazy"
+    ></iframe>
+    <figcaption><a href="/animation/aieng26/terminal-stream.html">View the autoregressive stream full screen</a></figcaption>
+  </figure>
+  <figure>
+    <iframe
+      src="/animation/aieng26/diffusion-stream.html"
+      title="Diffusion stream"
+      loading="lazy"
+    ></iframe>
+    <figcaption><a href="/animation/aieng26/diffusion-stream.html">View the diffusion stream full screen</a></figcaption>
+  </figure>
 </div>
 
 An autoregressive model iterates sequentially through tokens until it gets

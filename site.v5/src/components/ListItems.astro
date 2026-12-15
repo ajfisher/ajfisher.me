@@ -19,17 +19,15 @@ const resolvedItems = items.map(mergeEntryData);
 </ul>
 
 <style>
-  ul.listitems {
+  .listitems {
     list-style: none;
     padding: 0;
-    margin: 0 var(--gutter) !important;
+    margin: 0;
+    display: grid;
+    gap: 4.4rem var(--gutter);
 
-    @media only screen and (min-width: 601px) {
-      display: grid;
+    @media (min-width: 601px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      grid-auto-rows: auto;
-      align-items: start;
     }
   }
 </style>

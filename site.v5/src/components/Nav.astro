@@ -10,7 +10,7 @@ import Navigation from './Navigation.astro';
   popovertarget="nav-menu"
   popovertargetaction="toggle"
 >
-  <Icon name="fa7-solid:bars"/>
+  <Icon name="fa7-solid:bars" aria-hidden="true" />
 </button>
 <nav id="nav-menu" popover="auto">
   <button
@@ -20,7 +20,7 @@ import Navigation from './Navigation.astro';
     popovertarget="nav-menu"
     popovertargetaction="hide"
   >
-    <Icon name="fa7-solid:bars"/>
+    <Icon name="fa7-solid:xmark" aria-hidden="true" />
   </button>
   <Navigation />
 </nav>
@@ -29,97 +29,65 @@ import Navigation from './Navigation.astro';
 </nav>
 
 <style>
-  button.nav-menu-toggle {
-    position: fixed;
-    top: calc(0.25 * var(--gutter));
-    right: calc(0.5 * var(--gutter));
-    border: none;
-
-    background-color: transparent;
-    font-size: 3.5rem;
-    color: var(--base);
+  .nav-menu-toggle {
+    position: absolute;
+    z-index: 3;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 2.2rem;
+    cursor: pointer;
 
     &:hover {
-      color: var(--dark-text-colour);
-    }
-
-    @media only screen and (min-width: 821px) {
-      display: none;
+      color: var(--pink);
     }
   }
 
-  nav#nav-menu {
-    & button.nav-close {
-      transform: none;
-      transition: transform 0.5s ease-in-out;
-      transition-behavior: allow-discrete;
-    }
+  .nav-close {
+    border-color: transparent;
   }
 
-  nav#nav-menu[popover] {
+  #nav-menu {
     position: fixed;
-    inset: 0 0 0 auto;      /* right side drawer */
+    inset: 0 0 0 auto;
     height: 100dvh;
-    width: 75vw;
+    width: min(100%, clamp(29rem, 80vw, 38rem));
     margin: 0;
-    padding: var(--gutter);
-    background: var(--light-text-colour);
+    padding: 1.2rem clamp(2rem, 6vw, 3.2rem) 3rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    color: var(--ink);
     border: none;
 
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    transition-behavior: allow-discrete;
-
-    @media only screen and (min-width: 601px) {
-      width: 60vw;
+    &::backdrop {
+      background: rgb(0 0 0 / 60%);
     }
   }
 
-  /* When open */
-  nav#nav-menu:popover-open {
-    opacity: 1;
-  }
-
-  nav#nav-menu[popover]::backdrop {
-    background: rgba(0, 0, 0, 0.0);
-    transition: background 520ms ease;
-    transition-behavior: allow-discrete;
-  }
-
-  nav#nav-menu:popover-open::backdrop {
-    background: rgba(0,0,0,.7);
-  }
-
-  nav#nav-menu:popover-open button.nav-close {
-    transform: rotate(-90deg);
-  }
-
-  @starting-style {
-    nav#nav-menu:popover-open {
-      opacity: 0;
-    }
-    nav#nav-menu:popover-open::backdrop {
-      background: rgba(0,0,0,.0);
+  @media (prefers-reduced-motion: no-preference) {
+    #nav-menu {
+      transition: opacity 180ms ease;
     }
 
-    nav#nav-menu:popover-open button.nav-close {
-      transform: none;
+    @starting-style {
+      #nav-menu:popover-open {
+        opacity: 0;
+      }
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    nav#nav-menu[popover],
-    nav#nav-menu[popover]::backdrop,
-    nav#site-nav:popover-open button.nav-close {
-      transition: none;
-    }
-  }
+  #side-nav { display: none }
 
-  nav#side-nav {
-    display: none;
-
-    @media only screen and (min-width: 821px) {
-      display: block;
-    }
+  @media (min-width: 821px) {
+    .nav-menu-toggle, #nav-menu { display: none }
+    #side-nav { display: block }
   }
 </style>
