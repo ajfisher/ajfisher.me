@@ -346,7 +346,8 @@ subsequent use.
 The team at the Rockwell Group lab are particularly adept at this as they are
 constantly looking at ways to merge digital and architectural experiences.
 
-<p class="mediacontainer letterbox"><iframe src="https://player.vimeo.com/video/21064909?h=092a49c0f9&portrait=0" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
+<p class="mediacontainer letterbox"><iframe title="Plug-In-Play"
+  src="https://player.vimeo.com/video/21064909?h=092a49c0f9&portrait=0" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
 
 <p class="caption"><a href="https://vimeo.com/21064909">Plug-In-Play</a> from <a href="https://vimeo.com/labatrockwell">labatrockwell</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
 
@@ -381,7 +382,8 @@ this product makes a move beyond the "twitter light" style interactions
 prevalent in Type A ambient technologies and forces a higher level of precision
 of the content that is produced on the printer.
 
-<p class="mediacontainer letterbox"><iframe src="https://player.vimeo.com/video/32796535?h=59f4deecd1" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
+<p class="mediacontainer letterbox"><iframe title="Hello Little Printer"
+  src="https://player.vimeo.com/video/32796535?h=59f4deecd1" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
 
 <p class="caption"><a href="https://vimeo.com/32796535">Hello Little Printer,</a>
 from <a href="https://vimeo.com/bergstudio">Berg</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
@@ -619,7 +621,8 @@ This piece of generative art was commissioned as part of the Zero1 Biennele
 (http://www.zero1biennial.org/) in San Jose, USA and installed in the eBay
 campus there.
 
-<p class="mediacontainer letterbox"><iframe src="https://player.vimeo.com/video/50146828?h=376e564f1b" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
+<p class="mediacontainer letterbox"><iframe title="Before us is the Salesman's House - Three Cycles"
+  src="https://player.vimeo.com/video/50146828?h=376e564f1b" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></p>
 
 <p class="caption"><a href="https://vimeo.com/50146828">Before us is the Salesman's House - Three Cycles</a>
 from <a href="https://vimeo.com/user313340">blprnt</a> on <a href="https://vimeo.com">Vimeo</a>.</p>

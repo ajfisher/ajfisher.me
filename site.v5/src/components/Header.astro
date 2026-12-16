@@ -7,8 +7,9 @@ import humanize from 'humanize-plus';
 import { longDate, imageTransform } from '../lib/utils.mjs';
 
 const {
-  title = "This is a title",
+  title: rawTitle = "This is a title",
   featureimage = '',
+  'featureimage-position': imagePosition,
   excerpt = '',
   date,
   updated,
@@ -22,288 +23,159 @@ const {
   uri,
 } = Astro.props;
 
-const titleClass = largetitle ? 'enlarge' : smalltitle ? 'shrink' : '';
+const Heading = isFeatured ? 'h2' : 'h1';
+const title = rawTitle.trim();
+const addStop = !/[.!?…]$/.test(title);
 ---
 <header>
-  {featureimage && (
-    <div class="headerimage">
-      <Image src={imageTransform(featureimage)} loading="lazy" alt=""
-        layout="constrained" width="1600" height="900" />
-    </div>
-  )}
-  {!featureimage && (
-    <div class="imagefill"></div>
-  )}
-  <div class="wrapper">
-    { !isFeatured && (
-      <h1 class={titleClass}>{title}</h1>
-    )}
-    { isFeatured && (
-      <h2 class={titleClass}><a href=`/${uri}`>{title}</a></h2>
-      <p class="featured">Featured post</p>
-    )}
-    { excerpt && (
-      <p class="lede">{excerpt}</p>
-      )}
-    { typeof(date) !== 'undefined' && (
-      <p class="date">Published: {longDate(date)}</p>
-    )}
-    { typeof(updated) !== 'undefined' && (
-      <p class="date">Updated: {longDate(updated)}</p>
-    )}
-    { readingTime > 0 && wordCount > 0 && (
-      <p class="postdata">
-        <span>
-          <Icon name="fa7-solid:clock"/>
-        </span>
-        <span>{readingTime} {humanize.pluralize(readingTime, "min", "mins")}
-        ({humanize.compactInteger(wordCount, 1)} words)</span>
-      </p>
-    )}
-    { featureimage !== '' && imageby !== '' && !isFeatured && (
-      <p class="postdata">
-        <span>
-          <Icon name="fa7-solid:camera"/>
-        </span>
-        <span>{imageby}</span>
-      </p>
-    )}
-    { postCount > 0 && (
-      <p class="postdata">
-        <span>
-          <Icon name="fa7-regular:newspaper"/>
-        </span>
-        <span>Read {postCount} {humanize.pluralize(postCount, "article")} in this topic</span>
-      </p>
+  <div class="art">
+    {featureimage && (
+      <Image src={imageTransform(featureimage)} priority alt=""
+        layout="constrained" width="1600" height={imagePosition ? undefined : 900}
+        style={{ objectPosition: imagePosition }} />
     )}
   </div>
+  <div class="wrapper">
+    <div>
+      <div class="title-block">
+        {isFeatured && <p>Featured post</p>}
+        <Heading class:list={{ enlarge: largetitle, shrink: smalltitle }}>
+          {isFeatured
+            ? <a href={`/${uri}`} class:list={{ 'full-stop': addStop }}>{title}</a>
+            : <span class:list={{ 'full-stop': addStop }}>{title}</span>}
+        </Heading>
+      </div>
+      {excerpt && <p>{excerpt}</p>}
+      <div class="details">
+        {date && <span>{longDate(date)}</span>}
+        {updated && <span>Updated {longDate(updated)}</span>}
+        {readingTime > 0 && wordCount > 0 && (
+          <span>
+            <Icon name="fa7-regular:clock" />
+            {readingTime} {humanize.pluralize(readingTime, "min", "mins")}
+            ({humanize.compactInteger(wordCount, 1)} words)
+          </span>
+        )}
+        {featureimage && imageby && !isFeatured && (
+          <span><Icon name="fa7-solid:camera" />{imageby}</span>
+        )}
+        {postCount > 0 && (
+          <span>
+            <Icon name="fa7-regular:newspaper"/>
+            Read {postCount} {humanize.pluralize(postCount, "article")} in this topic
+          </span>
+        )}
+      </div>
+    </div>
+  </div>
 </header>
-<style is:global>
+<style>
   header {
-    background: var(--darkened-grey);
-    background: -moz-radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
-    background: -webkit-radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
-    background: radial-gradient(circle, var(--dark-grey) 0%, var(--darkened-grey) 100% );
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
 
-    box-sizing: border-box;
-    border-bottom: 2px solid var(--highlight);
+    .art {
+      height: clamp(30rem, min(47vw, 56vh), 68rem);
+      background: linear-gradient(110deg, #fc307b 30%, #ff825e);
+      background: linear-gradient(110deg,
+        light-dark(#fc307b, #81234a) 30%, light-dark(#ff825e, #a1452e));
 
-    margin: 0;
-
-    -webkit-box-shadow: 0 0.5rem 0.8rem #aaa;
-       -moz-box-shadow: 0 0.5rem 0.8rem #aaa;
-            box-shadow: 0 0.65rem 0.8rem #aaa;
-
-    .headerimage, .imagefill {
-      width: 100%;
-      overflow: hidden;
-      min-height: 60vh;
-      height: 60vh;
-      height: clamp(60vh, 55vw, 70vh);
-      /**
-              // may not need these any more with clamp()
-      @media only screen and (min-width: 501px) {
-        min-height: 60vh;
+      @media (max-width: 820px) {
+        height: clamp(28rem, 44vh, 46rem);
       }
 
-      @media only screen and (min-width: 601px) {
-        min-height: 65vh;
-        height: 65vh;
+      &:not(:has(img)) { height: clamp(16rem, 16vw, 24rem) }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
+    }
 
-      @media only screen and (min-width: 821px) {
-        max-height: 60vh;
-        height: 60vh;
+    .wrapper {
+      width: var(--page-width);
+      max-width: 74rem;
+      margin-inline: auto;
+      padding-bottom: clamp(2.6rem, 3vw, 4rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @media (min-width: 821px) {
+        max-width: none;
+        grid-template-columns: var(--columns);
+        gap: var(--column-gap);
       }
-
-      @media only screen and (min-width: 1051px) {
-        max-height: 70vh;
-        height: 70vh;
-      }**/
     }
 
-    .imagefill {
-      /** Put the background gradient in**/
-      background-color: var(--darkened-grey);
-      background: linear-gradient(45deg, var(--dark-base) 30%, var(--highlight) 100%);
-    }
-
-    .headerimage img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    & div.wrapper {
-      margin:0;
-      width: 100vw;
-      margin-top: -10rem;
-      padding-top: 0rem;
-      padding-bottom: var(--gutter);
+    .title-block {
       position: relative;
-      z-index: 2;
+      background: var(--title-bg);
+      margin: clamp(-15rem, -10vw, -8rem) calc(-1 * var(--gutter)) 0;
+      padding: calc(var(--gutter) * .9) var(--gutter);
 
-      @media only screen and (min-width: 501px) {
-        margin-top: -12rem;
-        padding-bottom: calc(0.5 * var(--gutter));
+      @supports (color: light-dark(white, black)) {
+        --orange: light-dark(#d34010, #ff825e);
       }
 
-      @media only screen and (min-width: 1051px) {
-        max-width: 1020px;
-        margin: 0 auto;
-        margin-top: -15rem;
-      }
+      @media (max-width: 820px) { margin-right: 0 }
 
-      & h1, & h2 {
-        background-color: var(--light-base);
-        padding: var(--gutter);
-        color: var(--dark-base);
-        width: min-content;
-        min-width: 90vw;
-        min-height: 14rem;
-        box-sizing: border-box;
-        font-size: 4rem;
-        line-height: 4rem;
-        margin: 0;
-        display: flex;
-        align-items: center;
-
-        &.enlarge {
-          font-size: 5rem;
-          line-height: 5rem;
-
-          @media only screen and (min-width: 601px) {
-            font-size: 6rem;
-            line-height: 6rem;
-          }
-
-          @media only screen and (min-width: 821px) {
-            font-size: 7rem;
-            line-height: 7rem;
-          }
-        }
-
-        &.shrink {
-
-          @media only screen and (min-width: 601px) {
-            font-size: 4.5rem;
-            line-height: 4.5rem;
-          }
-
-          @media only screen and (min-width: 821px) {
-            font-size: 5rem;
-            line-height: 5rem;
-          }
-        }
-
-        & a, & a:visited {
-          background: none;
-          padding: 0;
-          color: inherit;
-        }
-
-        & a:hover, & a:visited:hover {
-          color: var(--dark-grey);
-        }
-
-        @media only screen and (min-width: 501px) {
-          min-width: 80vw;
-        }
-
-        @media only screen and (min-width: 601px) {
-          padding: var(--gutter);
-          max-width: 70vw;
-          font-size: 5rem;
-          line-height: 5rem;
-        }
-
-        @media only screen and (min-width: 821px) {
-          font-size: 6rem;
-          line-height: 6rem;
-          width: 61vw;
-          max-height: 40vh;
-          min-width: 70vw;
-        }
-
-        @media only screen and (min-width: 1051px) {
-          min-width: 67%;
-          width: 67%;
-        }
-      }
-
-      & p {
-        color: var(--light-text-colour);
-        padding: 0 var(--gutter);
-        font-size: 1.8rem;
-        margin: var(--gutter) 0;
-        margin-block-end: 0;
-        box-sizing: border-box;
-        width: min-content;
-        min-width: 70vw;
-
-        @media only screen and (min-width: 601px) {
-          font-size: 2rem;
-          padding: 0 var(--gutter);
-          margin: calc(0.5 * var(--gutter)) 0;
-        }
-
-        @media only screen and (min-width: 821px) {
-          font-size: 2.2rem;
-          max-width: 61vw;
-        }
-
-        @media only screen and (min-width: 1051px) {
-          min-width: 67%;
-        }
-      }
-
-      & p.featured {
-        color: var(--highlight);
+      p {
+        margin: 0 0 1.2rem;
+        color: var(--ink);
+        font: 700 1.35rem/1.25 var(--heading-font-family);
         text-transform: uppercase;
-        font-size: 1.8rem;
-        text-decoration: underline;
+        letter-spacing: .1em;
       }
 
-      & p.lede {
-        font-size: 1.8rem;
-        font-weight: normal;
+      h1, h2 {
+        margin: 0;
+        font-size: clamp(3.7rem, 4.7vw, 6.4rem);
+        line-height: 1.02;
+        letter-spacing: -.035em;
+        color: var(--pink);
 
-        @media only screen and (min-width: 601px) {
-          font-size: 2.2rem;
+        @media (max-width: 410px) {
+          font-size: clamp(2.8rem, 9vw, 3.7rem);
+        }
+
+        &.enlarge { font-size: clamp(4.2rem, 5.3vw, 7.6rem) }
+        &.shrink { font-size: clamp(min(8.8vw, 3.2rem), 4vw, 5.4rem) }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+
+          &:hover { color: var(--ink) }
         }
       }
 
-      & p.date {
-        color: var(--light-base);
+      + p {
+        margin: 2.2rem 0 0;
+        font-size: clamp(1.9rem, 1.8vw, 2.4rem);
+        line-height: 1.45;
+        letter-spacing: -.015em;
+        text-wrap: pretty;
       }
+    }
 
-      & p.postdata {
-        font-size: 1.8rem;
-        color: var(--lightened-grey);
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 2rem;
+      font: 550 1.5rem/1.4 var(--heading-font-family);
+      color: var(--muted);
+
+      &:not(:empty) { margin-top: 1.8rem }
+
+      span {
         display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
         align-items: center;
-        gap: calc(0.20 * var(--gutter));
-        min-width: 100%;
-        margin-left: -0.2em;
+        gap: .6rem;
 
-        @media only screen and (min-width: 601px) {
-          font-size: 2rem;
-        }
-
-        @container (min-width: 400px) {
-          gap: calc(0.5 * var(--gutter));
-        }
-
-        & span {
-          & svg {
-            font-size: 2.5rem;
-            display: inline-block;
-          }
-        }
+        svg { flex-shrink: 0 }
       }
     }
   }

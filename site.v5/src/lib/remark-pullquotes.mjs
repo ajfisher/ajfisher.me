@@ -1,34 +1,32 @@
+import { toString } from 'mdast-util-to-string';
 import { visit } from 'unist-util-visit';
 
 export default function remarkPullQuotes() {
   return (tree) => {
     visit(tree, 'paragraph', (node) => {
-      // 1. Find the <b> tag to trigger the logic
-      const bIndex = node.children.findIndex(
+      const start = node.children.findIndex(
         (child) => child.type === 'html' && child.value === '<b>'
       );
+      if (start === -1) return;
 
-      if (bIndex !== -1) {
-        // 2. Extract the text for the pullquote attribute
-        // In the AST, the text is the node immediately following the <b> tag
-        let pullquote = node.children[bIndex + 1]?.value || '';
+      const end = node.children.findIndex((child, index) =>
+        index > start && child.type === 'html' && child.value === '</b>'
+      );
+      if (end === -1) return;
 
-        if (pullquote) {
-          // Capitalization and escaping to match legacy logic
-          pullquote = pullquote[0].toUpperCase() + pullquote.substring(1);
-          pullquote = pullquote.replace(/"/g, '&quot;');
+      // Keep links and emphasis in the prose and copy only their text.
+      // The HTML serializer handles escaping the attribute.
+      const quote = toString(node.children.slice(start + 1, end), {
+        includeHtml: false,
+      }).trim();
+      if (!quote) return;
 
-          // 3. Update the paragraph node properties
-          // We don't touch node.children here, so the <b> tags remain intact
-          node.data = {
-            hName: 'p',
-            hProperties: {
-              className: ['has-pullquote'],
-              'data-pullquote': pullquote,
-            },
-          };
-        }
-      }
+      node.data ??= {};
+      node.data.hProperties = {
+        ...node.data.hProperties,
+        className: ['has-pullquote'],
+        'data-pullquote': quote[0].toUpperCase() + quote.slice(1),
+      };
     });
   };
 }

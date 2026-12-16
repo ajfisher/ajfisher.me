@@ -12,9 +12,22 @@ const {
 } = Astro.props;
 ---
 
-  <h2>{title}</h2>
-  <p class="published">
-    Published on {longDate(publicationDate)} by {author}
-  </p>
-  <Tags { ...{ tags } } />
+<h2>{title}</h2>
+<p>Published on {longDate(publicationDate)} by {author}</p>
+<Tags { ...{ tags } } />
 
+<style>
+  h2 {
+    border-top: 1px solid var(--rule);
+    padding-top: 2.4rem;
+    font-size: 2.4rem;
+    line-height: 1.16;
+    letter-spacing: -.025em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font: 500 1.5rem/1.5 var(--heading-font-family);
+  }
+</style>

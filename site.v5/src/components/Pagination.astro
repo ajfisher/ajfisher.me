@@ -14,9 +14,9 @@ for (let i = 1; i <= page.lastPage; i++) {
   archivePages.push(archivePage);
 }
 ---
-<nav class="pagination" aria-label="Pagination navigation">
+<nav aria-label="Pagination navigation">
   { page.url.prev && (
-    <a href={page.url.prev} rel="prev">
+    <a href={page.url.prev} rel="prev" aria-label="Previous page">
       <Icon name="fa7-solid:angle-left" />
     </a>
   )}
@@ -24,7 +24,6 @@ for (let i = 1; i <= page.lastPage; i++) {
   { archivePages.map(archivePage => (
     <a
       href={archivePage.uri}
-      class={archivePage.current ? 'current' : ''}
       aria-current={archivePage.current ? 'page' : null}
     >
       {archivePage.page}
@@ -32,54 +31,33 @@ for (let i = 1; i <= page.lastPage; i++) {
   )) }
 
   { page.url.next && (
-    <a href={page.url.next} rel="next">
+    <a href={page.url.next} rel="next" aria-label="Next page">
       <Icon name="fa7-solid:angle-right" />
     </a>
   )}
 </nav>
 <style>
-  nav.pagination {
-    padding: var(--gutter);
-    flex-flow: row wrap;
-    justify-content: center;
+  nav {
+    margin-top: 4rem;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font: 600 1.8rem/1 var(--heading-font-family);
 
-    & a {
-      margin: 0 calc(0.25 * var(--gutter));
-      padding: calc(0.25 * var(--gutter)) calc(1 * var(--gutter));
+    a {
+      display: grid;
+      place-items: center;
+      min-width: 4.4rem;
+      min-height: 4.4rem;
+      text-decoration: none;
 
-      background-color: inherit;
-      color: var(--dark-base);
+      &:hover { text-decoration: underline }
 
-      @media only screen and (min-width: 601px) {
-        margin: 0 calc(0.25 * var(--gutter));
-        padding: calc(0.25 * var(--gutter)) calc(0.5 * var(--gutter));
+      &[aria-current="page"] {
+        background: var(--pink);
+        color: var(--paper);
+        border-radius: .6rem;
       }
-
-      @media only screen and (min-width: 821px) {
-        padding: calc(0.25 * var(--gutter)) calc(0.25 * var(--gutter));
-      }
-    }
-
-    & a:first-child {
-      margin-left: 0;
-    }
-
-    & a:last-child {
-      margin-right: 0;
-    }
-
-    & a:hover {
-      color: var(--dark-text-colour);
-    }
-
-    & a.current {
-      background-color: var(--dark-base);
-      color: var(--light-text-colour);
-    }
-
-    & a.current:hover {
-      color: var(--light-base);
     }
   }
 </style>

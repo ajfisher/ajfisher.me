@@ -5,6 +5,10 @@ import { z } from 'astro/zod';
 import { pageUri, postUri } from './lib/content-route.mjs';
 import { slugifyTag } from './lib/utils.mjs';
 
+const imagePosition = z.string()
+  .regex(/^(?:100|\d{1,2})% (?:100|\d{1,2})%$/)
+  .optional();
+
 const buildBaseSchema = (image) => z.object({
   title: z.string(),
 
@@ -26,7 +30,9 @@ const buildBaseSchema = (image) => z.object({
 
   // image path
   featureimage: image().optional(),
+  'featureimage-position': imagePosition,
   listimage: image().optional(),
+  'listimage-position': imagePosition,
   imageby: z.string().optional(),
   imagelink: z.string().optional(),
 

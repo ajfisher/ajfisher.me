@@ -19,38 +19,18 @@ if (tags && tags.length > 0) {
 
 ---
 { tags.length > 0 && (
-  <p>Tags:</p>
-  <p class="tags">
+  <nav aria-label="Post tags">
     {tags.map(tag => (
       <a href=`/tagged/${tag.slug}/`>{tag.name}</a>
     ))}
-  </p>
+  </nav>
 )}
 <style>
-  p.tags {
-    display: none;
-
-    @media only screen and (min-width: 821px) {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      flex-direction: row;
-      gap: calc(0.25 * var(--gutter));
-
-      margin-bottom: var(--gutter);
-      margin-top: calc(-0.5 * var(--gutter));
-
-
-      & a {
-        font-size: 2rem;
-        background: var(--dark-grey);
-        padding: 0 0.5rem;
-        border-radius: 0.2rem;
-      }
-
-      & a:hover, a:visited:hover {
-        color: var(--light-base);
-      }
-    }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+    gap: .8rem 1.2rem;
+    font: 600 1.55rem/1.4 var(--heading-font-family);
   }
 </style>

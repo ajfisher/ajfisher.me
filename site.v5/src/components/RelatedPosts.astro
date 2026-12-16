@@ -9,3 +9,10 @@ const { relatedPosts } = Astro.props;
     <ListItems items={relatedPosts} compact={true} />
   </aside>
 )}
+<style>
+  aside {
+    margin-top: 5rem;
+
+    h2 { font-size: clamp(2.6rem, 2.8vw, 3.6rem) }
+  }
+</style>

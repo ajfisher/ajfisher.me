@@ -47,4 +47,10 @@ You can listen to the full podcast on the embed below or else find it on
 [SoundCloud](https://soundcloud.com/user-401188774/evo-78-chatgpt-and-generative-ai-in-the-enterprise) or
 [Spotify](https://open.spotify.com/episode/0DTUCwTJnvbvpKz0RhxfNb?go=1&sp_cid=3e6861c48d329bf3ddac73deb865cab4&nd=1)
 
-<p class="mediacontainer"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1448054062&color=%23ff5e9a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/user-401188774" title="Evolution Exchange Australia Podcast" target="_blank" style="color: #cccccc; text-decoration: none;">Evolution Exchange Australia Podcast</a> · <a href="https://soundcloud.com/user-401188774/evo-78-chatgpt-and-generative-ai-in-the-enterprise" title="Evo #78 - ChatGPT And Generative AI In The Enterprise" target="_blank" style="color: #cccccc; text-decoration: none;">Evo #78 - ChatGPT And Generative AI In The Enterprise</a></div></p>
+<p class="mediacontainer podcast"><iframe
+  title="ChatGPT and Generative AI in the Enterprise on SoundCloud"
+  loading="lazy" allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1448054062&color=%23ff5e9a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe></p>
+
+<p class="caption"><a href="https://soundcloud.com/user-401188774">Evolution Exchange Australia Podcast</a> ·
+<a href="https://soundcloud.com/user-401188774/evo-78-chatgpt-and-generative-ai-in-the-enterprise">Evo #78 - ChatGPT And Generative AI In The Enterprise</a></p>

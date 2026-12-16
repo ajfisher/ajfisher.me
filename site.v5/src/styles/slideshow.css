@@ -19,11 +19,15 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    touch-action: pan-x;
     height: var(--ss-active-height, auto);
     transition: height 0.24s ease;
     scrollbar-width: none;
     -ms-overflow-style: none;
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+      transition: none;
+    }
 
     &::-webkit-scrollbar {
       width: 0;
@@ -47,31 +51,6 @@
         margin: 0;
         padding: 0 !important;
       }
-
-      > img,
-      > p > img {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-
-      > p + p {
-        margin-top: calc(0.25 * var(--gutter));
-      }
-
-      > img + em,
-      > em,
-      > p > img + em,
-      > p + p > em:only-child {
-        font-size: 1.8rem;
-        font-style: normal;
-        background-color: var(--dark-grey);
-        color: var(--light-text-colour);
-        display: inline-block;
-        border-radius: 0.2rem;
-        border-bottom: 0.4rem solid var(--light-base);
-        padding: 0.2rem 0.5rem;
-      }
     }
   }
 
@@ -90,8 +69,8 @@
       transition: opacity 0.25s ease, background-color 0.25s ease;
       border: none;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--dark-grey) 72%, transparent);
-      color: var(--light-text-colour);
+      background: color-mix(in srgb, #2b2b2b 72%, transparent);
+      color: #fff;
       width: 4.8rem;
       height: 4.8rem;
       padding: 0;
@@ -100,12 +79,18 @@
       justify-content: center;
       cursor: pointer;
 
+      @media only screen and (max-width: 680px) {
+        width: 4.2rem;
+        height: 4.2rem;
+      }
+
       &:hover {
-        background: var(--highlight);
+        background: var(--orange);
+        color: #201e20;
       }
 
       &:focus-visible {
-        outline: 2px solid var(--highlight);
+        outline: 2px solid var(--orange);
         outline-offset: 2px;
       }
 
@@ -118,6 +103,11 @@
         width: 2.2rem;
         height: 2.2rem;
         pointer-events: none;
+
+        @media only screen and (max-width: 680px) {
+          width: 1.9rem;
+          height: 1.9rem;
+        }
       }
     }
 
@@ -132,6 +122,10 @@
     > [data-ss-action='toggle'] {
       left: 50%;
       transform: translate(-50%, -50%);
+
+      @media (prefers-reduced-motion: reduce) {
+        display: none;
+      }
 
       .ss-icon-play {
         display: none;
@@ -156,13 +150,19 @@
     z-index: 6;
     margin: 0;
     font-size: 1.6rem;
-    color: var(--light-text-colour);
-    background: color-mix(in srgb, var(--dark-grey) 78%, transparent);
+    color: #fff;
+    background: color-mix(in srgb, #2b2b2b 78%, transparent);
     border-radius: 0.2rem;
     box-shadow: inset 0 -0.2rem
-      color-mix(in srgb, var(--dark-grey) 72%, transparent);
+      color-mix(in srgb, #2b2b2b 72%, transparent);
     overflow: hidden;
     padding: 0.2rem 0.6rem 0.45rem;
+
+    @media only screen and (max-width: 680px) {
+      font-size: 1.4rem;
+      top: 0.6rem;
+      right: 0.6rem;
+    }
 
     > .ss-status-progress {
       position: absolute;
@@ -174,8 +174,12 @@
       height: 0.2rem;
       transform-origin: left center;
       transform: scaleX(1);
-      background: var(--highlight);
+      background: var(--orange);
       pointer-events: none;
+
+      @media (prefers-reduced-motion: reduce) {
+        display: none;
+      }
     }
   }
 
@@ -189,9 +193,7 @@
   }
 
   &[data-ss-enhanced='false'] {
-    > .ss-status > .ss-status-progress {
-      display: none;
-    }
+    > .ss-controls, > .ss-status { display: none }
   }
 
   &[data-ss-paused='true'] {
@@ -208,34 +210,5 @@
 
   to {
     transform: scaleX(0);
-  }
-}
-
-@media only screen and (max-width: 680px) {
-  .ss {
-    > .ss-controls > button {
-      width: 4.2rem;
-      height: 4.2rem;
-
-      .ss-icon {
-        width: 1.9rem;
-        height: 1.9rem;
-      }
-    }
-
-    > .ss-status {
-      font-size: 1.4rem;
-      top: 0.6rem;
-      right: 0.6rem;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ss {
-    > .ss-track {
-      scroll-behavior: auto;
-      transition: none;
-    }
   }
 }

@@ -15,14 +15,14 @@
                 "similarity": 0.5924032913959753
             },
             {
-                "file": "2026-06-13-fail-fast-fix-faster.md",
-                "slug": "fail-fast-fix-faster",
-                "similarity": 0.584901527361316
-            },
-            {
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
                 "slug": "mistral-3-small-local-ai",
                 "similarity": 0.584067464874304
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.5775788914644687
             },
             {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
@@ -40,6 +40,11 @@
                 "similarity": 0.5193366030802613
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.516090007598009
+            },
+            {
                 "file": "2025-11-19-make-web-development-fun-again.md",
                 "slug": "make-web-development-fun-again",
                 "similarity": 0.5121474043570279
@@ -48,11 +53,6 @@
                 "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
                 "slug": "ai-infographic-wars-chatgpt-gemini",
                 "similarity": 0.508631702667423
-            },
-            {
-                "file": "2023-08-31-ai-works-now.md",
-                "slug": "ai-works-now",
-                "similarity": 0.5059514626691728
             }
         ]
     },
@@ -65,6 +65,11 @@
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
                 "slug": "now-or-never-growth-opportunities-in-retail",
                 "similarity": 0.858959586475707
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.8097937060015676
             },
             {
                 "file": "2010-04-13-adobe-narayens-kingdom-for-a-plan.md",
@@ -105,11 +110,6 @@
                 "file": "2009-10-09-web-directions-south-2009-cloud-sourcing-the-business.md",
                 "slug": "web-directions-south-2009-cloud-sourcing-the-business",
                 "similarity": 0.6946477495738695
-            },
-            {
-                "file": "2010-06-27-a-telling-quarter-for-android.md",
-                "slug": "a-telling-quarter-for-android",
-                "similarity": 0.6930969733204204
             }
         ]
     },
@@ -131,7 +131,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.7942011212722709
+                "similarity": 0.7783503509097888
             },
             {
                 "file": "2016-02-11-moving-to-metalsmith.md",
@@ -260,7 +260,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5711760867459335
+                "similarity": 0.5742976482848221
             },
             {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
@@ -461,6 +461,11 @@
         "hash": "0984719c11527a976b29c65355d7e8ec36648ca9b80d52db7f0fa860f7e32439",
         "post_similarity": [
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 1.12099212511578
+            },
+            {
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 1.0330303390251485
@@ -504,11 +509,6 @@
                 "file": "2025-01-28-deepseek-r1-geography-bias.md",
                 "slug": "deepseek-r1-geography-bias",
                 "similarity": 0.7031026089108433
-            },
-            {
-                "file": "2026-02-26-mercury-2-diffusion-agents.md",
-                "slug": "mercury-2-diffusion-agents",
-                "similarity": 0.6998615997288481
             }
         ]
     },
@@ -518,6 +518,11 @@
         "hash": "46bd89a5db55e5f16a57a8c5e979747b23e3831338450385d4de607f59a4ca3b",
         "post_similarity": [
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.7489800437909746
+            },
+            {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
                 "slug": "scaling-coding-agents-without-breaking-your-dev-team",
                 "similarity": 0.6853992138241936
@@ -526,6 +531,11 @@
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.6846900446030154
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6348676053879173
             },
             {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
@@ -556,16 +566,6 @@
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
                 "slug": "llm-advisory-group-local-subscriptions",
                 "similarity": 0.5949501488741312
-            },
-            {
-                "file": "2026-06-13-fail-fast-fix-faster.md",
-                "slug": "fail-fast-fix-faster",
-                "similarity": 0.5900814564856321
-            },
-            {
-                "file": "2026-07-28-two-stable-ai-futures.md",
-                "slug": "two-stable-ai-futures",
-                "similarity": 0.582164839159179
             }
         ]
     },
@@ -766,6 +766,11 @@
                 "similarity": 0.6916310787033751
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6430592019989434
+            },
+            {
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 0.6080530590427229
@@ -781,19 +786,14 @@
                 "similarity": 0.5492807900515494
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.5437745647394417
+            },
+            {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
                 "similarity": 0.5402551098787172
-            },
-            {
-                "file": "2008-02-12-why-industries-can-still-be-revolutionised-on-the-web.md",
-                "slug": "why-industries-can-still-be-revolutionised-on-the-web",
-                "similarity": 0.536760234737097
-            },
-            {
-                "file": "2010-09-29-software-is-a-race-to-zero-how-do-you-create-revenue-then.md",
-                "slug": "software-is-a-race-to-zero-how-do-you-create-revenue-then",
-                "similarity": 0.5316403028110579
             }
         ]
     },
@@ -805,7 +805,7 @@
             {
                 "file": "2026-06-13-fail-fast-fix-faster.md",
                 "slug": "fail-fast-fix-faster",
-                "similarity": 1.102027975268875
+                "similarity": 1.0912886769678742
             },
             {
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
@@ -828,6 +828,11 @@
                 "similarity": 0.7167124829307915
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.708857461225876
+            },
+            {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.6998615997288481
@@ -846,11 +851,6 @@
                 "file": "2024-09-05-flux-loras-comicbook-experiments.md",
                 "slug": "flux-loras-comicbook-experiments",
                 "similarity": 0.6405847167481821
-            },
-            {
-                "file": "2025-12-22-ai-incentives-power.md",
-                "slug": "ai-incentives-power",
-                "similarity": 0.6217967653705352
             }
         ]
     },
@@ -917,6 +917,11 @@
         "hash": "7c2871f73ff47132788ca13ec887592916f4bb59873f72badc8bc524a0c5e364",
         "post_similarity": [
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.9625945745925761
+            },
+            {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
                 "slug": "software-engineering-reimagined-ai-native-era",
                 "similarity": 0.8590006836816642
@@ -927,14 +932,14 @@
                 "similarity": 0.8401179105260641
             },
             {
-                "file": "2026-06-13-fail-fast-fix-faster.md",
-                "slug": "fail-fast-fix-faster",
-                "similarity": 0.8189005368319225
-            },
-            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.8185114815849633
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.8112158776533228
             },
             {
                 "file": "2025-06-26-hands-on-gemini-cli.md",
@@ -957,14 +962,9 @@
                 "similarity": 0.7272573954310156
             },
             {
-                "file": "2024-06-19-follow-me-i-think-i-know-what-im-doing.md",
-                "slug": "follow-me-i-think-i-know-what-im-doing",
-                "similarity": 0.7163411017166148
-            },
-            {
-                "file": "2026-09-24-information-design-agentic-age.md",
-                "slug": "information-design-agentic-age",
-                "similarity": 0.6853992138241936
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.7193784356496358
             }
         ]
     },
@@ -1056,11 +1056,6 @@
                 "similarity": 0.594703207357858
             },
             {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5738684961021318
-            },
-            {
                 "file": "2007-04-29-when-css-goes-bad.md",
                 "slug": "when-css-goes-bad",
                 "similarity": 0.5358469766022539
@@ -1073,7 +1068,12 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.4991295588324531
+                "similarity": 0.5172560822551788
+            },
+            {
+                "file": "2015-09-07-js-not-just-language-of-the-web.md",
+                "slug": "js-not-just-language-of-the-web",
+                "similarity": 0.5127403362828549
             },
             {
                 "file": "2007-12-19-sms-bamboozlement.md",
@@ -1128,14 +1128,14 @@
                 "similarity": 0.6138031413710534
             },
             {
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.6037071348574101
+            },
+            {
                 "file": "2025-06-26-hands-on-gemini-cli.md",
                 "slug": "hands-on-gemini-cli",
                 "similarity": 0.5946107142616887
-            },
-            {
-                "file": "2025-12-22-ai-incentives-power.md",
-                "slug": "ai-incentives-power",
-                "similarity": 0.5665474348785183
             }
         ]
     },
@@ -1165,6 +1165,11 @@
                 "similarity": 0.6831563799756326
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6666918975894867
+            },
+            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.6579972492901612
@@ -1188,11 +1193,6 @@
                 "file": "2025-11-05-strategy-ai.md",
                 "slug": "strategy-ai",
                 "similarity": 0.5566281967903147
-            },
-            {
-                "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
-                "slug": "software-engineering-reimagined-ai-native-era",
-                "similarity": 0.5477268319364569
             }
         ]
     },
@@ -1204,7 +1204,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.8614209280727605
+                "similarity": 0.9180824298633883
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
@@ -1680,7 +1680,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5228156879784319
+                "similarity": 0.5225481306467512
             },
             {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
@@ -1864,6 +1864,11 @@
                 "similarity": 0.614197487056886
             },
             {
+                "file": "2015-09-07-js-not-just-language-of-the-web.md",
+                "slug": "js-not-just-language-of-the-web",
+                "similarity": 0.6026900080312326
+            },
+            {
                 "file": "2017-08-12-embodied-bots.md",
                 "slug": "embodied-bots",
                 "similarity": 0.6001403590146055
@@ -1872,11 +1877,6 @@
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
                 "slug": "mistral-3-small-local-ai",
                 "similarity": 0.5981282017463682
-            },
-            {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5963460013009562
             }
         ]
     },
@@ -1931,9 +1931,9 @@
                 "similarity": 0.47301481208341306
             },
             {
-                "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
-                "slug": "llm-advisory-group-local-subscriptions",
-                "similarity": 0.4633421931386918
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.471770312468287
             }
         ]
     },
@@ -1973,11 +1973,6 @@
                 "similarity": 0.5501739444217697
             },
             {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5481196683632323
-            },
-            {
                 "file": "2014-05-04-device-api-safari.md",
                 "slug": "device-api-safari",
                 "similarity": 0.5347862886193304
@@ -1986,6 +1981,11 @@
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
                 "slug": "ddd-jsiot-workshop",
                 "similarity": 0.5250577049321059
+            },
+            {
+                "file": "2015-09-07-js-not-just-language-of-the-web.md",
+                "slug": "js-not-just-language-of-the-web",
+                "similarity": 0.5205666513897259
             },
             {
                 "file": "2007-04-23-why-is-css-such-a-painful-tool.md",
@@ -1997,57 +1997,57 @@
     {
         "file": "2023-02-14-podcast-enterprise-ai.md",
         "slug": "podcast-enterprise-ai",
-        "hash": "6d48b05e0dca706d5dc6ddc34a7439c27882981004c5ca33e6f236cb6de255d7",
+        "hash": "3cca06312c0b4f3d6f5ae7155358de9ce12972fa3a8d0a7e7c135e75cde744d7",
         "post_similarity": [
             {
                 "file": "2023-02-28-generative-ai-vfx-workflows.md",
                 "slug": "generative-ai-vfx-workflows",
-                "similarity": 0.7564195093902195
-            },
-            {
-                "file": "2025-03-26-chatgpt-4o-image-generation-update.md",
-                "slug": "chatgpt-4o-image-generation-update",
-                "similarity": 0.5873984055205029
-            },
-            {
-                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
-                "slug": "chatgpt-style-transfer-experiments",
-                "similarity": 0.5800288935599834
-            },
-            {
-                "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
-                "slug": "ai-infographic-wars-chatgpt-gemini",
-                "similarity": 0.5449320679298655
-            },
-            {
-                "file": "2025-11-05-strategy-ai.md",
-                "slug": "strategy-ai",
-                "similarity": 0.5385399838534706
-            },
-            {
-                "file": "2024-06-15-bias-in-generative-image-models.md",
-                "slug": "bias-in-generative-image-models",
-                "similarity": 0.5341955386284146
-            },
-            {
-                "file": "2025-10-23-atlas-ai-browser-strategy-divide.md",
-                "slug": "atlas-ai-browser-strategy-divide",
-                "similarity": 0.5252601334331218
+                "similarity": 0.8441189407584074
             },
             {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
-                "similarity": 0.521229122508344
+                "similarity": 0.6933386338040224
             },
             {
-                "file": "2017-08-12-embodied-bots.md",
-                "slug": "embodied-bots",
-                "similarity": 0.5016792509093373
+                "file": "2025-11-05-strategy-ai.md",
+                "slug": "strategy-ai",
+                "similarity": 0.6911072938842473
+            },
+            {
+                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
+                "slug": "chatgpt-style-transfer-experiments",
+                "similarity": 0.6741540172823718
+            },
+            {
+                "file": "2025-03-26-chatgpt-4o-image-generation-update.md",
+                "slug": "chatgpt-4o-image-generation-update",
+                "similarity": 0.6448108071991439
             },
             {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
-                "similarity": 0.49774580804105695
+                "similarity": 0.6415401645852683
+            },
+            {
+                "file": "2025-10-23-atlas-ai-browser-strategy-divide.md",
+                "slug": "atlas-ai-browser-strategy-divide",
+                "similarity": 0.631044444265413
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6233862997933904
+            },
+            {
+                "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
+                "slug": "ai-infographic-wars-chatgpt-gemini",
+                "similarity": 0.6037071348574101
+            },
+            {
+                "file": "2025-12-22-ai-incentives-power.md",
+                "slug": "ai-incentives-power",
+                "similarity": 0.5848454696190629
             }
         ]
     },
@@ -2149,6 +2149,11 @@
                 "similarity": 0.5485200490071969
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.5375363998040182
+            },
+            {
                 "file": "2009-07-26-case-study-django-agile-sportsgirl-redevelopment.md",
                 "slug": "case-study-django-agile-sportsgirl-redevelopment",
                 "similarity": 0.5350666128191041
@@ -2157,11 +2162,6 @@
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
                 "slug": "now-or-never-growth-opportunities-in-retail",
                 "similarity": 0.498369789552339
-            },
-            {
-                "file": "2010-06-23-why-google-is-a-more-typical-business-than-you-think.md",
-                "slug": "why-google-is-a-more-typical-business-than-you-think",
-                "similarity": 0.48397309235735675
             }
         ]
     },
@@ -2191,6 +2191,11 @@
                 "similarity": 0.55249967661511
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.5370459127536643
+            },
+            {
                 "file": "2009-10-09-web-directions-south-2009-cloud-sourcing-the-business.md",
                 "slug": "web-directions-south-2009-cloud-sourcing-the-business",
                 "similarity": 0.4901323166685353
@@ -2214,11 +2219,6 @@
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 0.47363746123000317
-            },
-            {
-                "file": "2012-02-24-humanising-the-internet-of-things.md",
-                "slug": "humanising-the-internet-of-things",
-                "similarity": 0.4717358248833856
             }
         ]
     },
@@ -2292,7 +2292,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6021902495603865
+                "similarity": 0.6013955464054782
             },
             {
                 "file": "2010-01-28-ipad-almost-great.md",
@@ -2580,6 +2580,11 @@
                 "similarity": 1.021534099438016
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 1.0016440556651443
+            },
+            {
                 "file": "2025-11-05-strategy-ai.md",
                 "slug": "strategy-ai",
                 "similarity": 0.8622523686725396
@@ -2613,11 +2618,6 @@
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
                 "slug": "mistral-3-small-local-ai",
                 "similarity": 0.7070624093694968
-            },
-            {
-                "file": "2009-10-09-web-directions-south-2009-cloud-sourcing-the-business.md",
-                "slug": "web-directions-south-2009-cloud-sourcing-the-business",
-                "similarity": 0.7048269525069436
             }
         ]
     },
@@ -2654,7 +2654,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.46618465884138344
+                "similarity": 0.47452638140883047
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -2828,6 +2828,11 @@
                 "similarity": 0.6981695027302667
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.6833971169625667
+            },
+            {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.683070583370821
@@ -2841,11 +2846,6 @@
                 "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
                 "slug": "ai-infographic-wars-chatgpt-gemini",
                 "similarity": 0.6574473233290213
-            },
-            {
-                "file": "2026-02-03-openclaw-raspberrypi-howto.md",
-                "slug": "openclaw-raspberrypi-howto",
-                "similarity": 0.6425880617109029
             }
         ]
     },
@@ -2855,14 +2855,19 @@
         "hash": "583757bd8cbde80d5862842fbe5d855ff1e4b787ef779b9745015a0dee16c494",
         "post_similarity": [
             {
-                "file": "2026-06-13-fail-fast-fix-faster.md",
-                "slug": "fail-fast-fix-faster",
-                "similarity": 0.7838263888699616
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.8345203375393199
             },
             {
                 "file": "2026-02-26-mercury-2-diffusion-agents.md",
                 "slug": "mercury-2-diffusion-agents",
                 "similarity": 0.7672209647471655
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.7663799164606501
             },
             {
                 "file": "2026-02-03-openclaw-raspberrypi-howto.md",
@@ -2898,11 +2903,6 @@
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.6331866999338512
-            },
-            {
-                "file": "2025-02-27-when-will-ai-disrupt-travel.md",
-                "slug": "when-will-ai-disrupt-travel",
-                "similarity": 0.6235109669740739
             }
         ]
     },
@@ -3085,7 +3085,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 1.1436102793986755
+                "similarity": 1.1053033535804642
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
@@ -3120,7 +3120,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.826196127118664
+                "similarity": 0.8143698687855143
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -3194,57 +3194,57 @@
     {
         "file": "2015-09-07-js-not-just-language-of-the-web.md",
         "slug": "js-not-just-language-of-the-web",
-        "hash": "d660c5db5c3b23aad06280210ec5bcdb864d6da3d369f0c30ceaa5eb441f9ece",
+        "hash": "ed4107c16bf899aa9446ad63b497c85b8903eee87c065d2de527892d20ee05ce",
         "post_similarity": [
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 1.1436102793986755
+                "similarity": 1.1053033535804642
             },
             {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
                 "slug": "ddd-jsiot-workshop",
-                "similarity": 0.919138848874355
+                "similarity": 0.984460715668412
             },
             {
                 "file": "2017-08-12-embodied-bots.md",
                 "slug": "embodied-bots",
-                "similarity": 0.8614209280727605
-            },
-            {
-                "file": "2015-05-04-pebble-controlled-leds.md",
-                "slug": "pebble-controlled-leds",
-                "similarity": 0.8214732525532784
+                "similarity": 0.9180824298633883
             },
             {
                 "file": "2015-04-15-make-js-robotics-launch.md",
                 "slug": "make-js-robotics-launch",
-                "similarity": 0.7954950412099242
+                "similarity": 0.8762620742431999
+            },
+            {
+                "file": "2015-05-04-pebble-controlled-leds.md",
+                "slug": "pebble-controlled-leds",
+                "similarity": 0.814144329429701
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
                 "slug": "road-to-interchange",
-                "similarity": 0.7942011212722709
+                "similarity": 0.7783503509097888
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7285953362514842
+                "similarity": 0.7093046900189406
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
                 "slug": "neo-futurism-in-the-information-age",
-                "similarity": 0.659963922249961
+                "similarity": 0.6506899090399768
             },
             {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
                 "slug": "scaling-coding-agents-without-breaking-your-dev-team",
-                "similarity": 0.6165066411651645
+                "similarity": 0.6209541327374613
             },
             {
-                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
-                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6103574994631117
+                "file": "2025-11-19-make-web-development-fun-again.md",
+                "slug": "make-web-development-fun-again",
+                "similarity": 0.6026900080312326
             }
         ]
     },
@@ -3267,6 +3267,11 @@
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
                 "slug": "scaling-coding-agents-without-breaking-your-dev-team",
                 "similarity": 0.8185114815849633
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.8051899789745661
             },
             {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
@@ -3297,11 +3302,6 @@
                 "file": "2026-07-28-two-stable-ai-futures.md",
                 "slug": "two-stable-ai-futures",
                 "similarity": 0.7325973002974915
-            },
-            {
-                "file": "2025-01-31-mistral-3-small-local-ai.md",
-                "slug": "mistral-3-small-local-ai",
-                "similarity": 0.731838606253132
             }
         ]
     },
@@ -3323,7 +3323,7 @@
             {
                 "file": "2026-06-13-fail-fast-fix-faster.md",
                 "slug": "fail-fast-fix-faster",
-                "similarity": 0.5110417947306053
+                "similarity": 0.5010023097773271
             },
             {
                 "file": "2023-08-31-ai-works-now.md",
@@ -3356,9 +3356,9 @@
                 "similarity": 0.40704312228727085
             },
             {
-                "file": "2023-02-28-generative-ai-vfx-workflows.md",
-                "slug": "generative-ai-vfx-workflows",
-                "similarity": 0.40326487402411587
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.40522220673893516
             }
         ]
     },
@@ -3425,14 +3425,14 @@
         "hash": "d014821523fc53fdcdb807583f8813fadb0df6429d8d1953135f2f28c5c939fd",
         "post_similarity": [
             {
+                "file": "2015-09-07-js-not-just-language-of-the-web.md",
+                "slug": "js-not-just-language-of-the-web",
+                "similarity": 0.984460715668412
+            },
+            {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
                 "similarity": 0.9515286112647983
-            },
-            {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.919138848874355
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -3529,7 +3529,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6091491169145541
+                "similarity": 0.6015518092495838
             }
         ]
     },
@@ -3636,14 +3636,14 @@
                 "similarity": 0.37992989061663357
             },
             {
-                "file": "2015-01-21-context-in-ambient-technology.md",
-                "slug": "context-in-ambient-technology",
-                "similarity": 0.373335709971369
-            },
-            {
                 "file": "2007-04-24-the-things-we-take-for-granted.md",
                 "slug": "the-things-we-take-for-granted",
                 "similarity": 0.36596366702123806
+            },
+            {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.36482034383424133
             }
         ]
     },
@@ -3653,14 +3653,14 @@
         "hash": "f924ca706804657a1eb62de3e8f9607445e4b173d0e3aad8d3688c977ab7e969",
         "post_similarity": [
             {
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.8441189407584074
+            },
+            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.7564996002425972
-            },
-            {
-                "file": "2023-02-14-podcast-enterprise-ai.md",
-                "slug": "podcast-enterprise-ai",
-                "similarity": 0.7564195093902195
             },
             {
                 "file": "2025-03-26-chatgpt-4o-image-generation-update.md",
@@ -3772,6 +3772,11 @@
                 "similarity": 1.0764899439663
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.947447288022041
+            },
+            {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.9348296614920341
@@ -3810,11 +3815,6 @@
                 "file": "2007-11-05-bye-bye-openmoko.md",
                 "slug": "bye-bye-openmoko",
                 "similarity": 0.7027478025781592
-            },
-            {
-                "file": "2010-04-13-adobe-narayens-kingdom-for-a-plan.md",
-                "slug": "adobe-narayens-kingdom-for-a-plan",
-                "similarity": 0.695261939559864
             }
         ]
     },
@@ -3901,9 +3901,19 @@
                 "similarity": 0.6645179141528084
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6493597395555885
+            },
+            {
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
                 "slug": "now-or-never-growth-opportunities-in-retail",
                 "similarity": 0.628145548330775
+            },
+            {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.5895120119130889
             },
             {
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
@@ -3919,16 +3929,6 @@
                 "file": "2026-09-24-information-design-agentic-age.md",
                 "slug": "information-design-agentic-age",
                 "similarity": 0.5239454318599709
-            },
-            {
-                "file": "2025-02-27-when-will-ai-disrupt-travel.md",
-                "slug": "when-will-ai-disrupt-travel",
-                "similarity": 0.520748707592509
-            },
-            {
-                "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
-                "slug": "scaling-coding-agents-without-breaking-your-dev-team",
-                "similarity": 0.4909436962911873
             }
         ]
     },
@@ -3960,7 +3960,7 @@
             {
                 "file": "2026-06-13-fail-fast-fix-faster.md",
                 "slug": "fail-fast-fix-faster",
-                "similarity": 0.344073870802245
+                "similarity": 0.3478106534987208
             },
             {
                 "file": "2007-11-19-fuzzy-logic-could-book-more-flights.md",
@@ -4020,6 +4020,11 @@
                 "similarity": 0.4816846505153977
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.475210054316705
+            },
+            {
                 "file": "2008-07-01-mobile-more-interesting-in-germany.md",
                 "slug": "mobile-more-interesting-in-germany",
                 "similarity": 0.45759829711418254
@@ -4038,11 +4043,6 @@
                 "file": "2010-06-27-a-telling-quarter-for-android.md",
                 "slug": "a-telling-quarter-for-android",
                 "similarity": 0.4109601799234571
-            },
-            {
-                "file": "2011-02-12-microsoft-buys-nokia-for-0b-what-this-means-for-mobile.md",
-                "slug": "microsoft-buys-nokia-for-0b-what-this-means-for-mobile",
-                "similarity": 0.39312437176750303
             }
         ]
     },
@@ -4074,7 +4074,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5005027169897568
+                "similarity": 0.5075778626320462
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
@@ -4092,14 +4092,14 @@
                 "similarity": 0.47323091378962134
             },
             {
-                "file": "2015-01-21-context-in-ambient-technology.md",
-                "slug": "context-in-ambient-technology",
-                "similarity": 0.4667278427887571
-            },
-            {
                 "file": "2007-10-15-let-the-new-gaming-witch-hunt-begin.md",
                 "slug": "let-the-new-gaming-witch-hunt-begin",
                 "similarity": 0.46650221199284053
+            },
+            {
+                "file": "2010-01-03-2010-the-year-the-netbook-turns-into-the-web-book.md",
+                "slug": "2010-the-year-the-netbook-turns-into-the-web-book",
+                "similarity": 0.4566665444953671
             }
         ]
     },
@@ -4176,6 +4176,11 @@
                 "similarity": 0.8113718978927277
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.7326531845866694
+            },
+            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.7325973002974915
@@ -4209,11 +4214,6 @@
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
                 "slug": "mistral-3-small-local-ai",
                 "similarity": 0.588755737587951
-            },
-            {
-                "file": "2026-09-24-information-design-agentic-age.md",
-                "slug": "information-design-agentic-age",
-                "similarity": 0.582164839159179
             }
         ]
     },
@@ -4277,57 +4277,57 @@
     {
         "file": "2026-06-13-fail-fast-fix-faster.md",
         "slug": "fail-fast-fix-faster",
-        "hash": "69d0ab2b918ab1c83585de90b4797f6a513fc79fce97bad4eab416b3625b9820",
+        "hash": "5c695696fe908f77653dec216f5c59776cc2f97dcac0e57890ca5dc27298874e",
         "post_similarity": [
             {
                 "file": "2026-02-26-mercury-2-diffusion-agents.md",
                 "slug": "mercury-2-diffusion-agents",
-                "similarity": 1.102027975268875
+                "similarity": 1.0912886769678742
+            },
+            {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.8273084156702659
             },
             {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
                 "slug": "scaling-coding-agents-without-breaking-your-dev-team",
-                "similarity": 0.8189005368319225
+                "similarity": 0.8112158776533228
             },
             {
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
                 "slug": "llm-advisory-group-local-subscriptions",
-                "similarity": 0.7838263888699616
+                "similarity": 0.7663799164606501
             },
             {
                 "file": "2025-06-26-hands-on-gemini-cli.md",
                 "slug": "hands-on-gemini-cli",
-                "similarity": 0.721121644966455
+                "similarity": 0.7148586283236589
             },
             {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
-                "similarity": 0.6626849343999671
+                "similarity": 0.6431689083008382
             },
             {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
-                "similarity": 0.637643629637669
+                "similarity": 0.6369769795601894
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6311279856731626
             },
             {
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
                 "slug": "mistral-3-small-local-ai",
-                "similarity": 0.6244568496420563
+                "similarity": 0.6226103434831206
             },
             {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
                 "slug": "software-engineering-reimagined-ai-native-era",
-                "similarity": 0.6203588174370542
-            },
-            {
-                "file": "2026-09-24-information-design-agentic-age.md",
-                "slug": "information-design-agentic-age",
-                "similarity": 0.5900814564856321
-            },
-            {
-                "file": "2024-02-24-mixtral-8x7b-anxiety.md",
-                "slug": "mixtral-8x7b-anxiety",
-                "similarity": 0.584901527361316
+                "similarity": 0.6104764971490738
             }
         ]
     },
@@ -4344,7 +4344,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8414231475187871
+                "similarity": 0.8352764391671954
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
@@ -4491,14 +4491,14 @@
                 "similarity": 0.40429033677995446
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.3648546969654322
+            },
+            {
                 "file": "2016-02-11-moving-to-metalsmith.md",
                 "slug": "moving-to-metalsmith",
                 "similarity": 0.3298971288551109
-            },
-            {
-                "file": "2011-10-17-neo-futurism-in-the-information-age.md",
-                "slug": "neo-futurism-in-the-information-age",
-                "similarity": 0.31960015458305574
             }
         ]
     },
@@ -4592,7 +4592,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.5942153857938609
+                "similarity": 0.5936215660277021
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -4605,14 +4605,14 @@
                 "similarity": 0.5717259719087175
             },
             {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.5657894846165566
-            },
-            {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
                 "similarity": 0.5570933313372831
+            },
+            {
+                "file": "2015-09-02-iot-mobile-practices.md",
+                "slug": "iot-mobile-practices",
+                "similarity": 0.545858046209499
             }
         ]
     },
@@ -4669,7 +4669,7 @@
             {
                 "file": "2023-02-14-podcast-enterprise-ai.md",
                 "slug": "podcast-enterprise-ai",
-                "similarity": 0.38970639888764913
+                "similarity": 0.3732808207857057
             }
         ]
     },
@@ -4691,7 +4691,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.8214732525532784
+                "similarity": 0.814144329429701
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
@@ -4726,7 +4726,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6501748686903701
+                "similarity": 0.6441346264785656
             }
         ]
     },
@@ -4795,7 +4795,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.7954950412099242
+                "similarity": 0.8762620742431999
             },
             {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
@@ -4865,6 +4865,11 @@
                 "similarity": 0.7578253305903027
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.677516262871607
+            },
+            {
                 "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
                 "slug": "software-engineering-reimagined-ai-native-era",
                 "similarity": 0.6425880617109029
@@ -4892,12 +4897,7 @@
             {
                 "file": "2026-06-13-fail-fast-fix-faster.md",
                 "slug": "fail-fast-fix-faster",
-                "similarity": 0.5759808028280065
-            },
-            {
-                "file": "2025-12-22-ai-incentives-power.md",
-                "slug": "ai-incentives-power",
-                "similarity": 0.5432620159688456
+                "similarity": 0.5692667701262127
             }
         ]
     },
@@ -4942,6 +4942,11 @@
                 "similarity": 0.27600416451582577
             },
             {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.25891738580377754
+            },
+            {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
                 "slug": "scaling-coding-agents-without-breaking-your-dev-team",
                 "similarity": 0.24608731593591998
@@ -4950,11 +4955,6 @@
                 "file": "2009-07-26-case-study-django-agile-sportsgirl-redevelopment.md",
                 "slug": "case-study-django-agile-sportsgirl-redevelopment",
                 "similarity": 0.24251043709679537
-            },
-            {
-                "file": "2015-04-15-make-js-robotics-launch.md",
-                "slug": "make-js-robotics-launch",
-                "similarity": 0.23529304478924273
             }
         ]
     },
@@ -4994,6 +4994,11 @@
                 "similarity": 0.6946477495738695
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6909482355321875
+            },
+            {
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 0.6709266083939606
@@ -5007,11 +5012,6 @@
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
                 "similarity": 0.621578024847179
-            },
-            {
-                "file": "2026-07-14-ai-deployment-gap-economic-value.md",
-                "slug": "ai-deployment-gap-economic-value",
-                "similarity": 0.6179347593453887
             }
         ]
     },
@@ -5034,6 +5034,11 @@
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
                 "slug": "now-or-never-growth-opportunities-in-retail",
                 "similarity": 0.8622523686725396
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.8619630335203513
             },
             {
                 "file": "2024-06-19-follow-me-i-think-i-know-what-im-doing.md",
@@ -5061,14 +5066,9 @@
                 "similarity": 0.7116736490756506
             },
             {
-                "file": "2023-02-28-generative-ai-vfx-workflows.md",
-                "slug": "generative-ai-vfx-workflows",
-                "similarity": 0.6430186059746792
-            },
-            {
-                "file": "2025-01-31-mistral-3-small-local-ai.md",
-                "slug": "mistral-3-small-local-ai",
-                "similarity": 0.6361250929030267
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.6911072938842473
             }
         ]
     },
@@ -5180,66 +5180,123 @@
                 "similarity": 0.6022803236219301
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.593744853331266
+            }
+        ]
+    },
+    {
+        "file": "2026-12-11-the-application-opportunity.md",
+        "slug": "the-application-opportunity",
+        "hash": "d2b7bf3fba8cfdb22d8d8bae080cb3c420ffddefa883ad5a1b95c617cfc0a612",
+        "post_similarity": [
+            {
+                "file": "2026-07-14-ai-deployment-gap-economic-value.md",
+                "slug": "ai-deployment-gap-economic-value",
+                "similarity": 1.12099212511578
+            },
+            {
+                "file": "2025-12-22-ai-incentives-power.md",
+                "slug": "ai-incentives-power",
+                "similarity": 1.0063776456640947
+            },
+            {
+                "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
+                "slug": "now-or-never-growth-opportunities-in-retail",
+                "similarity": 1.0016440556651443
+            },
+            {
+                "file": "2025-10-23-atlas-ai-browser-strategy-divide.md",
+                "slug": "atlas-ai-browser-strategy-divide",
+                "similarity": 0.947447288022041
+            },
+            {
+                "file": "2025-11-05-strategy-ai.md",
+                "slug": "strategy-ai",
+                "similarity": 0.8619630335203513
+            },
+            {
                 "file": "2010-09-29-software-is-a-race-to-zero-how-do-you-create-revenue-then.md",
                 "slug": "software-is-a-race-to-zero-how-do-you-create-revenue-then",
-                "similarity": 0.5787204232663109
+                "similarity": 0.8097937060015676
+            },
+            {
+                "file": "2023-08-31-ai-works-now.md",
+                "slug": "ai-works-now",
+                "similarity": 0.8051899789745661
+            },
+            {
+                "file": "2025-01-31-mistral-3-small-local-ai.md",
+                "slug": "mistral-3-small-local-ai",
+                "similarity": 0.7701678385467476
+            },
+            {
+                "file": "2026-07-28-two-stable-ai-futures.md",
+                "slug": "two-stable-ai-futures",
+                "similarity": 0.7326531845866694
+            },
+            {
+                "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
+                "slug": "scaling-coding-agents-without-breaking-your-dev-team",
+                "similarity": 0.7193784356496358
             }
         ]
     },
     {
         "file": "2015-01-21-context-in-ambient-technology.md",
         "slug": "context-in-ambient-technology",
-        "hash": "49bb0703aff35ade26268191cdf3658f47ab99f0e54b44fe098fa3c7756f156a",
+        "hash": "70901c17ddb30925aa4105d98ef60062ebdc839b4191b0537d2adb62e16369eb",
         "post_similarity": [
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
-                "similarity": 0.8414231475187871
+                "similarity": 0.8352764391671954
             },
             {
                 "file": "2015-09-02-iot-mobile-practices.md",
                 "slug": "iot-mobile-practices",
-                "similarity": 0.8301663515835486
+                "similarity": 0.8236211134801537
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.826196127118664
+                "similarity": 0.8143698687855143
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.8088597945856798
+                "similarity": 0.8027490847932922
             },
             {
                 "file": "2011-12-20-towards-a-sensor-commons.md",
                 "slug": "towards-a-sensor-commons",
-                "similarity": 0.8006943684104104
+                "similarity": 0.7866800860349099
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 0.7894740672321146
+                "similarity": 0.7785412058341526
             },
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6867932980802273
+                "similarity": 0.6851119304804494
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.6675236941948228
+                "similarity": 0.647056364529687
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
                 "slug": "pebble-controlled-leds",
-                "similarity": 0.6501748686903701
+                "similarity": 0.6441346264785656
             },
             {
                 "file": "2011-01-10-computing-is-finally-becoming-personal.md",
                 "slug": "computing-is-finally-becoming-personal",
-                "similarity": 0.6351800643796982
+                "similarity": 0.6289800333685386
             }
         ]
     },
@@ -5257,6 +5314,11 @@
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
                 "slug": "ai-deployment-gap-economic-value",
                 "similarity": 0.7995074583341263
+            },
+            {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.7701678385467476
             },
             {
                 "file": "2025-12-22-ai-incentives-power.md",
@@ -5292,11 +5354,6 @@
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
                 "slug": "llm-advisory-group-local-subscriptions",
                 "similarity": 0.638953390194174
-            },
-            {
-                "file": "2025-11-05-strategy-ai.md",
-                "slug": "strategy-ai",
-                "similarity": 0.6361250929030267
             }
         ]
     },
@@ -5440,14 +5497,14 @@
                 "similarity": 0.8328402726842886
             },
             {
-                "file": "2015-01-21-context-in-ambient-technology.md",
-                "slug": "context-in-ambient-technology",
-                "similarity": 0.8088597945856798
-            },
-            {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
                 "similarity": 0.8083637996230078
+            },
+            {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.8027490847932922
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -5465,9 +5522,9 @@
                 "similarity": 0.7507697530278954
             },
             {
-                "file": "2015-09-07-js-not-just-language-of-the-web.md",
-                "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.7285953362514842
+                "file": "2016-01-27-road-to-interchange.md",
+                "slug": "road-to-interchange",
+                "similarity": 0.7182219181626502
             }
         ]
     },
@@ -5559,14 +5616,14 @@
                 "similarity": 0.59247757269239
             },
             {
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.5748346081158244
+            },
+            {
                 "file": "2023-02-28-generative-ai-vfx-workflows.md",
                 "slug": "generative-ai-vfx-workflows",
                 "similarity": 0.5646155718861421
-            },
-            {
-                "file": "2023-02-14-podcast-enterprise-ai.md",
-                "slug": "podcast-enterprise-ai",
-                "similarity": 0.5341955386284146
             },
             {
                 "file": "2026-07-14-ai-deployment-gap-economic-value.md",
@@ -5663,6 +5720,11 @@
                 "similarity": 0.6943216730304208
             },
             {
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.6741540172823718
+            },
+            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.6470741205139698
@@ -5686,11 +5748,6 @@
                 "file": "2017-08-12-embodied-bots.md",
                 "slug": "embodied-bots",
                 "similarity": 0.5879454282540496
-            },
-            {
-                "file": "2023-02-14-podcast-enterprise-ai.md",
-                "slug": "podcast-enterprise-ai",
-                "similarity": 0.5800288935599834
             },
             {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
@@ -5844,6 +5901,11 @@
                 "similarity": 0.6903233426771493
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6891546575502273
+            },
+            {
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
                 "slug": "now-or-never-growth-opportunities-in-retail",
                 "similarity": 0.6768672638745614
@@ -5862,11 +5924,6 @@
                 "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
                 "slug": "llm-advisory-group-local-subscriptions",
                 "similarity": 0.6235109669740739
-            },
-            {
-                "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
-                "slug": "scaling-coding-agents-without-breaking-your-dev-team",
-                "similarity": 0.6207882802507728
             }
         ]
     },
@@ -6017,7 +6074,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6675236941948228
+                "similarity": 0.647056364529687
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
@@ -6396,7 +6453,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8006943684104104
+                "similarity": 0.7866800860349099
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
@@ -6466,6 +6523,11 @@
                 "similarity": 0.7447460433586518
             },
             {
+                "file": "2023-02-14-podcast-enterprise-ai.md",
+                "slug": "podcast-enterprise-ai",
+                "similarity": 0.6448108071991439
+            },
+            {
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.6323532129142784
@@ -6489,11 +6551,6 @@
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 0.5911940520400139
-            },
-            {
-                "file": "2023-02-14-podcast-enterprise-ai.md",
-                "slug": "podcast-enterprise-ai",
-                "similarity": 0.5873984055205029
             }
         ]
     },
@@ -6597,7 +6654,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.7894740672321146
+                "similarity": 0.7785412058341526
             },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
@@ -6642,6 +6699,11 @@
                 "similarity": 0.6222211515964433
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.6187208906957149
+            },
+            {
                 "file": "2009-01-08-sun-acquires-qlayer-for-cloud.md",
                 "slug": "sun-acquires-qlayer-for-cloud",
                 "similarity": 0.6151010860329512
@@ -6660,11 +6722,6 @@
                 "file": "2007-11-02-fah-goes-number-1-but-we-could-do-better.md",
                 "slug": "fah-goes-number-1-but-we-could-do-better",
                 "similarity": 0.5933729031690707
-            },
-            {
-                "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
-                "slug": "now-or-never-growth-opportunities-in-retail",
-                "similarity": 0.5743915559452368
             }
         ]
     },
@@ -6763,7 +6820,12 @@
             {
                 "file": "2026-06-13-fail-fast-fix-faster.md",
                 "slug": "fail-fast-fix-faster",
-                "similarity": 0.721121644966455
+                "similarity": 0.7148586283236589
+            },
+            {
+                "file": "2026-12-07-cant-stop-wont-stop.md",
+                "slug": "cant-stop-wont-stop",
+                "similarity": 0.6702258352790758
             },
             {
                 "file": "2025-01-31-mistral-3-small-local-ai.md",
@@ -6774,11 +6836,6 @@
                 "file": "2025-12-22-ai-incentives-power.md",
                 "slug": "ai-incentives-power",
                 "similarity": 0.6374608840392394
-            },
-            {
-                "file": "2026-07-14-ai-deployment-gap-economic-value.md",
-                "slug": "ai-deployment-gap-economic-value",
-                "similarity": 0.6033704299091397
             }
         ]
     },
@@ -6790,7 +6847,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8301663515835486
+                "similarity": 0.8236211134801537
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -6835,7 +6892,7 @@
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
                 "slug": "js-not-just-language-of-the-web",
-                "similarity": 0.6090655500193626
+                "similarity": 0.5759269451372399
             }
         ]
     },
@@ -6882,7 +6939,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.5487957662999109
+                "similarity": 0.5405362894996347
             },
             {
                 "file": "2008-05-09-eeepcs-power-is-in-the-network-not-the-machine.md",
@@ -6974,6 +7031,11 @@
                 "similarity": 1.0330303390251485
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 1.0063776456640947
+            },
+            {
                 "file": "2025-11-05-strategy-ai.md",
                 "slug": "strategy-ai",
                 "similarity": 0.8738309810948595
@@ -7002,11 +7064,6 @@
                 "file": "2011-02-12-microsoft-buys-nokia-for-0b-what-this-means-for-mobile.md",
                 "slug": "microsoft-buys-nokia-for-0b-what-this-means-for-mobile",
                 "similarity": 0.7436912502403359
-            },
-            {
-                "file": "2025-02-27-when-will-ai-disrupt-travel.md",
-                "slug": "when-will-ai-disrupt-travel",
-                "similarity": 0.7091738779785932
             }
         ]
     },
@@ -7046,6 +7103,11 @@
                 "similarity": 0.55249967661511
             },
             {
+                "file": "2026-12-11-the-application-opportunity.md",
+                "slug": "the-application-opportunity",
+                "similarity": 0.539955367762741
+            },
+            {
                 "file": "2008-07-01-mobile-more-interesting-in-germany.md",
                 "slug": "mobile-more-interesting-in-germany",
                 "similarity": 0.5157502731947374
@@ -7059,11 +7121,63 @@
                 "file": "2009-07-26-case-study-django-agile-sportsgirl-redevelopment.md",
                 "slug": "case-study-django-agile-sportsgirl-redevelopment",
                 "similarity": 0.49015197265143895
+            }
+        ]
+    },
+    {
+        "file": "2026-12-07-cant-stop-wont-stop.md",
+        "slug": "cant-stop-wont-stop",
+        "hash": "42b09b72f7d65303f7cef6d3286e477b819675efb131bdadc54c04fb64274dd4",
+        "post_similarity": [
+            {
+                "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
+                "slug": "scaling-coding-agents-without-breaking-your-dev-team",
+                "similarity": 0.9625945745925761
             },
             {
-                "file": "2010-06-27-a-telling-quarter-for-android.md",
-                "slug": "a-telling-quarter-for-android",
-                "similarity": 0.4885771494205778
+                "file": "2025-12-08-llm-advisory-group-local-subscriptions.md",
+                "slug": "llm-advisory-group-local-subscriptions",
+                "similarity": 0.8345203375393199
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.8273084156702659
+            },
+            {
+                "file": "2026-09-24-information-design-agentic-age.md",
+                "slug": "information-design-agentic-age",
+                "similarity": 0.7489800437909746
+            },
+            {
+                "file": "2026-02-26-mercury-2-diffusion-agents.md",
+                "slug": "mercury-2-diffusion-agents",
+                "similarity": 0.708857461225876
+            },
+            {
+                "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
+                "slug": "software-engineering-reimagined-ai-native-era",
+                "similarity": 0.6833971169625667
+            },
+            {
+                "file": "2026-02-03-openclaw-raspberrypi-howto.md",
+                "slug": "openclaw-raspberrypi-howto",
+                "similarity": 0.677516262871607
+            },
+            {
+                "file": "2025-06-26-hands-on-gemini-cli.md",
+                "slug": "hands-on-gemini-cli",
+                "similarity": 0.6702258352790758
+            },
+            {
+                "file": "2023-08-31-ai-works-now.md",
+                "slug": "ai-works-now",
+                "similarity": 0.6467425649327858
+            },
+            {
+                "file": "2026-07-14-ai-deployment-gap-economic-value.md",
+                "slug": "ai-deployment-gap-economic-value",
+                "similarity": 0.6055760873408116
             }
         ]
     },

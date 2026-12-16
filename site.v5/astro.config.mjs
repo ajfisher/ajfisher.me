@@ -37,6 +37,15 @@ export default defineConfig({
   // Static assets (favicons, etc) usually live in public/
   // But we need to map to the global img folder instead.
   publicDir: path.resolve(__dirname, '../content'),
+  vite: {
+    server: {
+      fs: {
+        // Read shared images from disk when previewing over the LAN.
+        // Otherwise Astro tries to fetch them from the network address.
+        allow: [__dirname, path.join(contentDirectory, 'img')],
+      },
+    },
+  },
   build: {
     format: 'directory', // Ensures /path/to/page/ index.html structure
   },

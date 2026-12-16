@@ -311,7 +311,7 @@ const initSlideshow = (gallery) => {
 
     const targetLeft = targetSlide.offsetLeft;
 
-    if (smooth) {
+    if (smooth && !reducedMotionQuery.matches) {
       track.scrollTo({
         left: targetLeft,
         behavior: 'smooth',
