@@ -10,6 +10,10 @@ export const handler = async (event) => {
   const headers = response.headers;
   const uri = request.uri;
   const frameOptions = uri.startsWith('/animation/') ? 'SAMEORIGIN' : 'DENY';
+  // The origin-request handler rewrites the public talk URLs to index.html.
+  const conffabFrame = /^\/(aiesyd26|ai2investor26)(\/(index\.html)?)?$/.test(uri)
+    ? ' https://conffab.com/wp-admin/admin-ajax.php'
+    : '';
 
   if (uri.startsWith('/static/')) {
     headers['cache-control'] = [
@@ -105,7 +109,7 @@ export const handler = async (event) => {
         'upgrade-insecure-requests; block-all-mixed-content ; ' +
         "frame-src 'self' http://*.ajf.io https://*.ajf.io" +
           " https://www.youtube.com https://w.soundcloud.com/ https://player.vimeo.com/" +
-          " https://www.slideshare.net/ ; "
+          " https://www.slideshare.net/" + conffabFrame + " ; "
     }
   ].forEach(h => (headers[h.key.toLowerCase()] = [h]));
 

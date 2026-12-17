@@ -3,13 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import PostAttribution from '../components/PostAttribution.astro';
 import PostData from '../components/PostData.astro';
+import TalkRecording from '../components/TalkRecording.astro';
 import featureimage from '../../../content/img/posts/presentations/aiesyd26/workbench-handoff.webp';
 
 const title = "Can't stop, won't stop: AI Engineer Sydney 2026 Resources";
 const slug = 'aiesyd26/';
 const date = '2026-12-07';
-const excerpt = "Slides, references and resources for Can't Stop, Won't Stop "
-  + 'talk delivered at AI Engineer Sydney, 2026';
+const excerpt = 'How do you get a coding agent to work for hours and still '
+  + 'know when to stop and ask you a question?';
+const giftUrl = 'https://conffab.com/presentation/'
+  + 'don-t-stop-won-t-stop-automated-verification-of-long-running-agentic-loops/'
+  + '?gl=y06pNPh1KcgC';
 const slidesUrl = 'https://aiesyd26.ajf.io/';
 const checklistUrl = '/assets/aiesyd26/verification-checklist.pdf';
 const conferenceUrl = 'https://webdirections.org/ai-engineer/speakers/aj-fisher/';
@@ -22,8 +26,9 @@ const data = { title, date, excerpt, featureimage, tags, uri: slug };
 
 const seo = {
   title,
-  description: 'Slides, a downloadable verification checklist, worked '
-    + 'examples and further reading from AJ Fisher’s AI Engineer Sydney talk.',
+  description: 'Watch AJ Fisher’s AI Engineer Sydney talk on verifying '
+    + 'long-running coding agents. Get the slides, transcript, verification '
+    + 'checklist and worked examples.',
   image: featureimage,
   type: 'article',
 };
@@ -33,19 +38,17 @@ const seo = {
     <Header {...data} />
   </Fragment>
 
-  <section class="content" aria-labelledby="talk-slides">
-    <h3 id="talk-slides">Talk slides</h3>
-    <p><a href={slidesUrl}>Open the slides full screen</a> ·
-      <a href="/2026/12/07/cant-stop-wont-stop/#cant-stop-wont-stop"
-        >Read the transcript</a> ·
-      <a href="#resources">Jump to resources</a></p>
-    <p class="mediacontainer">
-      <iframe title="Can't stop, won't stop talk slides"
-        src={`${slidesUrl}embed/`} loading="lazy" allowfullscreen></iframe>
-    </p>
+  <TalkRecording
+    heading="Watch the talk"
+    title="Can't stop, won't stop"
+    talkId={12083}
+    {giftUrl}
+    {slidesUrl}
+    transcriptUrl="/2026/12/07/cant-stop-wont-stop/#cant-stop-wont-stop"
+  >
     <p>Slides made with <a href="https://github.com/ajfisher/presso">Presso</a> ·
       <a href={conferenceUrl}>AI Engineer Sydney 2026 session</a></p>
-  </section>
+  </TalkRecording>
 
   <section class="content" aria-labelledby="resources">
     <h3 id="resources">Resources</h3>
