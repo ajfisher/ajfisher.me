@@ -1,0 +1,90 @@
+---
+const {
+  heading,
+  title,
+  talkId,
+  giftUrl,
+  slidesUrl,
+  transcriptUrl,
+} = Astro.props;
+
+const player = 'https://conffab.com/wp-admin/admin-ajax.php'
+  + `?action=cf_talk_embed&talk=${talkId}`;
+---
+<section class="content" aria-labelledby="recording">
+  <h2 id="recording" class="full-stop">{heading}</h2>
+  <nav aria-label="Talk links">
+    <a href={giftUrl}>Open on Conffab</a>
+    <a href={slidesUrl}>Open slides</a>
+    <a href={transcriptUrl}>Read transcript</a>
+    <a href="#resources">Resources</a>
+  </nav>
+  <iframe
+    title={`${title} — Conffab`}
+    src={player}
+    width="960"
+    height="540"
+    loading="lazy"
+    referrerpolicy="origin"
+    allow="fullscreen; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+  <details>
+    <summary>Browse the slides here</summary>
+    <p id="talk-slides" class="mediacontainer">
+      <iframe title={`${title} slides`} src={`${slidesUrl}embed/`}
+        loading="lazy" allowfullscreen></iframe>
+    </p>
+    <slot />
+  </details>
+</section>
+
+<style>
+  section {
+    container-type: inline-size;
+
+    nav, summary { font: 600 1.6rem/1.4 var(--heading-font-family) }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 2rem;
+      margin-bottom: 1.2rem;
+
+      @container (width < 52rem) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      a { padding-block: 1.1rem }
+    }
+
+    > iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: var(--image-radius);
+      /* Allow for the title and tabs below a 16:9 video. */
+      height: calc(35rem + 56.25cqw);
+
+      @container (width < 33.5rem) {
+        height: calc(39rem + 56.25cqw);
+      }
+
+      /* Conffab moves the tabs beside the video at 44rem in its frame.
+         Our root font is 62.5% of the frame's default size. */
+      @container (width >= 70.4rem) {
+        height: calc(10.4rem + 31.5cqw);
+      }
+    }
+
+    summary {
+      margin-top: 1.2rem;
+      padding-block: 1.1rem;
+      color: var(--link);
+      cursor: pointer;
+
+      &:hover { color: var(--pink) }
+    }
+  }
+</style>
