@@ -3,6 +3,9 @@
   "version": "2.0.1",
   "description": "AJ Fisher website",
   "main": "index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "test": "make test"
   },
