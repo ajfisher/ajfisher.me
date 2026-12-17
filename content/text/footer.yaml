@@ -1,7 +1,7 @@
 # First eligible item wins. Move "featured" to the top to run on autopilot.
 lead:
   - aiesyd26
-  - wrongwave
+  - redshift
   - featured
 
 # Layouts belong to the item, even when selected automatically.
@@ -29,7 +29,13 @@ features:
     label: Have a play
     description: Pirate radio from three parallel Melbournes.
     layout: after-hours
-    frequency: '88.3'
+
+  redshift:
+    type: experiment
+    title: Redshift
+    label: Have a play
+    description: Kings Way to Melbourne Airport in six minutes?
+    layout: after-hours
 
   qantas-breach-toxic-waste:
     layout: after-hours

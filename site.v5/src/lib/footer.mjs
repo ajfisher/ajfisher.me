@@ -17,9 +17,7 @@ const feature = z.union([
     ...promotion, type: z.literal('talk'), transcript: z.string(),
     duration: z.string().optional(),
   }),
-  z.strictObject({
-    ...promotion, type: z.literal('experiment'), frequency: z.string().optional(),
-  }),
+  z.strictObject({ ...promotion, type: z.literal('experiment') }),
 ]);
 
 const schema = z.strictObject({

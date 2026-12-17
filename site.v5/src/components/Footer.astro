@@ -46,9 +46,6 @@ const afterHours = layout === 'after-hours';
           {lead.description && (afterHours || lead.type === 'experiment') && (
             <p>{lead.description}</p>
           )}
-          {afterHours && lead.frequency && (
-            <div aria-hidden="true">{lead.frequency}<i></i>FM</div>
-          )}
         </div>
       </a>
       {more.length > 0 && (
@@ -248,9 +245,8 @@ const afterHours = layout === 'after-hours';
         border-radius: var(--image-radius);
 
         &[data-type="experiment"] {
-          --shade: #160f10;
-          --art-width: 100%;
-          --mask: linear-gradient(90deg, transparent, #0003 32%, black 74%);
+          --shade: #16121b;
+          --focus: 88% 33%;
         }
 
         > div:has(img) {
@@ -259,11 +255,11 @@ const afterHours = layout === 'after-hours';
           z-index: -1;
 
           img {
-            width: var(--art-width, 62%);
+            width: 60%;
             margin-left: auto;
-            object-position: 50% 33%;
+            object-position: var(--focus, 50% 33%);
             border-radius: 0;
-            mask-image: var(--mask, linear-gradient(90deg, transparent, black 48%));
+            mask-image: linear-gradient(90deg, transparent, black 48%);
           }
         }
 
@@ -272,43 +268,7 @@ const afterHours = layout === 'after-hours';
           width: 54%;
 
           p { color: var(--ink); font-size: 2rem; max-width: 27ch }
-
-          /* Decorative tuning scale for Wrongwave FM. */
-          div {
-            margin-top: 2.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            max-width: 32rem;
-            font: 650 1.5rem/1 var(--heading-font-family);
-
-            i {
-              flex: 1;
-              position: relative;
-              height: 1.6rem;
-              background:
-                repeating-linear-gradient(90deg, #fff8fa85 0 1px, transparent 1px 7px)
-                  left bottom / 100% 56% no-repeat,
-                repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 35px);
-
-              &::after {
-                content: "";
-                position: absolute;
-                bottom: 0;
-                width: 3px;
-                height: 2.2rem;
-                background: var(--orange);
-                left: var(--needle, 15%);
-
-                @media (prefers-reduced-motion: no-preference) {
-                  transition: left .5s ease;
-                }
-              }
-            }
-          }
         }
-
-        &:is(:hover, :focus-visible) { --needle: 68% }
 
         @media (max-width: 820px) {
           min-height: 21rem;
@@ -319,7 +279,11 @@ const afterHours = layout === 'after-hours';
             height: clamp(15rem, 48vw, 28rem);
             img {
               width: 100%;
-              mask-image: linear-gradient(black 35%, #0002 72%, transparent 96%);
+              /* Shade the copy without losing detail on the right. */
+              mask-image:
+                linear-gradient(black 60%, transparent),
+                linear-gradient(198deg, black 49%, #0002 73%, transparent 84%);
+              mask-composite: intersect;
             }
           }
 
@@ -327,7 +291,6 @@ const afterHours = layout === 'after-hours';
             width: 100%;
             padding: 1.4rem 1.8rem 1.9rem;
             p { font-size: 1.6rem }
-            div { display: none }
           }
         }
       }

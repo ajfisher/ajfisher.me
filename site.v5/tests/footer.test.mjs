@@ -36,6 +36,11 @@ features:
     title: Radio
     label: Play
     layout: after-hours
+  race:
+    type: experiment
+    title: Race
+    label: Play
+    layout: after-hours
   older:
     layout: after-hours
     image: listimage
@@ -63,6 +68,16 @@ test('the recording and its transcript both trigger the next lead', () => {
     assert.deepEqual(items.map(item => item.subject),
       ['radio', 'other', 'first']);
     assert.equal(items[0].layout, 'after-hours');
+  }
+});
+
+test('either experiment can lead without featuring a second experiment', () => {
+  for (const slug of ['radio', 'race']) {
+    const [lead, talk, post] = pick({ lead: [slug, 'featured'] });
+    assert.equal(lead.href, `https://experiments.ajf.io/${slug}/`);
+    assert.equal(lead.layout, 'after-hours');
+    assert.equal(talk.type, 'talk');
+    assert.equal(post.type, 'post');
   }
 });
 
