@@ -69,7 +69,11 @@ if (featuredPost) {
 }
 ---
 
-<BaseLayout title={`Blog Archive - Page ${page.currentPage}`} seo={seo}>
+<BaseLayout
+  title={`Blog Archive - Page ${page.currentPage}`}
+  seo={seo}
+  shownPosts={page.data}
+>
   <Fragment slot="header">
     <Header { ...mergeEntryData(featuredPost) }
       isFeatured={true}

@@ -30,6 +30,7 @@ let recent = (await getCollection('posts'))
 const featuredSlugs = featured.map(p => p.data.slug);
 const recentFiltered = recent.filter(p => !featuredSlugs.includes(p.data.slug));
 recent = recentFiltered.slice(0, 10);
+const shownPosts = [...featured, ...recent];
 
 // Set aside header post and next two featured posts for layout
 const headerPost = featured[0];
@@ -44,7 +45,7 @@ const seo = {
 const headerData = headerPost ? mergeEntryData(headerPost) : {};
 ---
 
-<BaseLayout title="AJ Fisher" slug="/" seo={seo}>
+<BaseLayout title="AJ Fisher" seo={seo} shownPosts={shownPosts}>
   <Fragment slot="header">
     <Header { ...headerData }
       isFeatured={true}

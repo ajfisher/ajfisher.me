@@ -33,6 +33,28 @@ customer teams for direct to consumer brands using advanced data processing
 capabilities. This team is some of the best I've ever had the privilege to work
 with and the product being built is transforming client businesses. 
 
+## Books
+
+I've written about two quite different things you can do with web technologies.
+One involves a browser. The other involves a soldering iron.
+
+* ![](../../img/posts/make_js_robots.jpg)
+
+  ### [Make: JavaScript Robotics][robotics]
+
+  I teamed up with 14 other NodeBots to show how to build robots with
+  JavaScript and Johnny-Five.
+
+* ![](../../img/posts/responsive_design.jpg)
+
+  ### [Jump Start Responsive Web Design][responsive]
+
+  Craig Sharkie and I wrote this back in 2013, when getting one site to work
+  across different screen sizes was still a fairly novel idea.
+
+[robotics]: https://www.amazon.com/JavaScript-Robotics-Johnny-Five-Raspberry-BeagleBone/dp/1457186950/
+[responsive]: https://www.amazon.com/Jump-Start-Responsive-Web-Design/dp/0987332163/
+
 ## My projects
 
 I have always contributed to Open Source communities and projects, though

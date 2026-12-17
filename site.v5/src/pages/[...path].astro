@@ -56,6 +56,10 @@ const relatedPosts = (matches?.post_similarity ?? [])
   .filter(Boolean)
   .slice(0, 2);
 
+const shownPosts = entry.collection === 'posts' ? [entry] : [];
+// RelatedPosts only renders a complete pair.
+if (relatedPosts.length === 2) shownPosts.push(...relatedPosts);
+
 entry.data.featureimage = imageTransform(entry.data.featureimage);
 
 // add reading time and word count to entry data
@@ -87,7 +91,7 @@ const markdownHref = buildMarkdownHref(entry.data, entry.collection);
 ---
 <BaseLayout
   title={entry.data.title}
-  slug={entry.data.slug}
+  shownPosts={shownPosts}
   seo={seo}
   hasSlideshow={hasSlideshow}
   hasCodeBlocks={hasCodeBlocks}

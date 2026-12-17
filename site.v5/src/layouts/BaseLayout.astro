@@ -17,7 +17,7 @@ import { SITE_META } from '../lib/site-meta.mjs';
 
 const {
   title: rawTitle = SITE_META.defaultTitle,
-  slug = '/',
+  shownPosts = [],
   seo = {},
   hasSlideshow = false,
   hasCodeBlocks = false,
@@ -184,7 +184,7 @@ const structuredDataJson = structuredData
       <a class="back-to-top" href="#top">Back to top ↑</a>
     </main>
 
-    <Footer slug={slug} />
+    <Footer shownPosts={shownPosts} />
   </body>
 </html>
 

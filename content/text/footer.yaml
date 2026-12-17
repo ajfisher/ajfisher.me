@@ -1,0 +1,42 @@
+# First eligible item wins. Move "featured" to the top to run on autopilot.
+lead:
+  - aiesyd26
+  - redshift
+  - featured
+
+# Layouts belong to the item, even when selected automatically.
+# Posts need no entry unless you want to override their presentation.
+features:
+  aiesyd26:
+    type: talk
+    transcript: cant-stop-wont-stop
+    title: Can’t stop, won’t stop
+    label: Watch · AI Engineer Sydney
+    duration: 18 min
+    description: When should a coding agent stop and ask you?
+
+  ai2investor26:
+    type: talk
+    transcript: the-application-opportunity
+    title: The application opportunity
+    label: Listen · AI² Investor
+    duration: 22 min
+    description: When does it make sense to build software for one person?
+
+  wrongwave:
+    type: experiment
+    title: Wrongwave FM
+    label: Have a play
+    description: Pirate radio from three parallel Melbournes.
+    layout: after-hours
+
+  redshift:
+    type: experiment
+    title: Redshift
+    label: Have a play
+    description: Kings Way to Melbourne Airport in six minutes?
+    layout: after-hours
+
+  qantas-breach-toxic-waste:
+    layout: after-hours
+    image: listimage
