@@ -111,6 +111,17 @@ test('rewrites directory routes to their index file', async () => {
   assert.equal(request.uri, '/who/index.html');
 });
 
+test('serves the Who page as HTML or Markdown based on Accept and Prefer', async () => {
+  for (const [headers, uri] of [
+    [{ accept: [{ value: 'text/html' }] }, '/who/index.html'],
+    [{ accept: [{ value: 'text/markdown' }] }, '/text/pages/who.md'],
+    [{ prefer: [{ value: 'return=markdown' }] }, '/text/pages/who.md'],
+  ]) {
+    const request = await handler(eventFor('/who/', { headers }));
+    assert.equal(request.uri, uri);
+  }
+});
+
 test('serves Markdown when a post requests it', async () => {
   const request = await handler(eventFor(
     '/2026/06/13/fail-fast-fix-faster/',

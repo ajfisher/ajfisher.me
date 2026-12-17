@@ -4,7 +4,7 @@ Astro-based site for ajfisher.me that lives in `site.v5/`.
 
 ## Requirements
 
-- Node.js `>=22.19.0` (Astro 7 dependency requirement; CI uses Node 22)
+- Node.js 24 (run `nvm install` from the repository root to match CI)
 - npm
 
 ## Install

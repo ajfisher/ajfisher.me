@@ -6,9 +6,9 @@ terraform {
       source = "hashicorp/archive"
     }
     aws = {
-      source = "hashicorp/aws"
-      version = "~> 5.0"
-      configuration_aliases = [ aws.useast ]
+      source                = "hashicorp/aws"
+      version               = "~> 6.21"
+      configuration_aliases = [aws.useast]
     }
   }
 }

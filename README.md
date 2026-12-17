@@ -3,10 +3,9 @@
 Website for ajfisher.me
 
 The site is built with [Astro](https://astro.build/) and lives in `site.v5/`.
-Astro 7 and its dependencies require Node `>=22.19.0`. CI builds the site
-with Node 22.
-The Lambda@Edge handlers in `app/` still run on `nodejs20.x` as configured in
-`infra/application/lambda.tf`.
+Use Node.js 24 for development, tests and builds. With nvm, run `nvm install`
+from the repository root to use the version in [`.nvmrc`](.nvmrc). Both
+GitHub Actions jobs use that file too.
 
 ## Install
 
@@ -46,6 +45,9 @@ images and link to the talk page at `/<slug>/`. Experiments link to
 
 ## Build
 
+Run `make test` for all checks, or `make test-app` for the Lambda@Edge
+handlers and `make test-site` for the site tests, lint and Astro checks.
+
 To generate the production build run:
 
 ```bash
@@ -64,8 +66,12 @@ make clean
 
 ## Deployment
 
-Deployments are normally performed by GitHub Actions which sync the built
-site to S3. If you have AWS credentials configured you can also run:
+The site workflow runs the handler tests before building the site. A push
+to `master` deploys the static files. The two Lambda@Edge handlers in `app/`
+target `nodejs24.x` in [Terraform](infra/application/lambda.tf) and deploy
+separately through `infra/prod`.
+
+With AWS credentials configured you can also sync the built site to S3:
 
 ```bash
 make deploy
