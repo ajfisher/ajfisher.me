@@ -26,6 +26,24 @@ Start the development server with:
 make dev
 ```
 
+## Footer
+
+Edit [footer.yaml](content/text/footer.yaml) to change the lead. The first
+eligible entry in `lead` wins. Use a post slug, a configured talk or experiment,
+or `featured` for the newest unseen post with `featured: true`. Put
+`featured` first to let new posts take over automatically.
+
+The footer skips the current page and posts already shown in lists or related
+links. A recording can appear alongside a transcript in a list, but never on
+its own transcript page. Supporting links favour a mix of posts, recordings
+and experiments.
+
+Entries in `features` can set `layout: after-hours` instead of the default
+`title-block`. Set `image: listimage` or `image: featureimage` to choose the
+artwork. An override on a post slug doesn't pin it. Talks use the transcript's
+images and link to the talk page at `/<slug>/`. Experiments link to
+`https://experiments.ajf.io/<slug>/` and use `content/img/experiments/<slug>.webp`.
+
 ## Build
 
 To generate the production build run:

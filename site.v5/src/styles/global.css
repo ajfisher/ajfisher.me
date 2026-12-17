@@ -90,6 +90,45 @@ article > aside > h2 { color: var(--pink) }
     + li { margin-top: .4em }
   }
 
+  #books + p + ul {
+    padding: 0;
+    font-size: clamp(1.6rem, 1.5vw, 1.7rem);
+    line-height: 1.5;
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: clamp(7.2rem, 16vw, 10.4rem) 1fr;
+      column-gap: clamp(1.4rem, 4vw, 2.4rem);
+      margin: 0;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid var(--rule);
+
+      + li { padding-top: 2.2rem }
+    }
+
+    p {
+      margin: 0;
+
+      &:first-child {
+        grid-row: 1 / 3;
+
+        @media (min-width: 540px) { align-self: center }
+      }
+    }
+
+    img { width: 100%; border-radius: .4rem }
+
+    h3 {
+      align-self: end;
+      margin: 0 0 .4em;
+      font-size: clamp(2rem, 2.3vw, 2.4rem);
+
+      /* Make the cover and title a single link. */
+      a::after { content: ""; position: absolute; inset: 0 }
+    }
+  }
+
   blockquote:not(.twitter-tweet), p.has-pullquote::before {
     display: block;
     margin: 1.2em 0;
