@@ -5,7 +5,6 @@
 * backfill posts related to topics from the last 12 months
 * build project template and post from maker.aj
 * build gallery
-* if featured post is the post you're on then go to an older one
 
 ## Posts
 
