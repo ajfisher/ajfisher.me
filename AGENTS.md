@@ -18,22 +18,18 @@ all targets. The most frequently used ones are:
 - `make install` – install site dependencies.
 - `make dev` – run the Astro development server.
 - `make lint` – run ESLint across the site.
-- `make test` – run linting and Astro type checks.
+- `make test` – run handler and site tests, linting and Astro type checks.
 - `make build` – produce a production build to `site.v5/dist`.
 - `make deploy` – sync the built site to S3 (normally handled by CI).
 
-Runtime versions are intentionally split:
-
-- Use Node `>=22.19.0` for `site.v5/` development, tests, and builds. Astro 7
-  and its dependencies require this. CI uses Node 22 for the site build.
-- The Lambda@Edge handlers in `app/` still target Node 20 because Terraform sets
-  their runtime to `nodejs20.x` in `infra/application/lambda.tf`. Do not change
-  that infrastructure runtime unless the task explicitly asks for it.
+Use Node.js 24 for the site and Lambda@Edge tests. Local nvm and CI use
+`.nvmrc`. Terraform sets both Lambda runtimes to `nodejs24.x` in
+`infra/application/lambda.tf`. Only change the deployed runtime when
+explicitly requested.
 
 ## Code quality
 
-- Ensure `make test` passes before committing. This runs ESLint and Astro type
-checks.
+- Ensure `make test` passes before committing.
 - Ensure `make build` passes before committing. This runs the Astro build process
 and will validate the site can be built. 
 - Keep infrastructure and build scripts up to date and consistent with Terraform

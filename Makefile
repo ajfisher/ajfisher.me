@@ -1,4 +1,5 @@
-.PHONY: help install install-site clean clean-site clean-meta dev preview lint test pre-commit build deploy
+.PHONY: help install install-site clean clean-site clean-meta dev preview lint
+.PHONY: test test-app test-site pre-commit build deploy
 
 help:
 	@echo "install:         Install site dependencies"
@@ -9,7 +10,9 @@ help:
 	@echo "dev:             Run the Astro development server"
 	@echo "preview:         Preview the production build"
 	@echo "lint:            Lint the site"
-	@echo "test:            Run app tests, lint, and Astro type checks"
+	@echo "test:            Run the handler and site checks"
+	@echo "test-app:        Run the Lambda@Edge tests"
+	@echo "test-site:       Run site tests, lint, and Astro type checks"
 	@echo "pre-commit:      Run lint for site"
 	@echo "embeddings:      Run the embeddings similarity script"
 	@echo "build:           Build the site for deploy"
@@ -37,8 +40,12 @@ install: install-site
 lint:
 	cd ./site.v5 && make lint
 
-test:
+test: test-app test-site
+
+test-app:
 	node --test app/tests/*.test.mjs
+
+test-site:
 	node --test site.v5/tests/*.test.mjs
 	cd ./site.v5 && make test
 

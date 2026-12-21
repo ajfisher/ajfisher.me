@@ -1,8 +1,22 @@
 name: Build astro site
 on: [ push ]
 jobs:
+    edge:
+        name: Test Lambda@Edge handlers
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  # Cone mode includes the root Makefile and .nvmrc.
+                  sparse-checkout: app
+            - uses: actions/setup-node@v6
+              with:
+                  node-version-file: .nvmrc
+            - run: make test-app
+
     build:
         name: Build the astro site code
+        needs: edge
         runs-on: ubuntu-latest
         env:
             ASTRO_PATH: ./site.v5/
@@ -14,15 +28,15 @@ jobs:
             - name: Setup Node
               uses: actions/setup-node@v6
               with:
-                  node-version: 22
+                  node-version-file: .nvmrc
                   cache: npm
                   cache-dependency-path: site.v5/package-lock.json
 
             - name: Install astro site deps
               run: cd site.v5 && npm ci
 
-            - name: Lint and astro check
-              run: cd site.v5 && make lint && make check
+            - name: Run site tests, lint and Astro checks
+              run: make test-site
 
             - name: Build output files
               run: cd site.v5 && make sync && make build

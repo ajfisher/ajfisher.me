@@ -17,12 +17,9 @@ plus the CloudFront Lambda@Edge handlers and Terraform infrastructure.
 
 ## Runtime Versions
 
-The site build runtime and edge handler runtime are intentionally different.
-
-- Use Node `>=22.19.0` for `site.v5/` development, tests, and builds. Astro 7
-  and its dependencies require this. The site build workflow uses Node 22.
-- The Lambda@Edge handlers in `app/` still target Node 20 because
-  `infra/application/lambda.tf` sets their runtime to `nodejs20.x`.
+- Use Node.js 24 for development, tests and builds. Both CI jobs use `.nvmrc`.
+- The Lambda@Edge handlers in `app/` target `nodejs24.x` in
+  `infra/application/lambda.tf`.
 - Do not change the Lambda runtime when updating site dependencies unless the
   task explicitly asks for an infrastructure runtime migration.
 
@@ -39,7 +36,7 @@ Common commands from the repository root:
 ```bash
 make dev       # Run the Astro development server
 make lint      # Run ESLint across the site
-make test      # Run app tests, site lint, and Astro type checks
+make test      # Run app and site tests, lint and Astro type checks
 make build     # Build the production site into site.v5/dist
 make preview   # Preview the production build
 ```
@@ -60,8 +57,8 @@ Before publishing code changes:
 1. Run `make test` from the repository root.
 2. Run `make build` for site or content changes.
 3. For RSS-related changes, verify `site.v5/dist/rss.xml` is generated.
-4. For Lambda handler changes, keep the Node 20 runtime target in mind and add
-   focused tests under `app/tests/` when behavior changes.
+4. Add tests under `app/tests/` when handler behaviour changes. Run them
+   independently with `make test-app`.
 
 ## Site Notes
 

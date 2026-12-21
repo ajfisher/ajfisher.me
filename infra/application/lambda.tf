@@ -1,3 +1,7 @@
+locals {
+  edge_runtime = "nodejs24.x"
+}
+
 resource "aws_iam_role" "lambda_execution_role" {
   name        = "ajfisher_site_lambda_execution_role"
   description = "Allow lambdas to be able to affect Cloudfront requests and responses"
@@ -66,7 +70,7 @@ resource "aws_lambda_function" "redirect_lambda" {
 
   source_code_hash = data.archive_file.cloudfront_lambda_functions.output_base64sha256
 
-  runtime = "nodejs20.x"
+  runtime = local.edge_runtime
 }
 
 resource "aws_lambda_function" "header_lambda" {
@@ -79,6 +83,6 @@ resource "aws_lambda_function" "header_lambda" {
 
   source_code_hash = data.archive_file.cloudfront_lambda_functions.output_base64sha256
 
-  runtime = "nodejs20.x"
+  runtime = local.edge_runtime
 }
 

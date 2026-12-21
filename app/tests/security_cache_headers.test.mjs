@@ -14,6 +14,24 @@ const eventFor = (uri) => ({
   ]
 });
 
+test('revalidates page responses and caches static assets', async () => {
+  for (const [uri, type, cache] of [
+    ['/who/index.html', 'text/html', 'public, max-age=0, must-revalidate'],
+    ['/text/pages/who.md', 'text/markdown', 'public, max-age=0, must-revalidate'],
+    ['/static/book.webp', 'image/webp', 'public, max-age=31536000, immutable'],
+  ]) {
+    const event = eventFor(uri);
+    const origin = event.Records[0].cf.response;
+    origin.status = '200';
+    origin.headers['content-type'] = [{ key: 'Content-Type', value: type }];
+
+    const response = await handler(event);
+    assert.equal(response.status, '200');
+    assert.equal(response.headers['content-type'][0].value, type);
+    assert.equal(response.headers['cache-control'][0].value, cache);
+  }
+});
+
 test('denies framing for normal pages', async () => {
   const response = await handler(eventFor('/2026/06/13/fail-fast-fix-faster/'));
 
