@@ -37,7 +37,11 @@ const afterHours = layout === 'after-hours';
           </div>
         )}
         <div>
-          <span>{lead.label}{lead.duration && ` · ${lead.duration}`}</span>
+          <span>
+            {lead.label}
+            {lead.event && <small>{lead.event}</small>}
+            {lead.duration && <small>{lead.duration}</small>}
+          </span>
           <h2 class:list={{
             'full-stop': !/[.!?…]$/.test(lead.title),
             long: lead.title.length > 37,
@@ -56,7 +60,10 @@ const afterHours = layout === 'after-hours';
                   style={{ objectPosition: item.art.position }} />
               )}
               <div>
-                <span>{item.label}</span>
+                <span>
+                  {item.label}
+                  {item.event && <small>{item.event}</small>}
+                </span>
                 <h3>{item.title}</h3>
                 {item.type === 'experiment' && item.description && (
                   <p>{item.description}</p>
@@ -149,12 +156,17 @@ const afterHours = layout === 'after-hours';
     }
 
     span {
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .15em .75em;
       font: 680 1.7rem/1.25 var(--heading-font-family);
       letter-spacing: -.015em;
       margin-bottom: .6rem;
       color: var(--orange);
       text-wrap: balance;
+
+      small { font-size: 1em; font-weight: 500 }
 
       @media (max-width: 820px) { font-size: 1.4rem; margin-bottom: .4rem }
     }

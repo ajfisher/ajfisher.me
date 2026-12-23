@@ -26,6 +26,8 @@ features:
     transcript: transcript
     title: Sydney
     label: Watch
+    event: AI Engineer Sydney
+    duration: 18 min
   investor:
     type: talk
     transcript: other
@@ -52,6 +54,16 @@ function pick({ path = '/', shown = [], lead = config.lead } = {}) {
     shownPosts: shown.map(slug => ({ data: { slug } })),
   });
 }
+
+test('talks keep their action, event and duration separate in either slot', () => {
+  const [lead] = pick();
+  const [, supporting] = pick({ lead: ['radio'] });
+  for (const talk of [lead, supporting]) {
+    assert.equal(talk.label, 'Watch');
+    assert.equal(talk.event, 'AI Engineer Sydney');
+    assert.equal(talk.duration, '18 min');
+  }
+});
 
 test('skips every visible list entry, including the fourth featured post', () => {
   const items = pick({
