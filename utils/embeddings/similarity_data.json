@@ -426,7 +426,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5273102421036439
+                "similarity": 0.532681619850322
             },
             {
                 "file": "2007-10-14-jquery-slideshow.md",
@@ -600,14 +600,14 @@
                 "similarity": 0.6208791672013163
             },
             {
+                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
+                "slug": "we-are-the-champions-of-the-web",
+                "similarity": 0.5797583401559223
+            },
+            {
                 "file": "2012-06-10-is-this-the-end-of-windows-server.md",
                 "slug": "is-this-the-end-of-windows-server",
                 "similarity": 0.5766313522121174
-            },
-            {
-                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
-                "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5747943268316091
             },
             {
                 "file": "2008-04-22-phorm-over-function.md",
@@ -721,7 +721,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.37990574276575273
+                "similarity": 0.3762601256849139
             },
             {
                 "file": "2009-11-13-spdy-could-gain-acceptence-very-quickly-with-some-product-innovation.md",
@@ -1053,7 +1053,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.594703207357858
+                "similarity": 0.5980672102315971
             },
             {
                 "file": "2007-04-29-when-css-goes-bad.md",
@@ -1261,7 +1261,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.6822565928202645
+                "similarity": 0.6808172437985341
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
@@ -2054,57 +2054,57 @@
     {
         "file": "2011-11-03-we-are-the-champions-of-the-web.md",
         "slug": "we-are-the-champions-of-the-web",
-        "hash": "866f65b2691b9999b7631d122668b5299a7e572c41a45fb25e8067a621358591",
+        "hash": "3c475a838a955d461d03d375578c7e95b4efd376419b4912920c79c738ebb40e",
         "post_similarity": [
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
                 "slug": "neo-futurism-in-the-information-age",
-                "similarity": 0.9592480541009967
+                "similarity": 0.9520307151311636
             },
             {
                 "file": "2011-10-04-on-a-post-flash-world-and-adobes-place-within-it.md",
                 "slug": "on-a-post-flash-world-and-adobes-place-within-it",
-                "similarity": 0.7977834406906338
+                "similarity": 0.7981799023637339
             },
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7745614370644249
+                "similarity": 0.7767263851794297
             },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
-                "similarity": 0.7682135185122148
+                "similarity": 0.771609480661472
             },
             {
                 "file": "2011-01-10-computing-is-finally-becoming-personal.md",
                 "slug": "computing-is-finally-becoming-personal",
-                "similarity": 0.7649257835747202
+                "similarity": 0.7715048496237576
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7507697530278954
+                "similarity": 0.7489038869939909
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.7499717257608144
+                "similarity": 0.7475245763851345
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 0.7296093144280115
-            },
-            {
-                "file": "2008-02-12-why-industries-can-still-be-revolutionised-on-the-web.md",
-                "slug": "why-industries-can-still-be-revolutionised-on-the-web",
-                "similarity": 0.7259853612380381
+                "similarity": 0.7301398845157975
             },
             {
                 "file": "2007-12-19-sms-bamboozlement.md",
                 "slug": "sms-bamboozlement",
-                "similarity": 0.724412434561533
+                "similarity": 0.7278434926008924
+            },
+            {
+                "file": "2008-02-12-why-industries-can-still-be-revolutionised-on-the-web.md",
+                "slug": "why-industries-can-still-be-revolutionised-on-the-web",
+                "similarity": 0.7262609387581841
             }
         ]
     },
@@ -2530,7 +2530,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5489026609696928
+                "similarity": 0.5442956215825265
             },
             {
                 "file": "2009-11-13-spdy-could-gain-acceptence-very-quickly-with-some-product-innovation.md",
@@ -2706,7 +2706,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.6773430807090056
+                "similarity": 0.677321383800566
             },
             {
                 "file": "2010-06-23-why-google-is-a-more-typical-business-than-you-think.md",
@@ -2773,7 +2773,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7745614370644249
+                "similarity": 0.7767263851794297
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -2919,7 +2919,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7977834406906338
+                "similarity": 0.7981799023637339
             },
             {
                 "file": "2009-07-21-the-golden-age-of-mobile-soon-maybe.md",
@@ -3177,7 +3177,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7649257835747202
+                "similarity": 0.7715048496237576
             },
             {
                 "file": "2010-10-07-i-like-where-i-think-sony-is-going.md",
@@ -3395,7 +3395,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.4636041771909315
+                "similarity": 0.4629536743510383
             },
             {
                 "file": "2009-07-26-case-study-django-agile-sportsgirl-redevelopment.md",
@@ -3494,7 +3494,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7135818382995152
+                "similarity": 0.7152973755224938
             },
             {
                 "file": "2011-11-07-app-stores-are-delivery-channels-not-search-engines.md",
@@ -3851,7 +3851,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7259853612380381
+                "similarity": 0.7262609387581841
             },
             {
                 "file": "2011-10-04-on-a-post-flash-world-and-adobes-place-within-it.md",
@@ -4357,14 +4357,14 @@
                 "similarity": 0.8004951728446368
             },
             {
+                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
+                "slug": "we-are-the-champions-of-the-web",
+                "similarity": 0.771609480661472
+            },
+            {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
                 "similarity": 0.7700433509284489
-            },
-            {
-                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
-                "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7682135185122148
             },
             {
                 "file": "2010-07-20-thingstreams-the-future-of-brand-product-consumer-dialogue.md",
@@ -4436,7 +4436,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.6692678573247375
+                "similarity": 0.673699709737531
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
@@ -4478,7 +4478,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.42463659191889547
+                "similarity": 0.42882325783133934
             },
             {
                 "file": "2007-12-20-my-top-5-jquery-seasonal-wishes.md",
@@ -4520,7 +4520,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.724412434561533
+                "similarity": 0.7278434926008924
             },
             {
                 "file": "2011-11-07-app-stores-are-delivery-channels-not-search-engines.md",
@@ -4607,7 +4607,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5570933313372831
+                "similarity": 0.5605306852144318
             },
             {
                 "file": "2015-09-02-iot-mobile-practices.md",
@@ -5390,7 +5390,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.6969273091185632
+                "similarity": 0.6970416963166461
             },
             {
                 "file": "2024-04-16-now-or-never-growth-opportunities-in-retail.md",
@@ -5519,7 +5519,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7507697530278954
+                "similarity": 0.7489038869939909
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
@@ -5680,7 +5680,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.46066147069898855
+                "similarity": 0.4640602576960505
             },
             {
                 "file": "2008-02-12-why-industries-can-still-be-revolutionised-on-the-web.md",
@@ -5851,7 +5851,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5422607987769662
+                "similarity": 0.5412704935218406
             },
             {
                 "file": "2007-04-29-when-css-goes-bad.md",
@@ -6196,6 +6196,11 @@
                 "similarity": 0.5630886109978006
             },
             {
+                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
+                "slug": "we-are-the-champions-of-the-web",
+                "similarity": 0.5399824607070771
+            },
+            {
                 "file": "2008-02-20-dvd-jon-strikes-again.md",
                 "slug": "dvd-jon-strikes-again",
                 "similarity": 0.5369638701481303
@@ -6204,11 +6209,6 @@
                 "file": "2007-11-21-why-was-data-being-passed-on-a-disc-and-what-was-eds-advice.md",
                 "slug": "why-was-data-being-passed-on-a-disc-and-what-was-eds-advice",
                 "similarity": 0.5353483987893551
-            },
-            {
-                "file": "2011-11-03-we-are-the-champions-of-the-web.md",
-                "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5335357397223724
             }
         ]
     },
@@ -6334,7 +6334,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.9592480541009967
+                "similarity": 0.9520307151311636
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
@@ -6743,7 +6743,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.6351500112579784
+                "similarity": 0.6392212779072388
             },
             {
                 "file": "2012-11-20-a-clickster-fail-of-epic-proportions.md",
@@ -6924,7 +6924,7 @@
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.5587757942697762
+                "similarity": 0.5631189283668614
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
