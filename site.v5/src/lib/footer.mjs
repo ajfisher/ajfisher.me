@@ -18,7 +18,10 @@ const feature = z.union([
     event: z.string().optional(),
     duration: z.string().optional(),
   }),
-  z.strictObject({ ...promotion, type: z.literal('experiment') }),
+  z.strictObject({
+    ...promotion, type: z.literal('experiment'),
+    until: z.iso.datetime({ offset: true }).optional(),
+  }),
 ]);
 
 const schema = z.strictObject({
@@ -30,7 +33,9 @@ export const parseFooter = source => schema.parse(parse(source));
 
 // A recording and its transcript share a subject, but are distinct links.
 // A transcript in a list needn't hide its recording on the homepage.
-export function selectFooter({ config, posts, path, shownPosts = [] }) {
+export function selectFooter({
+  config, posts, path, shownPosts = [], now = Date.now(),
+}) {
   const { lead, features } = config;
   const here = path.replace(/^\/+|\/+$/g, '');
   const bySlug = new Map(posts.map(post => [post.slug, post]));
@@ -57,6 +62,7 @@ export function selectFooter({ config, posts, path, shownPosts = [] }) {
         ...item, href: `/${slug}/`, subject: item.transcript, post: transcript,
       });
     } else if (item.type === 'experiment') {
+      if (item.until && now >= Date.parse(item.until)) continue;
       candidates.set(slug, {
         ...item, href: `https://experiments.ajf.io/${slug}/`, subject: slug,
       });
