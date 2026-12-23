@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import PostAttribution from '../components/PostAttribution.astro';
-import PostData from '../components/PostData.astro';
 import featureImage from '../../../content/img/posts/presentations/aieng/goldfish.png';
 
 const title = 'Resources, materials and links for AI coding agents';
@@ -30,7 +28,7 @@ const seo = {
   type: 'article',
 };
 ---
-<BaseLayout title="AI Engineering Resources" seo={seo}>
+<BaseLayout title="AI Engineering Resources" seo={seo} attribution={data}>
   <Fragment slot="header" { ...data }>
     <Header { ...data } />
   </Fragment>
@@ -157,8 +155,4 @@ const seo = {
       list of articles</a> that have ever been published.</p>
 
   </section>
-  <PostAttribution {...data} />
-  <Fragment slot="postdata">
-      <PostData { ...data } />
-  </Fragment>
 </BaseLayout>

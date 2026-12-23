@@ -3,13 +3,17 @@
 import '../styles/global.css';
 
 import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 
 import humanize from 'humanize-plus';
 
 import SlideshowAssets from '../components/SlideshowAssets.astro';
 import CodeBlockControls from '../components/CodeBlockControls.astro';
 import Nav from '../components/Nav.astro';
+import PostData from '../components/PostData.astro';
+import PostAttribution from '../components/PostAttribution.astro';
 import Footer from '../components/Footer.astro';
+import { tagLinks } from '../lib/tags.mjs';
 import { imageTransform } from '../lib/utils.mjs';
 import { ICON_SIZES, faviconPath, iconPath } from '../lib/icon-meta.mjs';
 import { documentTitle, robotsContent } from '../lib/search-policy.mjs';
@@ -17,12 +21,22 @@ import { SITE_META } from '../lib/site-meta.mjs';
 
 const {
   title: rawTitle = SITE_META.defaultTitle,
+  attribution,
+  showByline = true,
   shownPosts = [],
   seo = {},
   hasSlideshow = false,
   hasCodeBlocks = false,
   markdownHref = undefined,
 } = Astro.props;
+
+const posts = (await getCollection('posts')).map(entry => entry.data);
+const byline = attribution && showByline ? {
+  title: attribution.title,
+  author: attribution.author ?? 'ajfisher',
+  date: attribution.date,
+  tags: tagLinks(attribution.tags, posts),
+} : null;
 
 const siteUrl = Astro.site ?? SITE_META.siteUrl;
 const pageTitle = String(
@@ -172,19 +186,22 @@ const structuredDataJson = structuredData
     <main>
       <aside>
         <Nav />
-        {Astro.slots.has('postdata') && (
-          <section>
-            <slot name="postdata" />
-          </section>
-        )}
+        {byline && <section><PostData {...byline} /></section>}
       </aside>
       <article id="article">
         <slot />
+        {attribution && (
+          <PostAttribution
+            {...attribution}
+            byline={byline}
+            permalink={canonical}
+          />
+        )}
       </article>
-      <a class="back-to-top" href="#top">Back to top ↑</a>
+      {!attribution && <a class="back-to-top" href="#top">Back to top ↑</a>}
     </main>
 
-    <Footer shownPosts={shownPosts} />
+    <Footer posts={posts} shownPosts={shownPosts} />
   </body>
 </html>
 
@@ -208,6 +225,10 @@ const structuredDataJson = structuredData
     width: var(--page-width);
     max-width: 74rem;
     margin: clamp(3.2rem, 4vw, 5.6rem) auto 7rem;
+
+    @media (width < 821px) {
+      &:has(#credits) { margin-bottom: 2.4rem }
+    }
 
     @media (min-width: 821px) {
       max-width: none;

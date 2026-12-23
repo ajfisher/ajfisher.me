@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 
 import settings from '../../../content/text/footer.yaml?raw';
@@ -8,10 +7,10 @@ import { parseFooter, postArtwork, selectFooter } from '../lib/footer.mjs';
 const experiments = import.meta.glob(
   '../../../content/img/experiments/*.webp', { eager: true, import: 'default' }
 );
-const { shownPosts } = Astro.props;
+const { posts, shownPosts } = Astro.props;
 const [lead, ...more] = selectFooter({
   config: parseFooter(settings),
-  posts: (await getCollection('posts')).map(entry => entry.data),
+  posts,
   path: Astro.url.pathname,
   shownPosts,
 }).map((item, index) => {

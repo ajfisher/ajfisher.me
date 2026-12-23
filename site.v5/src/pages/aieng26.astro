@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import PostAttribution from '../components/PostAttribution.astro';
-import PostData from '../components/PostData.astro';
 import featureImage from '../../../content/img/posts/presentations/aieng26/brain-bunny-tradeoff-background-v2.png';
 
 const title = 'Fail fast, fix faster: AI Engineer Melbourne 2026 resources';
@@ -31,7 +29,11 @@ const seo = {
   type: 'article',
 };
 ---
-<BaseLayout title="AI Engineer 2026 Resources" seo={seo}>
+<BaseLayout
+  title="AI Engineer 2026 Resources"
+  seo={seo}
+  attribution={data}
+>
   <Fragment slot="header" { ...data }>
     <Header { ...data } />
   </Fragment>
@@ -264,8 +266,4 @@ const seo = {
     <p>You can also check out <a href="/blog/">the full list of articles</a>
       that have ever been published.</p>
   </section>
-  <PostAttribution {...data} />
-  <Fragment slot="postdata">
-      <PostData { ...data } />
-  </Fragment>
 </BaseLayout>

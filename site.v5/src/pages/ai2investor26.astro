@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import PostAttribution from '../components/PostAttribution.astro';
-import PostData from '../components/PostData.astro';
 import TalkRecording from '../components/TalkRecording.astro';
 import featureimage from '../../../content/img/posts/presentations/ai2investor26/software-cost-curves.webp';
 
@@ -15,8 +13,7 @@ const slidesUrl = 'https://ai2investor26.ajf.io/';
 const giftUrl = 'https://conffab.com/presentation/'
   + 'ai2-sydney-2026-the-application-opportunity/?gl=wfOsNyHUPISn';
 const eventUrl = 'https://noops.au/ai-investor';
-const tags = ['ai', 'business', 'economics', 'presentation']
-  .map(name => ({ name, slug: name }));
+const tags = ['ai', 'business', 'economics', 'presentation'];
 
 const data = { title, date, excerpt, featureimage, tags, uri: slug };
 
@@ -29,7 +26,7 @@ const seo = {
   type: 'article',
 };
 ---
-<BaseLayout title={title} seo={seo}>
+<BaseLayout title={title} seo={seo} attribution={data}>
   <Fragment slot="header">
     <Header {...data} />
   </Fragment>
@@ -120,9 +117,4 @@ const seo = {
     <p>You can also check out <a href="/blog/">the full list of articles</a>
       that have ever been published.</p>
   </section>
-
-  <PostAttribution {...data} />
-  <Fragment slot="postdata">
-    <PostData {...data} />
-  </Fragment>
 </BaseLayout>

@@ -1,97 +1,150 @@
 ---
-import { longDate } from '../lib/utils.mjs';
+import Tags from './Tags.astro';
 
-const {
-  title = "This is a title",
-  author = 'ajfisher',
-  date,
-  featureimage,
-  imageby = '',
-  imagelink = '',
-  uri = '',
-  tags = [],
-} = Astro.props;
-
-const pageurl = `https://ajfisher.me/${uri}`;
-
-const attributes = [
-  { label: 'Title', value: `"${title}"` },
-  { label: 'Published on', value: longDate(date), showfull:false },
-  { label: 'Author', value: author, showfull:false },
-];
+const { byline, featureimage, imageby, imagelink, permalink } = Astro.props;
+const published = byline && new Date(byline.date);
 ---
-<aside aria-label="Post attribution information">
-  <h2>About this post</h2>
+<aside id="credits" aria-label="Credits">
   <dl>
-    { attributes.map(attribute => (
-      <Fragment>
-        <dt class={attribute.showfull === false ? 'displaysmall' : ''}>{attribute.label}</dt>
-        <dd class={attribute.showfull === false ? 'displaysmall' : ''}>{attribute.value}</dd>
-      </Fragment>
-    ))}
-
-    { tags && tags.length > 0 && (
-      <dt class="displaysmall">Tags</dt>
-      <dd class="displaysmall">
-        {tags.map((tag) => (
-          <Fragment><a href=`/tagged/${tag.slug}/`>{tag.name}</a> </Fragment>
-        ))}
-
-      </dd>
+    {byline && (
+      <div>
+        <dt>By</dt>
+        <dd>
+          <strong>{byline.author}</strong>
+          <time datetime={published.toISOString()}>
+            {published.toLocaleDateString('en-GB', { dateStyle: 'long' })}
+          </time>
+        </dd>
+      </div>
     )}
-
-    { imageby !== '' && (
-      <Fragment>
+    {byline?.tags.length > 0 && (
+      <div>
+        <dt>Tags</dt>
+        <dd><Tags tags={byline.tags} /></dd>
+      </div>
+    )}
+    {imageby && (
+      <div>
         <dt>{featureimage ? 'Title image' : 'Image'}</dt>
-        { imagelink !== '' && (
-          <dd><a href={imagelink} target="_blank">{imageby}</a></dd>
-        )}
-        { imagelink === '' && (
-          <dd>{imageby}</dd>
-        )}
-      </Fragment>
+        <dd>
+          {imagelink
+            ? <a href={imagelink} target="_blank" rel="noopener">{imageby}</a>
+            : imageby}
+        </dd>
+      </div>
     )}
-    <dt>License</dt>
-    <dd>
-      <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC
-        BY-NC-SA 4.0 International License
-      </a>
-    </dd>
-    <dt>Permanent source</dt>
-    <dd><a href={pageurl}>{pageurl}</a></dd>
+    <div>
+      <dt>Licence</dt>
+      <dd>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          aria-label="CC BY-NC-SA 4.0 International License">CC BY-NC-SA 4.0</a>
+      </dd>
+    </div>
   </dl>
+  <nav aria-label="Page links">
+    <a href={permalink} rel="bookmark">Permalink</a>
+    <a href="#top">Back to top ↑</a>
+  </nav>
 </aside>
 
 <style>
   aside {
     border-top: 1px solid var(--rule);
     margin-top: 4.8rem;
-    padding-top: 2.4rem;
     font: 500 1.55rem/1.5 var(--heading-font-family);
-
-    h2 { font-size: 2.6rem }
 
     dl {
       margin: 0;
+      padding-block: 1.2rem;
 
-      @media (min-width: 601px) {
+      > div {
         display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        gap: .9rem 2.4rem;
+        grid-template-columns: clamp(8.9rem, 25vw, 11rem) minmax(0, 1fr);
+        column-gap: clamp(1rem, 3vw, 2.4rem);
+        align-items: baseline;
+
+        @media (width <= 350px) { grid-template-columns: 8rem minmax(0, 1fr) }
       }
 
-      dt { font-weight: 650 }
+      dt, dd { margin: 0; padding-block: .8rem }
+
+      dt {
+        color: var(--muted);
+        font-weight: 550;
+        letter-spacing: -.01em;
+
+        @media (width <= 350px) { font-size: 1.45rem }
+      }
 
       dd {
-        margin: 0;
-        color: var(--muted);
+        &:has(time) {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          column-gap: .9rem;
 
-        @media (width < 601px) { margin-bottom: 1rem }
+          strong { font-weight: 765; letter-spacing: -.02em }
+          time { color: var(--muted); font-size: 1.45rem }
+
+          @media (width <= 350px) { flex-direction: column }
+        }
+
+        &:has(nav) { padding-block: .1rem }
+        &:has(> a) { padding-block: 0 }
+
+        :global(a) {
+          display: inline-block;
+          max-width: 100%;
+          color: inherit;
+          text-decoration-thickness: .1rem;
+          text-decoration-color: color-mix(in srgb, var(--link) 62%, var(--paper));
+          text-underline-offset: .21em;
+
+          &:is(:hover, :focus-visible) {
+            color: var(--link);
+            text-decoration-color: currentColor;
+          }
+        }
+
+        > a { padding-block: 1.05rem }
+      }
+    }
+
+    > nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 1.6rem;
+      border-top: 1px solid var(--rule);
+      padding-top: .7rem;
+      font-weight: 620;
+      line-height: 1.4;
+
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 4.4rem;
+
+        @media print, (min-width: 821px) {
+          &[href="#top"] { display: none }
+        }
       }
 
-      @media (min-width: 821px) {
-        .displaysmall { display: none }
+      @media screen and (min-width: 821px) {
+        border-top: 0;
+        padding-block: 0 1.2rem;
+        font-weight: 550;
       }
+    }
+
+    /* The desktop sidebar already shows the author, date and topics. */
+    @media screen and (min-width: 821px) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: end;
+      column-gap: 2rem;
+
+      dl > div:has(time, nav) { display: none }
     }
   }
 </style>
