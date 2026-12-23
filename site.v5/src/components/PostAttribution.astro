@@ -1,97 +1,179 @@
 ---
-import { longDate } from '../lib/utils.mjs';
+import PostData from './PostData.astro';
+import Tags from './Tags.astro';
 
 const {
-  title = "This is a title",
-  author = 'ajfisher',
-  date,
-  featureimage,
-  imageby = '',
-  imagelink = '',
-  uri = '',
-  tags = [],
+  byline, featureimage, imageby, imagelink, permalink, sidebar,
 } = Astro.props;
-
-const pageurl = `https://ajfisher.me/${uri}`;
-
-const attributes = [
-  { label: 'Title', value: `"${title}"` },
-  { label: 'Published on', value: longDate(date), showfull:false },
-  { label: 'Author', value: author, showfull:false },
-];
+const Wrapper = sidebar ? 'section' : 'aside';
+const published = !sidebar && byline && new Date(byline.date);
 ---
-<aside aria-label="Post attribution information">
-  <h2>About this post</h2>
+<Wrapper id={sidebar ? 'post-details' : 'credits'} aria-label="Credits">
+  {sidebar && <PostData {...byline} permalink={permalink} />}
   <dl>
-    { attributes.map(attribute => (
-      <Fragment>
-        <dt class={attribute.showfull === false ? 'displaysmall' : ''}>{attribute.label}</dt>
-        <dd class={attribute.showfull === false ? 'displaysmall' : ''}>{attribute.value}</dd>
-      </Fragment>
-    ))}
-
-    { tags && tags.length > 0 && (
-      <dt class="displaysmall">Tags</dt>
-      <dd class="displaysmall">
-        {tags.map((tag) => (
-          <Fragment><a href=`/tagged/${tag.slug}/`>{tag.name}</a> </Fragment>
-        ))}
-
-      </dd>
+    {published && (
+      <div>
+        <dt>By</dt>
+        <dd>
+          <strong>{byline.author}</strong>
+          <time datetime={published.toISOString()}>
+            {published.toLocaleDateString('en-GB', { dateStyle: 'long' })}
+          </time>
+        </dd>
+      </div>
     )}
-
-    { imageby !== '' && (
-      <Fragment>
+    {!sidebar && byline?.tags.length > 0 && (
+      <div>
+        <dt>Tags</dt>
+        <dd><Tags tags={byline.tags} /></dd>
+      </div>
+    )}
+    {imageby && (
+      <div>
         <dt>{featureimage ? 'Title image' : 'Image'}</dt>
-        { imagelink !== '' && (
-          <dd><a href={imagelink} target="_blank">{imageby}</a></dd>
-        )}
-        { imagelink === '' && (
-          <dd>{imageby}</dd>
-        )}
-      </Fragment>
+        <dd>
+          {imagelink
+            ? <a href={imagelink} target="_blank" rel="noopener">{imageby}</a>
+            : imageby}
+        </dd>
+      </div>
     )}
-    <dt>License</dt>
-    <dd>
-      <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC
-        BY-NC-SA 4.0 International License
-      </a>
-    </dd>
-    <dt>Permanent source</dt>
-    <dd><a href={pageurl}>{pageurl}</a></dd>
+    <div>
+      <dt>Licence</dt>
+      <dd>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          aria-label="CC BY-NC-SA 4.0 International License">CC BY-NC-SA 4.0</a>
+      </dd>
+    </div>
   </dl>
-</aside>
+  {!sidebar && (
+    <nav aria-label="Page links">
+      <a href={permalink} rel="bookmark">Permalink</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  )}
+</Wrapper>
 
 <style>
-  aside {
-    border-top: 1px solid var(--rule);
-    margin-top: 4.8rem;
-    padding-top: 2.4rem;
-    font: 500 1.55rem/1.5 var(--heading-font-family);
+  dl {
+    margin: 0;
 
-    h2 { font-size: 2.6rem }
+    > div {
+      display: grid;
+      grid-template-columns: var(--label-width) minmax(0, 1fr);
+      column-gap: var(--label-gap);
+      align-items: baseline;
+    }
+
+    dt, dd { margin: 0 }
+
+    dt {
+      color: var(--muted);
+      font-weight: 550;
+      letter-spacing: -.01em;
+
+      @media (width <= 350px) { font-size: 1.45rem }
+    }
+  }
+
+  dd :global(a), section :global(a[rel="bookmark"]) {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--ink);
+    text-decoration-thickness: .1rem;
+    text-decoration-color: color-mix(in srgb, var(--link) 62%, var(--paper));
+    text-underline-offset: .21em;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--link);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  section {
+    --label-width: 8.5rem;
+    --label-gap: 1rem;
+
+    @media (width < 821px) { display: none }
 
     dl {
-      margin: 0;
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 1.9rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.6rem;
+      font: 500 clamp(1.45rem, 1.5vw, 1.5rem)/1.45 var(--heading-font-family);
+    }
+  }
 
-      @media (min-width: 601px) {
-        display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        gap: .9rem 2.4rem;
-      }
+  aside {
+    --label-width: clamp(8.9rem, 25vw, 11rem);
+    --label-gap: clamp(1rem, 3vw, 2.4rem);
+    border-top: 1px solid var(--rule);
+    margin-top: 4.8rem;
+    font: 500 1.55rem/1.5 var(--heading-font-family);
 
-      dt { font-weight: 650 }
+    @media (width <= 350px) { --label-width: 8rem }
+
+    dl {
+      padding-block: 1.2rem;
+
+      dt, dd { padding-block: .8rem }
 
       dd {
-        margin: 0;
-        color: var(--muted);
+        &:has(time) {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          column-gap: .9rem;
 
-        @media (width < 601px) { margin-bottom: 1rem }
+          strong { font-weight: 765; letter-spacing: -.02em }
+          time { color: var(--muted); font-size: 1.45rem }
+
+          @media (width <= 350px) { flex-direction: column }
+        }
+
+        &:has(nav) { padding-block: .1rem }
+        &:has(> a) { padding-block: 0 }
+        > a { padding-block: 1.05rem }
+      }
+    }
+
+    > nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 1.6rem;
+      border-top: 1px solid var(--rule);
+      padding-top: .7rem;
+      font-weight: 620;
+      line-height: 1.4;
+
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 4.4rem;
+
+        @media print, (min-width: 821px) {
+          &[href="#top"] { display: none }
+        }
       }
 
-      @media (min-width: 821px) {
-        .displaysmall { display: none }
+      @media screen and (min-width: 821px) {
+        border-top: 0;
+        padding-block: 0 1.2rem;
+        font-weight: 550;
       }
+    }
+
+    @media screen and (min-width: 821px) {
+      /* Only standalone pages keep their credits below the content. */
+      &:has(time) { display: none }
+
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: end;
+      column-gap: 2rem;
     }
   }
 </style>

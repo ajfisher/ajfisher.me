@@ -3,13 +3,16 @@
 import '../styles/global.css';
 
 import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 
 import humanize from 'humanize-plus';
 
 import SlideshowAssets from '../components/SlideshowAssets.astro';
 import CodeBlockControls from '../components/CodeBlockControls.astro';
 import Nav from '../components/Nav.astro';
+import PostAttribution from '../components/PostAttribution.astro';
 import Footer from '../components/Footer.astro';
+import { tagLinks } from '../lib/tags.mjs';
 import { imageTransform } from '../lib/utils.mjs';
 import { ICON_SIZES, faviconPath, iconPath } from '../lib/icon-meta.mjs';
 import { documentTitle, robotsContent } from '../lib/search-policy.mjs';
@@ -17,12 +20,22 @@ import { SITE_META } from '../lib/site-meta.mjs';
 
 const {
   title: rawTitle = SITE_META.defaultTitle,
+  attribution,
+  showByline = true,
   shownPosts = [],
   seo = {},
   hasSlideshow = false,
   hasCodeBlocks = false,
   markdownHref = undefined,
 } = Astro.props;
+
+const posts = (await getCollection('posts')).map(entry => entry.data);
+const byline = attribution && showByline ? {
+  title: attribution.title,
+  author: attribution.author ?? 'ajfisher',
+  date: attribution.date,
+  tags: tagLinks(attribution.tags, posts),
+} : null;
 
 const siteUrl = Astro.site ?? SITE_META.siteUrl;
 const pageTitle = String(
@@ -87,6 +100,7 @@ const metaTags = [
 ].concat(extraMeta).concat(cardMeta);
 
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
+const credits = attribution && { ...attribution, byline, permalink: canonical };
 const sitemapUrl = siteUrl ? new URL('/sitemap-index.xml', siteUrl).toString() : '/sitemap-index.xml';
 const rssUrl = siteUrl ? new URL('/rss.xml', siteUrl).toString() : '/rss.xml';
 const structuredAuthor = seo.structuredData?.author === 'ajfisher'
@@ -172,19 +186,32 @@ const structuredDataJson = structuredData
     <main>
       <aside>
         <Nav />
-        {Astro.slots.has('postdata') && (
-          <section>
-            <slot name="postdata" />
-          </section>
-        )}
+        {byline && <PostAttribution {...credits} sidebar />}
       </aside>
       <article id="article">
         <slot />
+        {credits && <PostAttribution {...credits} />}
       </article>
-      <a class="back-to-top" href="#top">Back to top ↑</a>
+      {!attribution && <a class="back-to-top" href="#top">Back to top ↑</a>}
     </main>
 
-    <Footer shownPosts={shownPosts} />
+    <Footer posts={posts} shownPosts={shownPosts} />
+
+    <script>
+      // Only pin the sidebar if its last link stays within reach.
+      const sidebar = document.querySelector('main > aside');
+      if (sidebar) {
+        const fitSidebar = () => {
+          const inset = parseFloat(getComputedStyle(sidebar).top);
+          const height = sidebar.getBoundingClientRect().height + 2 * inset;
+          const fits = height <= document.documentElement.clientHeight;
+          sidebar.toggleAttribute('data-fits', fits);
+        };
+
+        new ResizeObserver(fitSidebar).observe(sidebar);
+        window.addEventListener('resize', fitSidebar);
+      }
+    </script>
   </body>
 </html>
 
@@ -209,6 +236,10 @@ const structuredDataJson = structuredData
     max-width: 74rem;
     margin: clamp(3.2rem, 4vw, 5.6rem) auto 7rem;
 
+    @media (width < 821px) {
+      &:has(#credits) { margin-bottom: 2.4rem }
+    }
+
     @media (min-width: 821px) {
       max-width: none;
       display: grid;
@@ -226,19 +257,11 @@ const structuredDataJson = structuredData
         flex-direction: column;
         gap: 3.2rem;
 
-        /* Keep navigation reachable on short screens and at high zoom. */
         @media (min-height: 700px) {
-          position: sticky;
           top: 2rem;
-          max-height: calc(100dvh - 4rem);
-          overflow: auto;
-          padding: .8rem;
-          margin: -.8rem;
-        }
-      }
 
-      @media (width < 821px) {
-        > section { display: none }
+          &[data-fits] { position: sticky }
+        }
       }
 
       @media print { display: none }

@@ -1,36 +1,39 @@
 ---
-import { slugifyTag } from '../lib/utils.mjs';
-
-const {
-  tags = [],
-} = Astro.props;
-
-if (tags && tags.length > 0) {
-  // Catch situations where tags is an array of strings instead of objects
-  for (let i = 0; i < tags.length; i++) {
-    if (!tags[i].slug) {
-      tags[i] = {
-        name: tags[i],
-        slug: slugifyTag(tags[i])
-      }
-    }
-  }
-}
-
+const { tags = [] } = Astro.props;
 ---
-{ tags.length > 0 && (
+{tags.length > 0 && (
   <nav aria-label="Post tags">
     {tags.map(tag => (
-      <a href=`/tagged/${tag.slug}/`>{tag.name}</a>
+      <Fragment>
+        {tag.href ? <a href={tag.href}>{tag.name}</a> : <span>{tag.name}</span>}{' '}
+      </Fragment>
     ))}
   </nav>
 )}
+
 <style>
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 1.2rem;
-    gap: .8rem 1.2rem;
-    font: 600 1.55rem/1.4 var(--heading-font-family);
+    span { color: var(--muted) }
+
+    @media screen and (min-width: 821px) {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      gap: .8rem 1.2rem;
+      font: 600 1.55rem/1.4 var(--heading-font-family);
+    }
+
+    @media (width < 821px), print {
+      word-spacing: 1rem;
+      text-wrap: balance;
+
+      a, span {
+        display: inline-block;
+        max-width: 100%;
+        padding-block: .6rem;
+        word-spacing: normal;
+        font-weight: 540;
+      }
+    }
   }
 </style>

@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import PostAttribution from '../components/PostAttribution.astro';
-import PostData from '../components/PostData.astro';
 import TalkRecording from '../components/TalkRecording.astro';
 import featureimage from '../../../content/img/posts/presentations/aiesyd26/workbench-handoff.webp';
 
@@ -19,8 +17,7 @@ const checklistUrl = '/assets/aiesyd26/verification-checklist.pdf';
 const conferenceUrl = 'https://webdirections.org/ai-engineer/speakers/aj-fisher/';
 const examplesUrl = 'https://github.com/ajfisher/3fc/';
 const examplesSourceUrl = `${examplesUrl}blob/main/`;
-const tags = ['ai', 'agents', 'development', 'presentation']
-  .map(name => ({ name, slug: name }));
+const tags = ['ai', 'agents', 'development', 'presentation'];
 
 const data = { title, date, excerpt, featureimage, tags, uri: slug };
 
@@ -33,7 +30,7 @@ const seo = {
   type: 'article',
 };
 ---
-<BaseLayout title={title} seo={seo}>
+<BaseLayout title={title} seo={seo} attribution={data}>
   <Fragment slot="header">
     <Header {...data} />
   </Fragment>
@@ -157,9 +154,4 @@ const seo = {
     <p>You can also check out <a href="/blog/">the full list of articles</a>
       that have ever been published.</p>
   </section>
-
-  <PostAttribution {...data} />
-  <Fragment slot="postdata">
-    <PostData {...data} />
-  </Fragment>
 </BaseLayout>

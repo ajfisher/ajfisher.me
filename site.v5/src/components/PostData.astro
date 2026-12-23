@@ -1,20 +1,19 @@
 ---
-/** used to pull in the post data for the supporting sidebar information **/
-
-import { longDate } from '../lib/utils.mjs';
 import Tags from './Tags.astro';
 
-const {
-  title = "This is a title",
-  author = 'ajfisher',
-  tags = [],
-  date: publicationDate = new Date(),
-} = Astro.props;
+const { title, author, tags, date, permalink } = Astro.props;
+const published = new Date(date);
 ---
 
 <h2>{title}</h2>
-<p>Published on {longDate(publicationDate)} by {author}</p>
-<Tags { ...{ tags } } />
+<p>
+  <span>{author}</span>
+  <time datetime={published.toISOString()}>
+    {published.toLocaleDateString('en-GB', { dateStyle: 'medium' })}
+  </time>
+  <a href={permalink} rel="bookmark">Permalink</a>
+</p>
+<Tags tags={tags} />
 
 <style>
   h2 {
@@ -26,8 +25,17 @@ const {
   }
 
   p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .4rem .9rem;
     margin: 0;
     color: var(--muted);
-    font: 500 1.5rem/1.5 var(--heading-font-family);
+    font: 500 clamp(1.4rem, 1.5vw, 1.5rem)/1.5 var(--heading-font-family);
+
+    a {
+      margin-inline-start: auto;
+      font-weight: 600;
+    }
   }
 </style>

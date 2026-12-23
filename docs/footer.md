@@ -71,7 +71,8 @@ copy one with a new slug.
     type: talk
     transcript: cant-stop-wont-stop
     title: Can’t stop, won’t stop
-    label: Watch · AI Engineer Sydney
+    label: Watch
+    event: AI Engineer Sydney
     duration: 18 min
 
   redshift:
@@ -91,8 +92,10 @@ Those settings are shared with other uses of the image.
 
 **Talks** link to an existing [talk page](../site.v5/src/pages/aiesyd26.astro)
 at `/<slug>/`. Supply the transcript's post slug for exclusions and artwork.
-Talks prefer its `featureimage` even as thumbnails. Optional `duration` appears
-on leads and `description` only on After hours leads.
+Talks prefer its `featureimage` even as thumbnails. Use `label` for the action
+and the optional `event` for the conference name. The footer spaces them
+automatically. Optional `duration` appears on leads and `description` only on
+After hours leads.
 
 **Experiments** link to `https://experiments.ajf.io/<slug>/`. Add matching
 artwork at `content/img/experiments/<slug>.webp`. The optional description

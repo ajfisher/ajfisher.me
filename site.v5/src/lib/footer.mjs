@@ -15,6 +15,7 @@ const feature = z.union([
   z.strictObject({ ...presentation, type: z.literal('post').optional() }),
   z.strictObject({
     ...promotion, type: z.literal('talk'), transcript: z.string(),
+    event: z.string().optional(),
     duration: z.string().optional(),
   }),
   z.strictObject({ ...promotion, type: z.literal('experiment') }),
