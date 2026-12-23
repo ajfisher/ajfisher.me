@@ -10,7 +10,6 @@ import humanize from 'humanize-plus';
 import SlideshowAssets from '../components/SlideshowAssets.astro';
 import CodeBlockControls from '../components/CodeBlockControls.astro';
 import Nav from '../components/Nav.astro';
-import PostData from '../components/PostData.astro';
 import PostAttribution from '../components/PostAttribution.astro';
 import Footer from '../components/Footer.astro';
 import { tagLinks } from '../lib/tags.mjs';
@@ -101,6 +100,7 @@ const metaTags = [
 ].concat(extraMeta).concat(cardMeta);
 
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
+const credits = attribution && { ...attribution, byline, permalink: canonical };
 const sitemapUrl = siteUrl ? new URL('/sitemap-index.xml', siteUrl).toString() : '/sitemap-index.xml';
 const rssUrl = siteUrl ? new URL('/rss.xml', siteUrl).toString() : '/rss.xml';
 const structuredAuthor = seo.structuredData?.author === 'ajfisher'
@@ -186,22 +186,32 @@ const structuredDataJson = structuredData
     <main>
       <aside>
         <Nav />
-        {byline && <section><PostData {...byline} /></section>}
+        {byline && <PostAttribution {...credits} sidebar />}
       </aside>
       <article id="article">
         <slot />
-        {attribution && (
-          <PostAttribution
-            {...attribution}
-            byline={byline}
-            permalink={canonical}
-          />
-        )}
+        {credits && <PostAttribution {...credits} />}
       </article>
       {!attribution && <a class="back-to-top" href="#top">Back to top ↑</a>}
     </main>
 
     <Footer posts={posts} shownPosts={shownPosts} />
+
+    <script>
+      // Only pin the sidebar if its last link stays within reach.
+      const sidebar = document.querySelector('main > aside');
+      if (sidebar) {
+        const fitSidebar = () => {
+          const inset = parseFloat(getComputedStyle(sidebar).top);
+          const height = sidebar.getBoundingClientRect().height + 2 * inset;
+          const fits = height <= document.documentElement.clientHeight;
+          sidebar.toggleAttribute('data-fits', fits);
+        };
+
+        new ResizeObserver(fitSidebar).observe(sidebar);
+        window.addEventListener('resize', fitSidebar);
+      }
+    </script>
   </body>
 </html>
 
@@ -247,19 +257,11 @@ const structuredDataJson = structuredData
         flex-direction: column;
         gap: 3.2rem;
 
-        /* Keep navigation reachable on short screens and at high zoom. */
         @media (min-height: 700px) {
-          position: sticky;
           top: 2rem;
-          max-height: calc(100dvh - 4rem);
-          overflow: auto;
-          padding: .8rem;
-          margin: -.8rem;
-        }
-      }
 
-      @media (width < 821px) {
-        > section { display: none }
+          &[data-fits] { position: sticky }
+        }
       }
 
       @media print { display: none }

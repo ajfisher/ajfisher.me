@@ -1,12 +1,17 @@
 ---
+import PostData from './PostData.astro';
 import Tags from './Tags.astro';
 
-const { byline, featureimage, imageby, imagelink, permalink } = Astro.props;
-const published = byline && new Date(byline.date);
+const {
+  byline, featureimage, imageby, imagelink, permalink, sidebar,
+} = Astro.props;
+const Wrapper = sidebar ? 'section' : 'aside';
+const published = !sidebar && byline && new Date(byline.date);
 ---
-<aside id="credits" aria-label="Credits">
+<Wrapper id={sidebar ? 'post-details' : 'credits'} aria-label="Credits">
+  {sidebar && <PostData {...byline} permalink={permalink} />}
   <dl>
-    {byline && (
+    {published && (
       <div>
         <dt>By</dt>
         <dd>
@@ -17,7 +22,7 @@ const published = byline && new Date(byline.date);
         </dd>
       </div>
     )}
-    {byline?.tags.length > 0 && (
+    {!sidebar && byline?.tags.length > 0 && (
       <div>
         <dt>Tags</dt>
         <dd><Tags tags={byline.tags} /></dd>
@@ -41,40 +46,79 @@ const published = byline && new Date(byline.date);
       </dd>
     </div>
   </dl>
-  <nav aria-label="Page links">
-    <a href={permalink} rel="bookmark">Permalink</a>
-    <a href="#top">Back to top ↑</a>
-  </nav>
-</aside>
+  {!sidebar && (
+    <nav aria-label="Page links">
+      <a href={permalink} rel="bookmark">Permalink</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  )}
+</Wrapper>
 
 <style>
+  dl {
+    margin: 0;
+
+    > div {
+      display: grid;
+      grid-template-columns: var(--label-width) minmax(0, 1fr);
+      column-gap: var(--label-gap);
+      align-items: baseline;
+    }
+
+    dt, dd { margin: 0 }
+
+    dt {
+      color: var(--muted);
+      font-weight: 550;
+      letter-spacing: -.01em;
+
+      @media (width <= 350px) { font-size: 1.45rem }
+    }
+  }
+
+  dd :global(a), section :global(a[rel="bookmark"]) {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--ink);
+    text-decoration-thickness: .1rem;
+    text-decoration-color: color-mix(in srgb, var(--link) 62%, var(--paper));
+    text-underline-offset: .21em;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--link);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  section {
+    --label-width: 8.5rem;
+    --label-gap: 1rem;
+
+    @media (width < 821px) { display: none }
+
+    dl {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 1.9rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.6rem;
+      font: 500 clamp(1.45rem, 1.5vw, 1.5rem)/1.45 var(--heading-font-family);
+    }
+  }
+
   aside {
+    --label-width: clamp(8.9rem, 25vw, 11rem);
+    --label-gap: clamp(1rem, 3vw, 2.4rem);
     border-top: 1px solid var(--rule);
     margin-top: 4.8rem;
     font: 500 1.55rem/1.5 var(--heading-font-family);
 
+    @media (width <= 350px) { --label-width: 8rem }
+
     dl {
-      margin: 0;
       padding-block: 1.2rem;
 
-      > div {
-        display: grid;
-        grid-template-columns: clamp(8.9rem, 25vw, 11rem) minmax(0, 1fr);
-        column-gap: clamp(1rem, 3vw, 2.4rem);
-        align-items: baseline;
-
-        @media (width <= 350px) { grid-template-columns: 8rem minmax(0, 1fr) }
-      }
-
-      dt, dd { margin: 0; padding-block: .8rem }
-
-      dt {
-        color: var(--muted);
-        font-weight: 550;
-        letter-spacing: -.01em;
-
-        @media (width <= 350px) { font-size: 1.45rem }
-      }
+      dt, dd { padding-block: .8rem }
 
       dd {
         &:has(time) {
@@ -91,21 +135,6 @@ const published = byline && new Date(byline.date);
 
         &:has(nav) { padding-block: .1rem }
         &:has(> a) { padding-block: 0 }
-
-        :global(a) {
-          display: inline-block;
-          max-width: 100%;
-          color: inherit;
-          text-decoration-thickness: .1rem;
-          text-decoration-color: color-mix(in srgb, var(--link) 62%, var(--paper));
-          text-underline-offset: .21em;
-
-          &:is(:hover, :focus-visible) {
-            color: var(--link);
-            text-decoration-color: currentColor;
-          }
-        }
-
         > a { padding-block: 1.05rem }
       }
     }
@@ -137,14 +166,14 @@ const published = byline && new Date(byline.date);
       }
     }
 
-    /* The desktop sidebar already shows the author, date and topics. */
     @media screen and (min-width: 821px) {
+      /* Only standalone pages keep their credits below the content. */
+      &:has(time) { display: none }
+
       display: grid;
       grid-template-columns: minmax(0, 1fr) max-content;
       align-items: end;
       column-gap: 2rem;
-
-      dl > div:has(time, nav) { display: none }
     }
   }
 </style>
