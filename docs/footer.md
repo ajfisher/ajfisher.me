@@ -2,8 +2,8 @@
 
 Edit [footer.yaml](../content/text/footer.yaml). Astro picks one lead and up to
 two supporting links for each page at build time. Everyone reading that page
-sees the same static HTML. Promotions stay in place until the next edit or a
-change to the eligible content.
+sees the same static HTML. A change to the selection goes live when the site
+is rebuilt and deployed.
 
 ## Change the lead
 
@@ -21,8 +21,8 @@ or slashes. The first eligible item wins.
 [homepage](https://ajfisher.me/#footer) promotes Sydney. On the
 [recording](https://ajfisher.me/aiesyd26/#footer) and
 [transcript](https://ajfisher.me/2026/12/07/cant-stop-wont-stop/#footer),
-Redshift takes over. Experiments are always eligible, so the third choice can
-never lead in this example. Featured posts still get supporting links.
+Redshift takes over. Redshift has no expiry, so the third choice can never
+lead in this example. Featured posts still get supporting links.
 
 For a one-off, name the post in `lead` and remove it when you're done. For
 ongoing promotion, set `featured: true` in the [post](../content/text/posts)
@@ -100,6 +100,12 @@ After hours leads.
 **Experiments** link to `https://experiments.ajf.io/<slug>/`. Add matching
 artwork at `content/img/experiments/<slug>.webp`. The optional description
 also appears beside the thumbnail, so keep it short.
+
+For a seasonal experiment, put its slug first in `lead` and leave the usual
+choices below it. Set `until` on its entry in `features`, including the time
+zone offset. For example, `until: '2027-01-01T00:00:00+11:00'` ends Evergreen
+at midnight in Melbourne on New Year's Day. Builds from that point skip it
+in both lead and supporting slots. The date itself doesn't trigger a deploy.
 
 ## Check before publishing
 

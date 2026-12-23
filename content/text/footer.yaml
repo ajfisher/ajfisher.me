@@ -1,5 +1,6 @@
 # First eligible item wins. Move "featured" to the top to run on autopilot.
 lead:
+  - evergreen
   - aiesyd26
   - redshift
   - featured
@@ -24,6 +25,14 @@ features:
     event: AI² Investor
     duration: 22 min
     description: When does it make sense to build software for one person?
+
+  evergreen:
+    type: experiment
+    title: Evergreen
+    label: Have a play
+    description: Start decorating a Christmas tree and send it to a mate to finish.
+    layout: after-hours
+    until: '2027-01-01T00:00:00+11:00'
 
   wrongwave:
     type: experiment

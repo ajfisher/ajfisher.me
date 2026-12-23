@@ -93,6 +93,26 @@ test('either experiment can lead without featuring a second experiment', () => {
   }
 });
 
+test('an expired experiment leaves both slots at the specified instant', () => {
+  const seasonal = parseFooter(`
+    lead: [tree, sydney, radio]
+    features:
+      tree:
+        type: experiment
+        title: Tree
+        label: Play
+        until: '2027-01-01T00:00:00+11:00'
+  `);
+  Object.assign(seasonal.features, config.features);
+  const cutoff = Date.parse('2026-12-31T13:00:00Z');
+  const choose = (path, now) => selectFooter({ config: seasonal, posts, path, now });
+  for (const path of ['/', '/sydney/', '/2026/01/07/transcript/']) {
+    const [lead] = choose(path, cutoff - 1);
+    assert.equal(lead.href, 'https://experiments.ajf.io/tree/');
+    assert.deepEqual(choose(path, cutoff), pick({ path }));
+  }
+});
+
 test('automatic leads skip the current and related posts, newest first', () => {
   const [lead, talk, experiment] = pick({
     path: '/2026/01/05/first/', shown: ['second', 'fourth'],
