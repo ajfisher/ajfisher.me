@@ -47,6 +47,62 @@ npx astro check
   `../content/text/pages`, configured in `src/content.config.mjs`.
 - Build output goes to `dist/`, and Astro generates `.astro/` during builds.
 
+## Markdown galleries
+
+Use a gallery for manual browsing in a Markdown post or page. Use
+`[ss]` instead for an autoplaying slideshow. No imports or frontmatter
+flags are needed. You can put several galleries on the same page.
+
+### One roll
+
+Put `[gallery]` and `[/gallery]` on their own lines with a blank line
+on either side of the unordered list. Start each item with one image
+and descriptive alt text. Add an optional Markdown caption on the next
+indented line or in a separate indented paragraph. Use relative image
+paths as below for Astro to generate smaller thumbnails.
+
+```md
+[gallery]
+
+- ![Amber LEDs in a hexagon](../../img/posts/js_matrix_led.jpg)
+  *Testing the matrix.*
+- ![A laptop and a robot](../../img/posts/nodle.jpg)
+
+[/gallery]
+```
+
+### Named groups
+
+Nest the images one level under plain text labels. The first image in
+each group is its cover in the contact sheet.
+
+```md
+[gallery navigation=groups]
+
+- Light
+  - ![Amber LEDs in a hexagon](../../img/posts/js_matrix_led.jpg)
+  - ![A glowing lamp](../../img/posts/radiator.jpg)
+    *The weather forecast, in colour.*
+- Robots
+  - ![A laptop and a robot](../../img/posts/nodle.jpg)
+
+[/gallery]
+```
+
+Choose how the arrows, left/right keys and swipes work:
+
+- `[gallery]` or `[gallery navigation=images]` visits every image in
+  order, crossing group boundaries. The counter shows the photo number.
+- `[gallery navigation=groups]` steps between groups, returning to the
+  last photo selected in each. The counter shows the group number.
+  With fewer than two groups, navigation always steps through images.
+
+Both modes wrap. Pick a thumbnail to change photos within a group or a
+cover to revisit a group. On narrow screens, open **Groups** for the
+covers. Use **Back** or Escape to return without changing groups.
+Keyboard navigation works while focus is inside the gallery. Without
+JavaScript, all photos and captions appear in a grid.
+
 ## Frontmatter
 
 Content in `../content/text/posts` and `../content/text/pages` uses YAML

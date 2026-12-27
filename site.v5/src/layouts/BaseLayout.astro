@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import humanize from 'humanize-plus';
 
 import SlideshowAssets from '../components/SlideshowAssets.astro';
+import GalleryAssets from '../components/GalleryAssets.astro';
 import CodeBlockControls from '../components/CodeBlockControls.astro';
 import Nav from '../components/Nav.astro';
 import PostAttribution from '../components/PostAttribution.astro';
@@ -25,6 +26,7 @@ const {
   shownPosts = [],
   seo = {},
   hasSlideshow = false,
+  hasGallery = false,
   hasCodeBlocks = false,
   markdownHref = undefined,
 } = Astro.props;
@@ -179,6 +181,7 @@ const structuredDataJson = structuredData
   <body id="top">
     <a class="skip-link" href="#article">Skip to content</a>
     {hasSlideshow && <SlideshowAssets />}
+    {hasGallery && <GalleryAssets />}
     {hasCodeBlocks && <CodeBlockControls />}
     {Astro.slots.has('header') && (
       <slot name="header" />

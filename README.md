@@ -66,7 +66,8 @@ With AWS credentials configured you can also sync the built site to S3:
 make deploy
 ```
 
-For front matter schema details and content notes see
+For [Markdown gallery examples](site.v5/README.md#markdown-galleries),
+front matter schema details and content notes see
 [site.v5/README.md](site.v5/README.md).
 
 Search indexing conventions, the current legacy URL review, and Search Console

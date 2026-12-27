@@ -1,0 +1,11 @@
+---
+import galleryStyles from '../styles/gallery.css?inline';
+---
+
+<style is:global set:html={galleryStyles} />
+
+<script>
+  import { initGallery } from '../lib/gallery-controller.mjs';
+
+  document.querySelectorAll('.gallery').forEach(initGallery);
+</script>
