@@ -9,6 +9,7 @@ import rehypeRaw from 'rehype-raw';
 import remarkCodeBlocks from './src/lib/remark-code-blocks.mjs';
 import remarkPullQuotes from './src/lib/remark-pullquotes.mjs';
 import remarkSlideshow from './src/lib/remark-slideshow.mjs';
+import remarkGallery from './src/lib/remark-gallery.mjs';
 import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 import { generateIcons } from './scripts/generate-icons.mjs';
 import { loadSearchPolicy } from './scripts/load-search-policy.mjs';
@@ -56,6 +57,7 @@ export default defineConfig({
       remarkPlugins: [
         remarkPullQuotes,
         remarkSlideshow,
+        remarkGallery,
         remarkCodeBlocks,
         remarkReadingTime,
       ],
