@@ -20,6 +20,7 @@ const {
   wordCount = 0,
   postCount = 0,
   isFeatured = false,
+  draft = false,
   uri,
 } = Astro.props;
 
@@ -38,7 +39,7 @@ const addStop = !/[.!?…]$/.test(title);
   <div class="wrapper">
     <div>
       <div class="title-block">
-        {isFeatured && <p>Featured post</p>}
+        {draft ? <p>Local draft</p> : isFeatured && <p>Featured post</p>}
         <Heading class:list={{ enlarge: largetitle, shrink: smalltitle }}>
           {isFeatured
             ? <a href={`/${uri}`} class:list={{ 'full-stop': addStop }}>{title}</a>

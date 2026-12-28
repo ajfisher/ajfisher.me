@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import DraftLinks from '../components/DraftLinks.astro';
 import ListItems from '../components/ListItems.astro';
 import { mergeEntryData } from '../lib/content-utils.mjs';
 
@@ -17,14 +18,10 @@ import { mergeEntryData } from '../lib/content-utils.mjs';
 // 7. Render 10 most recent posts in recent posts list.
 
 
-let featured = (
-  await getCollection('posts', ({ data }) => data.featured === true))
-  .filter(p => p.data.featured)
-  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-let recent = (await getCollection('posts'))
-  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 15);
+const published = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+let featured = published.filter(p => p.data.featured).slice(0, 3);
+let recent = published.slice(0, 15);
 
 // Remove featured posts from recent posts list then trim to 10 items.
 const featuredSlugs = featured.map(p => p.data.slug);
@@ -55,6 +52,7 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
     <h1>Observations, insights, images and code from ajfisher exploring the
       intersection of AI, web, media and digital innovation.</h1>
 
+    <DraftLinks />
     <h2 class="full-stop">Featured posts</h2>
     <ListItems items={featured} />
 

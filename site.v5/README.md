@@ -47,6 +47,30 @@ npx astro check
   `../content/text/pages`, configured in `src/content.config.mjs`.
 - Build output goes to `dist/`, and Astro generates `.astro/` during builds.
 
+## Local drafts
+
+Add `draft: true` to a post or page's YAML frontmatter. Run `make dev`
+and follow **Local drafts** on the home or first archive page. A backdated
+post also appears at its normal date in the archive. Edit the original
+Markdown for live updates. The development server serves draft files to
+anyone who can reach it, so keep it on localhost for private work.
+
+Keep unpublished images in their own `content/img/<slug>/` directory. For
+example, a post with `slug: sketchbook` can use
+`![Sketch](../../img/sketchbook/first.png)`. Use a simple filename and a
+unique slug containing only letters, numbers, underscores and hyphens.
+Shared folders such as `content/img/posts/` remain public.
+
+`make build` excludes drafts from collections, raw Markdown downloads and
+the generated site, including the whole matching image folder. `make preview`
+serves the last build, not the live drafts. Removing the flag or setting it
+to `false` includes the article and folder in the next build, so remove any
+unwanted variants first. `index: false` alone does not hide an article.
+
+This repository is public. The draft flag does **not** hide commits on
+GitHub. Keep unpublished files untracked; add their paths to your local
+`.git/info/exclude` until ready to commit.
+
 ## Markdown galleries
 
 Use a gallery for manual browsing in a Markdown post or page. Use
@@ -115,6 +139,7 @@ Required fields:
 
 Optional fields:
 - `author`: string (defaults to `ajfisher`)
+- `draft`: boolean (defaults to `false`; see [Local drafts](#local-drafts))
 - `layout`: `post` | `post.hbt` | `page` | `page.hbt`
 - `excerpt`, `twitter_excerpt`: string
 - `featureimage`, `listimage`: image paths (relative to the markdown file)
