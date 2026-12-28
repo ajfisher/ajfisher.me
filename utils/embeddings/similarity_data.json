@@ -741,6 +741,63 @@
         ]
     },
     {
+        "file": "2020-12-01-codevember-2020.md",
+        "slug": "codevember-2020",
+        "hash": "3f0206c8f91f1bbd91661cfe1226a8dfe06c4ab6694ed4c6be173fd9c9c1afaa",
+        "post_similarity": [
+            {
+                "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
+                "slug": "ai-infographic-wars-chatgpt-gemini",
+                "similarity": 0.4463035250398856
+            },
+            {
+                "file": "2024-09-05-flux-loras-comicbook-experiments.md",
+                "slug": "flux-loras-comicbook-experiments",
+                "similarity": 0.44223405124943366
+            },
+            {
+                "file": "2026-02-26-mercury-2-diffusion-agents.md",
+                "slug": "mercury-2-diffusion-agents",
+                "similarity": 0.39643644089403446
+            },
+            {
+                "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
+                "slug": "software-engineering-reimagined-ai-native-era",
+                "similarity": 0.3908736226305269
+            },
+            {
+                "file": "2025-06-26-hands-on-gemini-cli.md",
+                "slug": "hands-on-gemini-cli",
+                "similarity": 0.3904698208109292
+            },
+            {
+                "file": "2007-12-20-my-top-5-jquery-seasonal-wishes.md",
+                "slug": "my-top-5-jquery-seasonal-wishes",
+                "similarity": 0.38786106992049824
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.3788309472647265
+            },
+            {
+                "file": "2011-10-17-neo-futurism-in-the-information-age.md",
+                "slug": "neo-futurism-in-the-information-age",
+                "similarity": 0.37876286678094306
+            },
+            {
+                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
+                "slug": "chatgpt-style-transfer-experiments",
+                "similarity": 0.3760160917512996
+            },
+            {
+                "file": "2013-08-21-should-javascript-devs-build-real-things.md",
+                "slug": "should-javascript-devs-build-real-things",
+                "similarity": 0.35036123006099407
+            }
+        ]
+    },
+    {
         "file": "2024-06-19-follow-me-i-think-i-know-what-im-doing.md",
         "slug": "follow-me-i-think-i-know-what-im-doing",
         "hash": "a8ca7153b55a4cbafa4a8ea54ec35e4238927a9b4b17f1a2c2fb5384801ee1f5",
