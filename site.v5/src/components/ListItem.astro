@@ -18,6 +18,7 @@ const {
   readingTime = 0,
   wordCount = 0,
   compact = false,
+  draft = false,
 } = Astro.props;
 
 const Headline = compact ? 'p' : 'h3';
@@ -52,7 +53,7 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
       style={{ objectPosition: imagePosition }} />
   </div>
   <Headline itemprop="headline">
-    <a itemprop="url" href={`/${uri}`}>{title}</a>
+    <a itemprop="url" href={`/${uri}`}>{draft && 'Draft: '}{title}</a>
   </Headline>
   { !compact && (
     <p>

@@ -14,7 +14,7 @@ const sanitizeFeedXml = (xml) =>
 
 export async function GET(context) {
   const site = context.site ?? SITE_META.siteUrl;
-  const posts = await getCollection('posts');
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
   const items = posts
     .slice()
     .sort((a, b) => b.data.date - a.data.date)

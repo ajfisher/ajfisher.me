@@ -73,7 +73,7 @@ const seo = {
   image: isPost ? entry.data.featureimage : undefined,
   readingTime: isPost ? entry.data.readingTime : 0,
   words: isPost ? entry.data.wordCount : 0,
-  index: entry.data.index,
+  index: entry.data.draft ? false : entry.data.index,
   structuredData: isPost ? {
     type: 'BlogPosting',
     headline: entry.data.title,

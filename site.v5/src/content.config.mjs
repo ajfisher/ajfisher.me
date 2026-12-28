@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob, _file } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { pageUri, postUri } from './lib/content-route.mjs';
@@ -37,6 +37,7 @@ const buildBaseSchema = (image) => z.object({
   imagelink: z.string().optional(),
 
   // flag directives
+  draft: z.boolean().default(false),
   featured: z.boolean().optional().default(false),
   smalltitle: z.boolean().optional().default(false),
   largetitle: z.boolean().optional().default(false),
@@ -59,9 +60,14 @@ const buildBaseSchema = (image) => z.object({
     ),
 });
 
-// 4. Define collections
+// Injected by the local-drafts integration for the current Astro command.
+const markdown = (collection) => glob({
+  pattern: __CONTENT_PATTERNS__[collection],
+  base: `../content/text/${collection}`,
+});
+
 const posts = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./../content/text/posts" }),
+  loader: markdown('posts'),
   schema: ({ image }) => buildBaseSchema(image).transform((data) => {
     return {
       ...data,
@@ -71,7 +77,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./../content/text/pages" }),
+  loader: markdown('pages'),
   schema: ({ image }) => buildBaseSchema(image).transform((data) => {
     return {
       ...data,

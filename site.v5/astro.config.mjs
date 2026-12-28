@@ -12,12 +12,13 @@ import remarkSlideshow from './src/lib/remark-slideshow.mjs';
 import remarkGallery from './src/lib/remark-gallery.mjs';
 import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 import { generateIcons } from './scripts/generate-icons.mjs';
-import { loadSearchPolicy } from './scripts/load-search-policy.mjs';
+import { loadContentPolicy } from './scripts/load-search-policy.mjs';
+import { draftSupport } from './scripts/drafts.mjs';
 import { createSitemapSerializer } from './src/lib/search-policy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentDirectory = path.resolve(__dirname, '../content');
-const searchPolicy = await loadSearchPolicy({ contentDirectory });
+const { policies, drafts } = await loadContentPolicy({ contentDirectory });
 
 const iconGenerator = () => ({
   name: 'icon-generator',
@@ -70,9 +71,10 @@ export default defineConfig({
     // the same values to every page makes old posts look as volatile as the
     // homepage and does not provide a useful signal.
     sitemap({
-      serialize: createSitemapSerializer(searchPolicy),
+      serialize: createSitemapSerializer(policies),
     }),
     iconGenerator(),
+    draftSupport(contentDirectory, drafts),
   ],
   image: {
     lazyLoad: true,
