@@ -141,7 +141,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7182219181626502
+                "similarity": 0.7110202582425522
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -161,7 +161,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6183314486071487
+                "similarity": 0.6163191019802017
             },
             {
                 "file": "2015-04-15-make-js-robotics-launch.md",
@@ -709,14 +709,14 @@
                 "similarity": 0.41323350398021996
             },
             {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.3964114897136035
-            },
-            {
                 "file": "2011-10-04-on-a-post-flash-world-and-adobes-place-within-it.md",
                 "slug": "on-a-post-flash-world-and-adobes-place-within-it",
                 "similarity": 0.3952568535802286
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.3875852239771963
             },
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
@@ -734,9 +734,66 @@
                 "similarity": 0.36823293830580583
             },
             {
-                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
-                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.3625512739641662
+                "file": "2007-12-19-sms-bamboozlement.md",
+                "slug": "sms-bamboozlement",
+                "similarity": 0.3599807283729637
+            }
+        ]
+    },
+    {
+        "file": "2020-12-01-codevember-2020.md",
+        "slug": "codevember-2020",
+        "hash": "3b46062f2efc9da892a4add3facc202662b89f78293bbd699632dc76e8abea48",
+        "post_similarity": [
+            {
+                "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
+                "slug": "ai-infographic-wars-chatgpt-gemini",
+                "similarity": 0.4463035250398856
+            },
+            {
+                "file": "2024-09-05-flux-loras-comicbook-experiments.md",
+                "slug": "flux-loras-comicbook-experiments",
+                "similarity": 0.44223405124943366
+            },
+            {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.4270350686028267
+            },
+            {
+                "file": "2026-02-26-mercury-2-diffusion-agents.md",
+                "slug": "mercury-2-diffusion-agents",
+                "similarity": 0.39643644089403446
+            },
+            {
+                "file": "2024-10-28-software-engineering-reimagined-ai-native-era.md",
+                "slug": "software-engineering-reimagined-ai-native-era",
+                "similarity": 0.3908736226305269
+            },
+            {
+                "file": "2025-06-26-hands-on-gemini-cli.md",
+                "slug": "hands-on-gemini-cli",
+                "similarity": 0.3904698208109292
+            },
+            {
+                "file": "2007-12-20-my-top-5-jquery-seasonal-wishes.md",
+                "slug": "my-top-5-jquery-seasonal-wishes",
+                "similarity": 0.38786106992049824
+            },
+            {
+                "file": "2026-06-13-fail-fast-fix-faster.md",
+                "slug": "fail-fast-fix-faster",
+                "similarity": 0.3788309472647265
+            },
+            {
+                "file": "2011-10-17-neo-futurism-in-the-information-age.md",
+                "slug": "neo-futurism-in-the-information-age",
+                "similarity": 0.37876286678094306
+            },
+            {
+                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
+                "slug": "chatgpt-style-transfer-experiments",
+                "similarity": 0.3760160917512996
             }
         ]
     },
@@ -905,9 +962,9 @@
                 "similarity": 0.6638994974045176
             },
             {
-                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
-                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6381816535801308
+                "file": "2010-01-28-ipad-almost-great.md",
+                "slug": "ipad-almost-great",
+                "similarity": 0.6380833284508893
             }
         ]
     },
@@ -1033,7 +1090,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7875472353911088
+                "similarity": 0.7895869340061669
             },
             {
                 "file": "2015-09-09-datatium-material-for-contextually-responsive-design.md",
@@ -1043,7 +1100,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6898592021795229
+                "similarity": 0.6861723806158797
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -1068,7 +1125,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.5172560822551788
+                "similarity": 0.5178124816121894
             },
             {
                 "file": "2015-09-07-js-not-just-language-of-the-web.md",
@@ -1212,14 +1269,14 @@
                 "similarity": 0.6783988754579722
             },
             {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.6674945447037489
+            },
+            {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
                 "slug": "ddd-jsiot-workshop",
                 "similarity": 0.6621771254239351
-            },
-            {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.659925436723157
             },
             {
                 "file": "2025-09-12-scaling-coding-agents-without-breaking-your-dev-team.md",
@@ -1266,7 +1323,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6780787646277844
+                "similarity": 0.6674641695387623
             },
             {
                 "file": "2010-06-23-why-google-is-a-more-typical-business-than-you-think.md",
@@ -1274,14 +1331,14 @@
                 "similarity": 0.630259073092625
             },
             {
-                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
-                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6285550810779549
-            },
-            {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
                 "similarity": 0.6214996580314825
+            },
+            {
+                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
+                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
+                "similarity": 0.6197385839814961
             },
             {
                 "file": "2011-01-18-android-fragmentation-really-not-a-big-deal.md",
@@ -1648,7 +1705,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7260361481716475
+                "similarity": 0.7188300417037463
             }
         ]
     },
@@ -2069,7 +2126,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7767263851794297
+                "similarity": 0.7781535154782804
             },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
@@ -2082,14 +2139,14 @@
                 "similarity": 0.7715048496237576
             },
             {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7489038869939909
-            },
-            {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
                 "similarity": 0.7475245763851345
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.7443693873524275
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
@@ -2287,12 +2344,12 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6219739719103055
+                "similarity": 0.6168371245332
             },
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6013955464054782
+                "similarity": 0.5902259465223447
             },
             {
                 "file": "2010-01-28-ipad-almost-great.md",
@@ -2327,7 +2384,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.5282282033344586
+                "similarity": 0.5235268499930726
             },
             {
                 "file": "2009-07-21-the-golden-age-of-mobile-soon-maybe.md",
@@ -2446,7 +2503,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.4430144519436958
+                "similarity": 0.4423552657355201
             }
         ]
     },
@@ -2634,7 +2691,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.5329044224506276
+                "similarity": 0.5332263800462944
             },
             {
                 "file": "2024-06-19-follow-me-i-think-i-know-what-im-doing.md",
@@ -2647,14 +2704,14 @@
                 "similarity": 0.5040575855328602
             },
             {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.48460728291555
+            },
+            {
                 "file": "2009-10-11-the-only-reason-why-linux-isnt-ready-for-prime-time-desktop.md",
                 "slug": "the-only-reason-why-linux-isnt-ready-for-prime-time-desktop",
                 "similarity": 0.4817972657034478
-            },
-            {
-                "file": "2015-01-21-context-in-ambient-technology.md",
-                "slug": "context-in-ambient-technology",
-                "similarity": 0.47452638140883047
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -2738,57 +2795,57 @@
     {
         "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
         "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-        "hash": "93f57dcfb3aa9770198640d196bcd0cf016088c7df4fb0a78d31fa24cafd4c08",
+        "hash": "7db38233db7c84296b4e8304a852b19e350a00462283d20973806da71c19523f",
         "post_similarity": [
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 1.2151789045680856
+                "similarity": 1.2788547423067633
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 0.8845702495520669
-            },
-            {
-                "file": "2011-01-18-android-fragmentation-really-not-a-big-deal.md",
-                "slug": "android-fragmentation-really-not-a-big-deal",
-                "similarity": 0.8358486685026153
+                "similarity": 0.8849153323819934
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.830582426484019
+                "similarity": 0.8425779730002299
+            },
+            {
+                "file": "2011-01-18-android-fragmentation-really-not-a-big-deal.md",
+                "slug": "android-fragmentation-really-not-a-big-deal",
+                "similarity": 0.8329343452229514
             },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
-                "similarity": 0.8004951728446368
+                "similarity": 0.8133326571152176
             },
             {
                 "file": "2014-05-04-device-api-safari.md",
                 "slug": "device-api-safari",
-                "similarity": 0.7875472353911088
+                "similarity": 0.7895869340061669
             },
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7767263851794297
+                "similarity": 0.7781535154782804
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
                 "slug": "pebble-controlled-leds",
-                "similarity": 0.7485112212209477
+                "similarity": 0.7512217301566085
+            },
+            {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.7506549551253168
             },
             {
                 "file": "2011-08-08-the-web-of-intent.md",
                 "slug": "the-web-of-intent",
-                "similarity": 0.7452329976939446
-            },
-            {
-                "file": "2011-01-10-computing-is-finally-becoming-personal.md",
-                "slug": "computing-is-finally-becoming-personal",
-                "similarity": 0.7309108772162438
+                "similarity": 0.7480344157172159
             }
         ]
     },
@@ -3100,7 +3157,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.9416119829217663
+                "similarity": 0.9441828180640645
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -3115,12 +3172,12 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.830582426484019
+                "similarity": 0.8425779730002299
             },
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8143698687855143
+                "similarity": 0.8107800193066573
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -3229,7 +3286,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7093046900189406
+                "similarity": 0.7150501223120377
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -3447,7 +3504,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.8328402726842886
+                "similarity": 0.8285067913540325
             },
             {
                 "file": "2015-04-15-make-js-robotics-launch.md",
@@ -3457,12 +3514,12 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7170374930877099
+                "similarity": 0.7212151743735926
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.6778565695208951
+                "similarity": 0.6877082718759364
             },
             {
                 "file": "2015-09-02-iot-mobile-practices.md",
@@ -3489,7 +3546,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7452329976939446
+                "similarity": 0.7480344157172159
             },
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
@@ -3509,7 +3566,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6681060329899325
+                "similarity": 0.6659439917721831
             },
             {
                 "file": "2011-10-04-on-a-post-flash-world-and-adobes-place-within-it.md",
@@ -3529,7 +3586,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6015518092495838
+                "similarity": 0.6007735765648043
             }
         ]
     },
@@ -3643,7 +3700,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.36482034383424133
+                "similarity": 0.35701095615218403
             }
         ]
     },
@@ -3742,7 +3799,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.5020236154782364
+                "similarity": 0.49962538117138955
             },
             {
                 "file": "2012-06-10-is-this-the-end-of-windows-server.md",
@@ -3978,14 +4035,14 @@
                 "similarity": 0.3271676378856492
             },
             {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.32340304718449386
-            },
-            {
                 "file": "2016-02-11-moving-to-metalsmith.md",
                 "slug": "moving-to-metalsmith",
                 "similarity": 0.31964605208197566
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.3178196239178928
             }
         ]
     },
@@ -4054,7 +4111,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6566150937971589
+                "similarity": 0.6561318938148578
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
@@ -4064,7 +4121,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.5176352791120575
+                "similarity": 0.5240808260163032
             },
             {
                 "file": "2010-01-28-ipad-almost-great.md",
@@ -4260,7 +4317,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.8358486685026153
+                "similarity": 0.8329343452229514
             },
             {
                 "file": "2011-02-12-microsoft-buys-nokia-for-0b-what-this-means-for-mobile.md",
@@ -4344,17 +4401,17 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8352764391671954
-            },
-            {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.8083637996230078
+                "similarity": 0.8327887928674176
             },
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.8004951728446368
+                "similarity": 0.8133326571152176
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.8126239382607022
             },
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
@@ -4441,7 +4498,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.666046937458136
+                "similarity": 0.6618227377073662
             }
         ]
     },
@@ -4577,7 +4634,12 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7078360215969807
+                "similarity": 0.7118989033214003
+            },
+            {
+                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
+                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
+                "similarity": 0.6835512667906833
             },
             {
                 "file": "2013-03-20-jump-start-responsive-design-launch.md",
@@ -4585,14 +4647,9 @@
                 "similarity": 0.6805839311771873
             },
             {
-                "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
-                "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6716935184765137
-            },
-            {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.5936215660277021
+                "similarity": 0.5902658701609556
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
@@ -4696,12 +4753,12 @@
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.7742362923876128
+                "similarity": 0.7818387744210148
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7661979628573923
+                "similarity": 0.763221267090298
             },
             {
                 "file": "2015-09-02-iot-mobile-practices.md",
@@ -4711,7 +4768,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7485112212209477
+                "similarity": 0.7512217301566085
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
@@ -4726,7 +4783,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.6441346264785656
+                "similarity": 0.6275702449344075
             }
         ]
     },
@@ -4768,7 +4825,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.7218400605714093
+                "similarity": 0.7204994528157688
             },
             {
                 "file": "2008-05-09-eeepcs-power-is-in-the-network-not-the-machine.md",
@@ -5120,7 +5177,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.35494569965944445
+                "similarity": 0.35328228589707755
             },
             {
                 "file": "2011-01-18-android-fragmentation-really-not-a-big-deal.md",
@@ -5246,57 +5303,57 @@
     {
         "file": "2015-01-21-context-in-ambient-technology.md",
         "slug": "context-in-ambient-technology",
-        "hash": "70901c17ddb30925aa4105d98ef60062ebdc839b4191b0537d2adb62e16369eb",
+        "hash": "7ef218c9cdac53a0f8643315266b0f4b1b27c78868747b78e2c957a746b0ffe0",
         "post_similarity": [
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.871566309409182
+            },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
                 "slug": "datatium-a-material-to-create-responsive-experiences",
-                "similarity": 0.8352764391671954
-            },
-            {
-                "file": "2015-09-02-iot-mobile-practices.md",
-                "slug": "iot-mobile-practices",
-                "similarity": 0.8236211134801537
+                "similarity": 0.8327887928674176
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.8143698687855143
+                "similarity": 0.8107800193066573
             },
             {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.8027490847932922
-            },
-            {
-                "file": "2011-12-20-towards-a-sensor-commons.md",
-                "slug": "towards-a-sensor-commons",
-                "similarity": 0.7866800860349099
+                "file": "2015-09-02-iot-mobile-practices.md",
+                "slug": "iot-mobile-practices",
+                "similarity": 0.8047955012210074
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 0.7785412058341526
+                "similarity": 0.7754854428223003
+            },
+            {
+                "file": "2011-12-20-towards-a-sensor-commons.md",
+                "slug": "towards-a-sensor-commons",
+                "similarity": 0.7653742681856517
             },
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6851119304804494
+                "similarity": 0.7506549551253168
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.647056364529687
+                "similarity": 0.7085901290363319
+            },
+            {
+                "file": "2010-07-20-thingstreams-the-future-of-brand-product-consumer-dialogue.md",
+                "slug": "thingstreams-the-future-of-brand-product-consumer-dialogue",
+                "similarity": 0.6280745415406241
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
                 "slug": "pebble-controlled-leds",
-                "similarity": 0.6441346264785656
-            },
-            {
-                "file": "2011-01-10-computing-is-finally-becoming-personal.md",
-                "slug": "computing-is-finally-becoming-personal",
-                "similarity": 0.6289800333685386
+                "similarity": 0.6275702449344075
             }
         ]
     },
@@ -5474,57 +5531,57 @@
     {
         "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
         "slug": "web-facilitated-play-in-the-real-world",
-        "hash": "1515285a1e17fcdcbb262dec00ff79649282c2a7ca8b3bfaea750f92df74858e",
+        "hash": "26c615273e46378b9576e6b37b00731f942e89d31c194a3f2fdbb0990c40ff40",
         "post_similarity": [
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 1.2151789045680856
+                "similarity": 1.2788547423067633
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 1.0394986704483227
+                "similarity": 1.0308895685540373
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.9416119829217663
-            },
-            {
-                "file": "2015-08-08-ddd-jsiot-workshop.md",
-                "slug": "ddd-jsiot-workshop",
-                "similarity": 0.8328402726842886
-            },
-            {
-                "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
-                "slug": "datatium-a-material-to-create-responsive-experiences",
-                "similarity": 0.8083637996230078
+                "similarity": 0.9441828180640645
             },
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8027490847932922
+                "similarity": 0.871566309409182
+            },
+            {
+                "file": "2015-08-08-ddd-jsiot-workshop.md",
+                "slug": "ddd-jsiot-workshop",
+                "similarity": 0.8285067913540325
+            },
+            {
+                "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
+                "slug": "datatium-a-material-to-create-responsive-experiences",
+                "similarity": 0.8126239382607022
             },
             {
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
                 "slug": "neo-futurism-in-the-information-age",
-                "similarity": 0.7947835983918636
+                "similarity": 0.7950374685323345
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
                 "slug": "pebble-controlled-leds",
-                "similarity": 0.7661979628573923
+                "similarity": 0.763221267090298
             },
             {
                 "file": "2011-11-03-we-are-the-champions-of-the-web.md",
                 "slug": "we-are-the-champions-of-the-web",
-                "similarity": 0.7489038869939909
+                "similarity": 0.7443693873524275
             },
             {
-                "file": "2016-01-27-road-to-interchange.md",
-                "slug": "road-to-interchange",
-                "similarity": 0.7182219181626502
+                "file": "2015-09-07-js-not-just-language-of-the-web.md",
+                "slug": "js-not-just-language-of-the-web",
+                "similarity": 0.7150501223120377
             }
         ]
     },
@@ -6037,64 +6094,64 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6086931456398126
+                "similarity": 0.6019431859028556
             }
         ]
     },
     {
         "file": "2014-12-16-building-information-radiator.md",
         "slug": "building-information-radiator",
-        "hash": "57509c0cc9a17188beaecddff5fad2b3b5b760bd4c371693eb0cfb0f1e3c67ef",
+        "hash": "9aeef95dbbc9f8f36d8720aab1c9e233d9d0c65452d24e344fabf981b10e9d2d",
         "post_similarity": [
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
                 "slug": "pebble-controlled-leds",
-                "similarity": 0.7742362923876128
-            },
-            {
-                "file": "2015-09-02-iot-mobile-practices.md",
-                "slug": "iot-mobile-practices",
-                "similarity": 0.7491637299069804
-            },
-            {
-                "file": "2011-12-20-towards-a-sensor-commons.md",
-                "slug": "towards-a-sensor-commons",
-                "similarity": 0.744517055220181
-            },
-            {
-                "file": "2015-08-08-ddd-jsiot-workshop.md",
-                "slug": "ddd-jsiot-workshop",
-                "similarity": 0.6778565695208951
+                "similarity": 0.7818387744210148
             },
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.6777493463731814
+                "similarity": 0.7475450251517618
+            },
+            {
+                "file": "2015-09-02-iot-mobile-practices.md",
+                "slug": "iot-mobile-practices",
+                "similarity": 0.7453620955887055
+            },
+            {
+                "file": "2011-12-20-towards-a-sensor-commons.md",
+                "slug": "towards-a-sensor-commons",
+                "similarity": 0.7423736589938222
             },
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.647056364529687
+                "similarity": 0.7085901290363319
             },
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6274154648154824
+                "similarity": 0.7029804296759319
+            },
+            {
+                "file": "2015-08-08-ddd-jsiot-workshop.md",
+                "slug": "ddd-jsiot-workshop",
+                "similarity": 0.6877082718759364
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
                 "slug": "should-javascript-devs-build-real-things",
-                "similarity": 0.614540599880606
+                "similarity": 0.6380723837625849
             },
             {
                 "file": "2012-02-24-humanising-the-internet-of-things.md",
                 "slug": "humanising-the-internet-of-things",
-                "similarity": 0.5852000909937219
+                "similarity": 0.5961224333508903
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
                 "slug": "road-to-interchange",
-                "similarity": 0.5823746546308968
+                "similarity": 0.5852307045372278
             }
         ]
     },
@@ -6317,7 +6374,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.43592850313738807
+                "similarity": 0.4358799276058837
             },
             {
                 "file": "2007-12-10-net-xslt-and-how-to-import-an-external-xml-document.md",
@@ -6344,7 +6401,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.7947835983918636
+                "similarity": 0.7950374685323345
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
@@ -6401,7 +6458,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.5935063662009308
+                "similarity": 0.5998177279713003
             },
             {
                 "file": "2009-11-13-spdy-could-gain-acceptence-very-quickly-with-some-product-innovation.md",
@@ -6419,14 +6476,14 @@
                 "similarity": 0.5568355582021032
             },
             {
-                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
-                "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.5355781351492466
-            },
-            {
                 "file": "2009-12-22-why-im-interested-in-aws-spot-prices-for-ec2.md",
                 "slug": "why-im-interested-in-aws-spot-prices-for-ec2",
                 "similarity": 0.5350666128191041
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.5347709176489188
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
@@ -6453,12 +6510,12 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.7866800860349099
+                "similarity": 0.7653742681856517
             },
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.744517055220181
+                "similarity": 0.7423736589938222
             },
             {
                 "file": "2013-08-21-should-javascript-devs-build-real-things.md",
@@ -6468,7 +6525,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6704955815847173
+                "similarity": 0.6648603504562262
             },
             {
                 "file": "2015-09-02-iot-mobile-practices.md",
@@ -6483,7 +6540,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.5542297420455615
+                "similarity": 0.5525278102458098
             },
             {
                 "file": "2010-07-20-thingstreams-the-future-of-brand-product-consumer-dialogue.md",
@@ -6619,7 +6676,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 1.0394986704483227
+                "similarity": 1.0308895685540373
             },
             {
                 "file": "2011-12-20-towards-a-sensor-commons.md",
@@ -6629,7 +6686,7 @@
             {
                 "file": "2011-09-15-device-api-applications-of-devicemotion-and-deviceorientation.md",
                 "slug": "device-api-applications-of-devicemotion-and-deviceorientation",
-                "similarity": 0.8845702495520669
+                "similarity": 0.8849153323819934
             },
             {
                 "file": "2011-01-10-computing-is-finally-becoming-personal.md",
@@ -6654,7 +6711,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.7785412058341526
+                "similarity": 0.7754854428223003
             },
             {
                 "file": "2012-10-19-datatium-a-material-to-create-responsive-experiences.md",
@@ -6847,7 +6904,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.8236211134801537
+                "similarity": 0.8047955012210074
             },
             {
                 "file": "2015-05-04-pebble-controlled-leds.md",
@@ -6862,7 +6919,7 @@
             {
                 "file": "2014-12-16-building-information-radiator.md",
                 "slug": "building-information-radiator",
-                "similarity": 0.7491637299069804
+                "similarity": 0.7453620955887055
             },
             {
                 "file": "2015-08-08-ddd-jsiot-workshop.md",
@@ -6872,7 +6929,7 @@
             {
                 "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
                 "slug": "web-facilitated-play-in-the-real-world",
-                "similarity": 0.6673400728810187
+                "similarity": 0.6634237510179899
             },
             {
                 "file": "2016-01-27-road-to-interchange.md",
@@ -6939,7 +6996,7 @@
             {
                 "file": "2015-01-21-context-in-ambient-technology.md",
                 "slug": "context-in-ambient-technology",
-                "similarity": 0.5405362894996347
+                "similarity": 0.5514217161941427
             },
             {
                 "file": "2008-05-09-eeepcs-power-is-in-the-network-not-the-machine.md",
@@ -6947,9 +7004,9 @@
                 "similarity": 0.5286831116789573
             },
             {
-                "file": "2007-12-19-sms-bamboozlement.md",
-                "slug": "sms-bamboozlement",
-                "similarity": 0.5219868773690359
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.523554651979517
             }
         ]
     },

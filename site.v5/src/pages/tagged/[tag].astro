@@ -10,9 +10,12 @@ import ListItems from '../../components/ListItems.astro';
 
 import { imageTransform } from '../../lib/utils.mjs';
 
-const tagImages = import.meta.glob('../../../../content/img/posts/*.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
+const tagImages = import.meta.glob([
+  '../../../../content/img/posts/*.{png,jpg,jpeg,webp}',
+  // Optimise the two borrowed headers without importing entire galleries.
+  '../../../../content/img/codevember-2020/10-870814.png',
+  '../../../../content/img/codevember-2020/30-305315.png',
+], { eager: true });
 
 const resolveTagImage = (value) => {
   if (!value) return undefined;

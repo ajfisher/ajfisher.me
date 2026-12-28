@@ -84,6 +84,12 @@
         "tagimage": "../img/posts/tag_context.png"
     },
     {
+        "tag": "creative coding",
+        "title": "Creative coding",
+        "intro": "If I can change the colour of an LED by tilting my phone, what happens if I give a roomful of people control of the same light? One of the things I love about writing code is how quickly I can knock something together and find out.",
+        "tagimage": "../img/codevember-2020/10-870814.png"
+    },
+    {
         "tag": "css",
         "title": "Cascading Style Sheets (CSS)",
         "intro": "Simple enough to get started, CSS is incredibly difficult to master. In the early age of the web many designers and developers were employed purely to do CSS - to coerce a design vision into something the browser could render. CSS has matured dramatically, as has its power and capability. In this age of CSS frameworks that make everything look the same, seeing what a true CSS master can accomplish is a thing of wonder.",
@@ -154,6 +160,12 @@
         "title": "Generative Artificial Intelligence",
         "intro": "One of the newest aspects of AI, and one that has captured the world's attention in recent years, Generative AI leverages advanced algorithms to create code, content, design or audio. The technologies are contentious as a result of them being trained on the unlicensed work of creators, however the impacts across many industries are immense.",
         "tagimage": "../img/posts/tag_genai.png"
+    },
+    {
+        "tag": "generative art",
+        "title": "Generative art",
+        "intro": "Divide a page into strips and draw a different number of lines in each one. That's pretty much how I made the image above. What I love about generative art is that I can tell you exactly how to draw something and still have no idea what it'll look like.",
+        "tagimage": "../img/codevember-2020/30-305315.png"
     },
     {
         "tag": "google",
