@@ -5,7 +5,7 @@ layout: post.hbt
 slug: device-api-applications-of-devicemotion-and-deviceorientation
 title: Device API - Applications of DeviceMotion & DeviceOrientation
 smalltitle: true
-tags: development, python, internet, media, mobile, open source, web, android, arduino, hardware
+tags: development, python, internet, media, mobile, open source, web, android, arduino, hardware, creative coding
 listimage: ../../img/posts/gyro.jpg
 excerpt: >
     Modern smartphones are jam-packed with sensors attached to them. This data
