@@ -746,6 +746,11 @@
         "hash": "3b46062f2efc9da892a4add3facc202662b89f78293bbd699632dc76e8abea48",
         "post_similarity": [
             {
+                "file": "2018-12-07-codevember-2018.md",
+                "slug": "codevember-2018",
+                "similarity": 1.1073993155786372
+            },
+            {
                 "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
                 "slug": "ai-infographic-wars-chatgpt-gemini",
                 "similarity": 0.4463035250398856
@@ -789,11 +794,6 @@
                 "file": "2011-10-17-neo-futurism-in-the-information-age.md",
                 "slug": "neo-futurism-in-the-information-age",
                 "similarity": 0.37876286678094306
-            },
-            {
-                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
-                "slug": "chatgpt-style-transfer-experiments",
-                "similarity": 0.3760160917512996
             }
         ]
     },
@@ -1820,6 +1820,63 @@
                 "file": "2023-08-31-ai-works-now.md",
                 "slug": "ai-works-now",
                 "similarity": 0.38465212389531633
+            }
+        ]
+    },
+    {
+        "file": "2018-12-07-codevember-2018.md",
+        "slug": "codevember-2018",
+        "hash": "b8d2986e8581dff18244c21c771b8924f215c96a7f45b94ed356d9c0997eb326",
+        "post_similarity": [
+            {
+                "file": "2020-12-01-codevember-2020.md",
+                "slug": "codevember-2020",
+                "similarity": 1.1073993155786372
+            },
+            {
+                "file": "2015-01-21-context-in-ambient-technology.md",
+                "slug": "context-in-ambient-technology",
+                "similarity": 0.4834812849149165
+            },
+            {
+                "file": "2025-12-17-ai-infographic-wars-chatgpt-gemini.md",
+                "slug": "ai-infographic-wars-chatgpt-gemini",
+                "similarity": 0.4554085902068594
+            },
+            {
+                "file": "2024-09-05-flux-loras-comicbook-experiments.md",
+                "slug": "flux-loras-comicbook-experiments",
+                "similarity": 0.42213913305767065
+            },
+            {
+                "file": "2011-10-17-neo-futurism-in-the-information-age.md",
+                "slug": "neo-futurism-in-the-information-age",
+                "similarity": 0.3903822503435903
+            },
+            {
+                "file": "2022-12-06-chatgpt-style-transfer-experiments.md",
+                "slug": "chatgpt-style-transfer-experiments",
+                "similarity": 0.38674666240168537
+            },
+            {
+                "file": "2025-03-26-chatgpt-4o-image-generation-update.md",
+                "slug": "chatgpt-4o-image-generation-update",
+                "similarity": 0.36974608741307885
+            },
+            {
+                "file": "2026-02-26-mercury-2-diffusion-agents.md",
+                "slug": "mercury-2-diffusion-agents",
+                "similarity": 0.3490531968361353
+            },
+            {
+                "file": "2023-02-28-generative-ai-vfx-workflows.md",
+                "slug": "generative-ai-vfx-workflows",
+                "similarity": 0.3419480806766362
+            },
+            {
+                "file": "2012-07-25-web-facilitated-play-in-the-real-world.md",
+                "slug": "web-facilitated-play-in-the-real-world",
+                "similarity": 0.32901749063396396
             }
         ]
     },
