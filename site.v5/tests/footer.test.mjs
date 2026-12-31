@@ -93,6 +93,27 @@ test('either experiment can lead without featuring a second experiment', () => {
   }
 });
 
+test('a visible card or article suppresses its experiment in the footer', () => {
+  const experiment = { slug: 'radio', title: 'Radio' };
+  for (const entry of [{ experiment }, post('story', 9, { experiment })]) {
+    const items = selectFooter({
+      config, path: '/', posts, shownPosts: [{ data: entry }],
+    });
+    assert.equal(items.find(item => item.type === 'experiment').subject, 'race');
+  }
+});
+
+test('an article sharing an experiment slug keeps its own destination', () => {
+  const story = post('radio', 9, { experiment: { slug: 'radio' } });
+  const choose = lead => selectFooter({
+    config: { ...config, lead }, posts: [...posts, story], path: '/',
+  });
+  assert.equal(choose(['radio'])[0].href, 'https://experiments.ajf.io/radio/');
+  const items = choose(['featured']);
+  assert.equal(items[0].href, '/' + story.uri);
+  assert.equal(items.filter(item => item.subject === 'radio').length, 1);
+});
+
 test('an expired experiment leaves both slots at the specified instant', () => {
   const seasonal = parseFooter(`
     lead: [tree, sydney, radio]

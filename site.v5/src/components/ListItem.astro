@@ -5,6 +5,9 @@ import { Icon } from 'astro-icon/components';
 import humanize from 'humanize-plus';
 
 import { imageTransform, longDate } from '../lib/utils.mjs';
+import { experimentUrl } from '../lib/experiments.mjs';
+import PlayExperiment from './PlayExperiment.astro';
+import WatchExperiment from './WatchExperiment.astro';
 
 const {
   title = "This is a title",
@@ -19,9 +22,14 @@ const {
   wordCount = 0,
   compact = false,
   draft = false,
+  experiment,
 } = Astro.props;
 
 const Headline = compact ? 'p' : 'h3';
+const direct = experiment && !uri;
+const destination = direct
+  ? { href: experimentUrl(experiment.slug), target: '_blank', rel: 'noopener' }
+  : { href: `/${uri}` };
 
 // get a random placeholder image if none is supplied.
 const placeholderModules = import.meta.glob('../../../content/img/posts/listimages/*.{png,jpg,jpeg,webp}', {
@@ -40,32 +48,41 @@ const image = listimage || featureimage || placeholderImage;
 const publishDate = (new Date(date)).toISOString().slice(0,10);
 ---
 <li
-  itemprop="blogPost"
+  itemprop={direct ? undefined : 'blogPost'}
   itemscope
-  itemtype="https://schema.org/BlogPosting"
+  itemtype={direct ? 'https://schema.org/CreativeWork' : 'https://schema.org/BlogPosting'}
 >
   <meta itemprop="author" content={author} />
-  <div>
+  <div class="art">
     <Image src={imageTransform(image)} alt=""
       itemprop="image"
       layout="constrained"
       width="600" height={imagePosition ? undefined : 316} loading="lazy"
       style={{ objectPosition: imagePosition }} />
+    {experiment && <span class="mark" aria-hidden="true"></span>}
+    {!compact && experiment?.video && <WatchExperiment {experiment} overlay />}
   </div>
   <Headline itemprop="headline">
-    <a itemprop="url" href={`/${uri}`}>{draft && 'Draft: '}{title}</a>
+    <a itemprop="url" {...destination}
+      aria-label={direct ? `Open experiment, ${title}` : undefined}
+    >{draft && 'Draft: '}{title}</a>
   </Headline>
   { !compact && (
     <p>
       <time itemprop="datePublished" datetime={publishDate}>{longDate(date)}</time>
     </p>
     <p itemprop="abstract">{excerpt}</p>
-    <p>
-      <meta itemprop="timeRequired" content={`PT${readingTime}M`} />
-      <span>
-        <Icon name="fa7-regular:clock" aria-hidden="true" />
-      </span>
-      <span>{readingTime} {humanize.pluralize(readingTime, "min", "mins")} ({humanize.compactInteger(wordCount, 1)} words)</span>
+    <p class="actions">
+      {experiment && <PlayExperiment {experiment} />}
+      {!direct && (
+        <span>
+          <meta itemprop="timeRequired" content={`PT${readingTime}M`} />
+          <Icon name="fa7-regular:clock" aria-hidden="true" />
+          {experiment
+            ? `${readingTime} min read`
+            : `${readingTime} ${humanize.pluralize(readingTime, 'min', 'mins')} (${humanize.compactInteger(wordCount, 1)} words)`}
+        </span>
+      )}
     </p>
   )}
 </li>
@@ -73,15 +90,30 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
 <style>
   li {
     position: relative;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     font-size: 1.7rem;
     line-height: 1.55;
 
-    > div {
+    .art {
+      position: relative;
+      flex: none;
       aspect-ratio: 1.9;
       overflow: hidden;
       border-radius: var(--image-radius);
       background: var(--surface);
+
+      .mark {
+        position: absolute;
+        top: 1.1rem;
+        right: 1.1rem;
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 50%;
+        background: #211e20e8 url('../assets/experiments-mark.svg')
+          center / 2.1rem no-repeat;
+      }
 
       img {
         display: block;
@@ -110,6 +142,7 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
         &::after {
           content: "";
           position: absolute;
+          z-index: 1;
           inset: 0;
           border-radius: var(--image-radius);
         }
@@ -130,15 +163,32 @@ const publishDate = (new Date(date)).toISOString().slice(0,10);
 
       &[itemprop="abstract"] { text-wrap: pretty }
 
-      &:has(> time, > meta) {
+      &:has(> time), &.actions {
         color: var(--muted);
         font: 500 1.45rem/1.45 var(--heading-font-family);
       }
 
-      &:has(> meta) {
+      &.actions {
         display: flex;
         align-items: center;
-        gap: .6rem;
+        flex-wrap: wrap;
+        gap: .2rem 1.6rem;
+        margin-top: var(--action-margin, 0);
+        padding-top: 1.1rem;
+
+        /* Keep Play above the stretched headline link. */
+        > :global(a) {
+          position: relative;
+          z-index: 2;
+          font-weight: 735;
+        }
+
+        > span {
+          display: inline-flex;
+          align-items: center;
+          gap: .6rem;
+          min-height: var(--action-height, auto);
+        }
       }
     }
 

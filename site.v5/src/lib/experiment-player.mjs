@@ -1,0 +1,75 @@
+// Keep one video element so volume, mute and native controls survive rotation.
+export function playCuts(dialog, portrait) {
+  const video = dialog.querySelector('video');
+  const failure = dialog.querySelector('[role="status"]');
+  const sources = { ...video.dataset };
+  video.muted = true;
+  let current;
+  let pending = { playing: true, time: 0, rate: 1 };
+
+  function choose() {
+    const order = portrait.matches ? ['portrait', 'wide'] : ['wide', 'portrait'];
+    const next = order.find(key => sources[key]);
+    if (!next) {
+      failure.hidden = false;
+      video.hidden = true;
+      return;
+    }
+    if (next === current) return;
+
+    // A second rotation or a failed load can arrive before the first seek.
+    pending ??= {
+      playing: !video.paused && !video.ended,
+      time: video.currentTime,
+      rate: video.playbackRate,
+    };
+    current = next;
+    dialog.dataset.cut = next;
+    video.src = sources[next];
+    // A paused switch still needs metadata to restore the playhead.
+    video.preload = 'metadata';
+    if (pending.playing) video.play().catch(() => {});
+  }
+
+  const lifecycle = new AbortController();
+  const options = { signal: lifecycle.signal };
+  portrait.addEventListener('change', choose, options);
+  video.addEventListener('loadedmetadata', () => {
+    if (!pending || !video.readyState) return;
+    if (pending.time) video.currentTime = Math.min(pending.time, video.duration);
+    video.playbackRate = pending.rate;
+    pending = null;
+  }, options);
+  video.addEventListener('error', () => {
+    if (!video.error) return;
+    delete sources[current];
+    choose();
+  }, options);
+  dialog.addEventListener('close', () => {
+    lifecycle.abort();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.hidden = false;
+    failure.hidden = true;
+  }, { once: true });
+  choose();
+}
+
+export function initWatch(link) {
+  // The link opens the file directly without JavaScript or native dialogs.
+  const dialog = link.nextElementSibling;
+  if (!dialog?.showModal) return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    playCuts(dialog, window.matchMedia(
+      '(max-width: 820px) and (orientation: portrait)'
+    ));
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}

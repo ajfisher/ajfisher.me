@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
+import { experimentUrl } from './experiments.mjs';
 
 const presentation = {
   layout: z.enum(['title-block', 'after-hours']).optional(),
@@ -40,6 +41,7 @@ export function selectFooter({
   const here = path.replace(/^\/+|\/+$/g, '');
   const bySlug = new Map(posts.map(post => [post.slug, post]));
   const seen = new Set(shownPosts.map(post => post.data.slug));
+  const onPage = new Set(shownPosts.map(post => post.data.experiment?.slug));
   const candidates = new Map();
 
   for (const key of lead) {
@@ -50,7 +52,9 @@ export function selectFooter({
 
   for (const [slug, item] of Object.entries(features)) {
     const isPost = !item.type || item.type === 'post';
-    if (isPost !== bySlug.has(slug) || slug === 'featured') {
+    const sameExperiment = item.type === 'experiment' &&
+      bySlug.get(slug)?.experiment?.slug === slug;
+    if ((!sameExperiment && isPost !== bySlug.has(slug)) || slug === 'featured') {
       throw new Error(`Unknown or conflicting footer feature: ${slug}`);
     }
     if (item.type === 'talk') {
@@ -62,9 +66,10 @@ export function selectFooter({
         ...item, href: `/${slug}/`, subject: item.transcript, post: transcript,
       });
     } else if (item.type === 'experiment') {
+      if (onPage.has(slug)) continue;
       if (item.until && now >= Date.parse(item.until)) continue;
       candidates.set(slug, {
-        ...item, href: `https://experiments.ajf.io/${slug}/`, subject: slug,
+        ...item, href: experimentUrl(slug), subject: slug,
       });
     }
   }
@@ -73,21 +78,27 @@ export function selectFooter({
     .filter(post => post.index !== false && !seen.has(post.slug)
       && post.uri.slice(0, -1) !== here)
     .sort((a, b) => b.date - a.date);
+  // An explicit experiment lead still opens the game when a featured story
+  // uses the same slug. The automatic "featured" slot can pick the story.
+  let featured;
   for (const post of eligible) {
-    if (!post.featured && !lead.includes(post.slug)) continue;
-    candidates.set(post.slug, {
+    const sharesKey = features[post.slug]?.type === 'experiment';
+    if (!post.featured && (sharesKey || !lead.includes(post.slug))) continue;
+    const candidate = {
       type: 'post', label: 'Featured post', title: post.title,
-      subject: post.slug, href: `/${post.uri}`, post, ...features[post.slug],
-    });
+      subject: post.experiment?.slug ?? post.slug, href: `/${post.uri}`, post,
+      ...(!sharesKey && features[post.slug]),
+    };
+    candidates.set(sharesKey ? post : post.slug, candidate);
+    if (post.featured) featured ??= candidate;
   }
 
-  const featured = eligible.find(post => post.featured);
   // A named one-off can lead without displacing the next featured post.
   const items = [...candidates.values()].filter(item =>
     item.type !== 'post' || item.post.featured);
   const primary = lead
-    .map(key => candidates.get(key === 'featured' ? featured?.slug : key))
-    .find(Boolean) ?? candidates.get(featured?.slug) ?? items[0];
+    .map(key => key === 'featured' ? featured : candidates.get(key))
+    .find(Boolean) ?? featured ?? items[0];
   if (!primary) return [];
 
   const picks = [primary];

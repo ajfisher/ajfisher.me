@@ -3,10 +3,8 @@ import { Image } from 'astro:assets';
 
 import settings from '../../../content/text/footer.yaml?raw';
 import { parseFooter, postArtwork, selectFooter } from '../lib/footer.mjs';
+import { experimentArtwork } from '../lib/experiment-artwork.mjs';
 
-const experiments = import.meta.glob(
-  '../../../content/img/experiments/*.webp', { eager: true, import: 'default' }
-);
 const { posts, shownPosts } = Astro.props;
 const [lead, ...more] = selectFooter({
   config: parseFooter(settings),
@@ -15,7 +13,7 @@ const [lead, ...more] = selectFooter({
   shownPosts,
 }).map((item, index) => {
   if (item.type === 'experiment') {
-    const src = experiments[`../../../content/img/experiments/${item.subject}.webp`];
+    const src = experimentArtwork(item.subject);
     if (!src) throw new Error(`Missing footer artwork for ${item.subject}`);
     return { ...item, art: { src, position: undefined } };
   }

@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { pageUri, postUri } from './lib/content-route.mjs';
+import { experiment } from './lib/experiments.mjs';
 import { slugifyTag } from './lib/utils.mjs';
 
 const imagePosition = z.string()
@@ -68,12 +69,12 @@ const markdown = (collection) => glob({
 
 const posts = defineCollection({
   loader: markdown('posts'),
-  schema: ({ image }) => buildBaseSchema(image).transform((data) => {
-    return {
-      ...data,
-      uri: postUri(data.date, data.slug)
-    };
-  }),
+  schema: ({ image }) => buildBaseSchema(image).extend({
+    experiment: experiment.optional(),
+  }).transform(data => ({
+    ...data,
+    uri: postUri(data.date, data.slug),
+  })),
 });
 
 const pages = defineCollection({

@@ -7,31 +7,14 @@ import Header from '../components/Header.astro';
 import DraftLinks from '../components/DraftLinks.astro';
 import ListItems from '../components/ListItems.astro';
 import { mergeEntryData } from '../lib/content-utils.mjs';
+import { experimentLinks, homeLists } from '../lib/experiments.mjs';
+import { experimentArtwork } from '../lib/experiment-artwork.mjs';
+import settings from '../../../content/text/experiments.yaml?raw';
 
-// display logic:
-// 1. get three latest featured posts.
-// 2. Most recent featured post goes into header section
-// 3. Next two go into the featured posts list at top of page.
-// 4. Then get the most recent 15 posts for the recent posts list.
-// 5. Remove all three featured posts from the recent posts list.
-// 6. Sort all lists by date descending.
-// 7. Render 10 most recent posts in recent posts list.
-
-
-const published = (await getCollection('posts', ({ data }) => !data.draft))
-  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
-let featured = published.filter(p => p.data.featured).slice(0, 3);
-let recent = published.slice(0, 15);
-
-// Remove featured posts from recent posts list then trim to 10 items.
-const featuredSlugs = featured.map(p => p.data.slug);
-const recentFiltered = recent.filter(p => !featuredSlugs.includes(p.data.slug));
-recent = recentFiltered.slice(0, 10);
+const links = experimentLinks(settings, experimentArtwork);
+const { featured, recent } = homeLists(await getCollection('posts'), links);
 const shownPosts = [...featured, ...recent];
-
-// Set aside header post and next two featured posts for layout
-const headerPost = featured[0];
-featured = featured.slice(1, 3);
+const [headerPost, ...otherFeatures] = featured;
 
 const seo = {
   title: 'Home',
@@ -54,9 +37,9 @@ const headerData = headerPost ? mergeEntryData(headerPost) : {};
 
     <DraftLinks />
     <h2 class="full-stop">Featured posts</h2>
-    <ListItems items={featured} />
+    <ListItems items={otherFeatures} />
 
-    <h2 class="full-stop">Recent posts</h2>
+    <h2 class="full-stop">Recent</h2>
     <ListItems items={recent} />
 
     <p><a href="/blog/">See all posts</a></p>
