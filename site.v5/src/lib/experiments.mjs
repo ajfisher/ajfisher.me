@@ -38,7 +38,7 @@ export function experimentLinks(source, artwork) {
   });
 }
 
-// Retire links before splitting by topic or choosing the homepage features.
+// Retire links before filtering by topic, paginating or choosing features.
 export function listEntries(posts, links) {
   const covered = new Set(posts.filter(p => !p.data.draft)
     .map(p => p.data.experiment?.slug));
@@ -53,4 +53,13 @@ export function homeLists(posts, links) {
   const featured = entries.filter(p => p.data.featured).slice(0, 3);
   const recent = entries.filter(p => !featured.includes(p)).slice(0, 10);
   return { featured, recent };
+}
+
+export function archivePage({ data, currentPage }) {
+  // Only articles have a local page for the header to link to. Prefer a
+  // different article from the homepage lead on the first archive page.
+  const articles = data.filter(entry => entry.data.uri);
+  const [first, second] = articles.filter(entry => entry.data.featured);
+  const featured = currentPage === 1 && second ? second : first ?? articles[0];
+  return { featured, items: data.filter(entry => entry !== featured) };
 }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  experiment, experimentLinks, experimentUrl, homeLists, listEntries,
+  archivePage, experiment, experimentLinks, experimentUrl, homeLists,
+  listEntries,
 } from '../src/lib/experiments.mjs';
 import { tagList, tagListings } from '../src/lib/tags.mjs';
 
@@ -28,6 +29,44 @@ const article = (day, tags, extra = {}) => post(day, {
 
 test('the final link can be retired without breaking Recent', () => {
   assert.deepEqual(experimentLinks('# Only posts remain', String), []);
+});
+
+test('the archive keeps backdated, untagged links in their own period', () => {
+  const old = experimentLinks(source.replace('2026-12-11', '2019-06-01'),
+    String);
+  const posts = Array.from({ length: 11 }, (_, i) => article(i + 1, 'web'));
+  const earlier = article(12, 'web', { date: new Date('2018-12-07') });
+  const later = article(13, 'web', { date: new Date('2020-12-01') });
+  const entries = listEntries([earlier, ...posts, later], old);
+  assert.deepEqual(entries.slice(11), [later, old[0], earlier]);
+  const page = archivePage({ data: entries.slice(11), currentPage: 2 });
+  assert.equal(page.featured, later);
+  assert.deepEqual(page.items, [old[0], earlier]);
+});
+
+test('the archive keeps one featured article above the ordered cards', () => {
+  const first = article(13, 'web', { featured: true });
+  const second = article(8, 'web', { featured: true });
+  const data = listEntries([second, first], links);
+  assert.deepEqual(archivePage({ data, currentPage: 1 }), {
+    featured: second, items: [first, links[0]],
+  });
+  assert.deepEqual(archivePage({ data, currentPage: 2 }), {
+    featured: first, items: [links[0], second],
+  });
+});
+
+test('an archive header never promotes a short link into a post', () => {
+  const story = article(8, 'web');
+  const data = listEntries([story], links);
+  for (const currentPage of [1, 2]) {
+    assert.deepEqual(archivePage({ data, currentPage }), {
+      featured: story, items: links,
+    });
+    assert.deepEqual(archivePage({ data: links, currentPage }), {
+      featured: undefined, items: links,
+    });
+  }
 });
 
 test('links join existing topics once by date, even outside Recent', () => {

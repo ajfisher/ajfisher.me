@@ -99,15 +99,19 @@ cabin-loops:
   excerpt: A pocket sequencer for long flights.
 ```
 
-The link competes for one of the ten **Recent** places by date. Optional
-comma-separated `tags` also put it on existing topic pages, in date order.
-Only articles create topic pages. Short links have no article page, blog
-archive entry or feed item.
+Every short link appears in the **Archive** at `/blog/`, even without tags.
+Use the original release date when adding older work. It will appear with
+other entries from that time. Only articles can lead an archive page.
+
+The link also competes for one of the ten **Recent** places by date. Optional
+comma-separated `tags` put it on existing topic pages. Only articles create
+topic pages. Short links have no article page or feed item.
 
 Publishing an article with the same `experiment.slug` retires the short
-link from Recent and all topics. The article's own tags take over, so
-include any you want to keep in its front matter. Drafts leave the link
-visible. Once the article is published you can remove the old YAML entry.
+link from the archive, Recent and all topics. The article's date and tags
+take over. Keep the original date in its front matter to preserve its place
+in the archive. Drafts leave the link visible. Once the article is published
+you can remove the old YAML entry.
 
 ### Optional video
 
