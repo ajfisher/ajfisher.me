@@ -1,5 +1,9 @@
 # Links for Recent. A published post with the same experiment slug takes over.
 overclock:
+  video:
+    wide: /video/overclock.mp4
+    duration: '2:07'
+    caption: Flashing lights, rapid movement and a sudden jump in volume.
   title: Overclock
   date: 2026-12-14
   excerpt: >-
