@@ -95,13 +95,19 @@ For **just a link**, put a WebP cover in
 cabin-loops:
   title: Cabin Loops
   date: 2026-12-11
+  tags: creative coding, web
   excerpt: A pocket sequencer for long flights.
 ```
 
-The link competes for one of the ten **Recent** places by date. It has no
-article page, archive entry or feed item. Publishing an article with the
-same `experiment.slug` automatically retires the link from Recent. Drafting
-one keeps the link visible. You can then remove the old YAML entry.
+The link competes for one of the ten **Recent** places by date. Optional
+comma-separated `tags` also put it on existing topic pages, in date order.
+Only articles create topic pages. Short links have no article page, blog
+archive entry or feed item.
+
+Publishing an article with the same `experiment.slug` retires the short
+link from Recent and all topics. The article's own tags take over, so
+include any you want to keep in its front matter. Drafts leave the link
+visible. Once the article is published you can remove the old YAML entry.
 
 ### Optional video
 

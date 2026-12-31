@@ -7,12 +7,10 @@ import Header from '../components/Header.astro';
 import DraftLinks from '../components/DraftLinks.astro';
 import ListItems from '../components/ListItems.astro';
 import { mergeEntryData } from '../lib/content-utils.mjs';
-import { experimentLinks, homeLists } from '../lib/experiments.mjs';
-import { experimentArtwork } from '../lib/experiment-artwork.mjs';
-import settings from '../../../content/text/experiments.yaml?raw';
+import { homeLists } from '../lib/experiments.mjs';
+import { cards } from '../lib/experiment-cards.mjs';
 
-const links = experimentLinks(settings, experimentArtwork);
-const { featured, recent } = homeLists(await getCollection('posts'), links);
+const { featured, recent } = homeLists(await getCollection('posts'), cards);
 const shownPosts = [...featured, ...recent];
 const [headerPost, ...otherFeatures] = featured;
 

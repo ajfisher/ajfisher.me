@@ -21,6 +21,7 @@ const {
   readingTime = 0,
   wordCount = 0,
   postCount = 0,
+  experimentCount = 0,
   isFeatured = false,
   draft = false,
   uri,
@@ -30,6 +31,7 @@ const {
 const Heading = isFeatured ? 'h2' : 'h1';
 const title = rawTitle.trim();
 const addStop = !/[.!?…]$/.test(title);
+const articles = `${postCount} ${humanize.pluralize(postCount, 'article')}`;
 ---
 <header class:list={{ experiment }}>
   <div class="art">
@@ -66,7 +68,10 @@ const addStop = !/[.!?…]$/.test(title);
         {postCount > 0 && (
           <span>
             <Icon name="fa7-regular:newspaper"/>
-            Read {postCount} {humanize.pluralize(postCount, "article")} in this topic
+            {experimentCount > 0
+              ? `${articles} and ${experimentCount} ` +
+                humanize.pluralize(experimentCount, 'experiment')
+              : `Read ${articles} in this topic`}
           </span>
         )}
         {experiment && (

@@ -9,6 +9,9 @@ import Header from '../../components/Header.astro';
 import ListItems from '../../components/ListItems.astro';
 
 import { imageTransform } from '../../lib/utils.mjs';
+import { cards } from '../../lib/experiment-cards.mjs';
+import { listEntries } from '../../lib/experiments.mjs';
+import { tagListings } from '../../lib/tags.mjs';
 
 const tagImages = import.meta.glob([
   '../../../../content/img/posts/*.{png,jpg,jpeg,webp}',
@@ -31,22 +34,8 @@ const resolveTagImage = (value) => {
 };
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  );
-  // Get unique tags by their SLUG to avoid duplicates
-  const tagMap = new Map();
-  posts.forEach(post => {
-    post.data.tags.forEach(t => {
-      tagMap.set(t.slug, t.name);
-    });
-  });
-
-  return Array.from(tagMap.entries()).map(([slug, name]) => {
-    const tagPosts = posts.filter(post =>
-      post.data.tags.some(t => t.slug === slug)
-    );
-
+  const entries = listEntries(await getCollection('posts'), cards);
+  return tagListings(entries).map(({ slug, name, items }) => {
     const metadata = tagMetadata.find(item => item.tag.toLowerCase() === name.toLowerCase()) || {
       tag: name,
       title: name,
@@ -56,35 +45,40 @@ export async function getStaticPaths() {
 
     return {
       params: { tag: slug },
-      props: { tagName: name, posts: tagPosts, metadata },
+      props: { tagName: name, items, metadata },
     };
   });
 }
 
-const { tagName, posts, metadata } = Astro.props;
+const { tagName, items, metadata } = Astro.props;
 const tagTitle = metadata.title || tagName;
+const experimentCount = items.filter(item => !item.data.uri).length;
 
 const headerData = {
   title: tagTitle,
   excerpt: metadata.intro,
   featureimage: resolveTagImage(metadata.tagimage),
-  postCount: posts.length
-}
+  postCount: items.length - experimentCount,
+  experimentCount,
+};
 
+const subjects = experimentCount ? 'Posts and experiments' : 'Posts';
 const seo = {
-  title: `${tagTitle} tagged posts`,
-  description: `Posts that are tagged ${tagName} on ajfisher.me`,
+  title: experimentCount
+    ? `${tagTitle} – ${subjects}`
+    : `${tagTitle} tagged posts`,
+  description: `${subjects} that are tagged ${tagName} on ajfisher.me`,
   type: 'list',
   index: metadata.index,
 };
 
 ---
-<BaseLayout title={tagTitle} seo={seo} shownPosts={posts}>
+<BaseLayout title={tagTitle} seo={seo} shownPosts={items}>
   <Fragment slot="header" { ...headerData }>
     <Header { ...headerData } largetitle={true} />
   </Fragment>
   <section itemscope itemtype="https://schema.org/Blog" class="list">
-    <h2>Topic related posts</h2>
-    <ListItems items={posts} />
+    <h2>{experimentCount ? subjects : 'Topic related posts'}</h2>
+    <ListItems {items} />
   </section>
 </BaseLayout>

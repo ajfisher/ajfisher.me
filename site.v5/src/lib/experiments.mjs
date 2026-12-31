@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
+import { tagList } from './tags.mjs';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text = z.string().trim().min(1);
@@ -19,32 +20,37 @@ const links = z.record(slug, z.strictObject({
   ...fields,
   date: z.iso.date(),
   excerpt: text,
+  tags: tagList,
 }));
 
-// These entries only participate in the homepage list. They have no post URI.
+// Short entries have artwork and actions but no local post URI.
 export function experimentLinks(source, artwork) {
   return Object.entries(links.parse(parse(source) ?? {})).map(([slug, link]) => {
-    const { date, excerpt, title, video } = link;
+    const { date, excerpt, title, video, tags } = link;
     const listimage = artwork(slug);
     if (!listimage) throw new Error(`Missing experiment artwork for ${slug}`);
     return {
       data: {
-        date: new Date(date), title, excerpt, listimage,
+        date: new Date(date), title, excerpt, listimage, tags,
         experiment: { slug, title, video },
       },
     };
   });
 }
 
-export function homeLists(posts, links) {
-  const newest = (a, b) => b.data.date - a.data.date;
-  const published = posts.filter(p => !p.data.draft).sort(newest);
-  const featured = published.filter(p => p.data.featured).slice(0, 3);
-  // Check the whole collection, including the hero and older articles.
-  const covered = new Set(published.map(p => p.data.experiment?.slug));
-  const recent = [
-    ...published.filter(p => !featured.includes(p)),
+// Retire links before splitting by topic or choosing the homepage features.
+export function listEntries(posts, links) {
+  const covered = new Set(posts.filter(p => !p.data.draft)
+    .map(p => p.data.experiment?.slug));
+  return [
+    ...posts,
     ...links.filter(link => !covered.has(link.data.experiment.slug)),
-  ].sort(newest).slice(0, 10);
+  ].sort((a, b) => b.data.date - a.data.date);
+}
+
+export function homeLists(posts, links) {
+  const entries = listEntries(posts, links).filter(p => !p.data.draft);
+  const featured = entries.filter(p => p.data.featured).slice(0, 3);
+  const recent = entries.filter(p => !featured.includes(p)).slice(0, 10);
   return { featured, recent };
 }

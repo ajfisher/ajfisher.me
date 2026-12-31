@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  experiment, experimentLinks, experimentUrl, homeLists,
+  experiment, experimentLinks, experimentUrl, homeLists, listEntries,
 } from '../src/lib/experiments.mjs';
+import { tagList, tagListings } from '../src/lib/tags.mjs';
 
 const source = `
 loops:
@@ -18,9 +19,44 @@ const post = (day, extra = {}) => ({
   data: { date: new Date(Date.UTC(2026, 11, day)), slug: `day-${day}`, ...extra },
 });
 const project = { slug: 'loops', title: 'Cabin Loops' };
+const tagged = experimentLinks(
+  source + '  tags: Creative Coding, web, WEB, new topic\n', String
+);
+const article = (day, tags, extra = {}) => post(day, {
+  uri: `day-${day}/`, tags: tagList.parse(tags), ...extra,
+});
 
 test('the final link can be retired without breaking Recent', () => {
   assert.deepEqual(experimentLinks('# Only posts remain', String), []);
+});
+
+test('links join existing topics once by date, even outside Recent', () => {
+  const older = article(1, 'creative coding, web');
+  const newer = Array.from({ length: 10 }, (_, i) => article(21 - i, 'web'));
+  const posts = [older, ...newer];
+  assert.ok(!homeLists(posts, tagged).recent.includes(tagged[0]));
+  const topics = tagListings(listEntries(posts, tagged));
+  assert.deepEqual(topics, [
+    { slug: 'web', name: 'web', items: [...newer, tagged[0], older] },
+    {
+      slug: 'creative-coding', name: 'creative coding', items: [tagged[0], older],
+    },
+  ]);
+  assert.deepEqual(tagListings(tagged), []);
+  assert.deepEqual(tagListings(listEntries([older], links)), tagListings([older]));
+});
+
+test('a published story takes over on all topics, even if tags change', () => {
+  const older = article(1, 'web');
+  const story = article(12, 'audio', { experiment: project, draft: true });
+  const topics = () => tagListings(listEntries([older, story], tagged));
+  const web = topics().find(t => t.slug === 'web');
+  assert.deepEqual(web.items, [tagged[0], older]);
+  story.data.draft = false;
+  assert.deepEqual(topics(), [
+    { slug: 'audio', name: 'audio', items: [story] },
+    { slug: 'web', name: 'web', items: [older] },
+  ]);
 });
 
 test('links join Recent by date without acquiring post metadata', () => {
