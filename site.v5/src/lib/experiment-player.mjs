@@ -5,7 +5,7 @@ export function playCuts(dialog, portrait) {
   const sources = { ...video.dataset };
   video.muted = true;
   let current;
-  let pending;
+  let pendingTime;
   let playing = true;
 
   // Sample the live control state before replacing src. A failed load can
@@ -26,10 +26,14 @@ export function playCuts(dialog, portrait) {
 
     if (current) rememberPlayback();
     // Keep the original seek across rapid rotations, even if play changes.
-    pending ??= { time: video.currentTime, rate: video.playbackRate };
+    pendingTime ??= video.currentTime;
     current = next;
     dialog.dataset.cut = next;
+    // Loading a new src resets the rate. Restore it immediately so changes
+    // made with the native controls during loading still take effect.
+    const rate = video.playbackRate;
     video.src = sources[next];
+    video.playbackRate = rate;
     // A paused switch still needs metadata to restore the playhead.
     video.preload = 'metadata';
     if (playing) video.play().catch(() => {});
@@ -41,10 +45,9 @@ export function playCuts(dialog, portrait) {
   video.addEventListener('play', rememberPlayback, options);
   video.addEventListener('pause', rememberPlayback, options);
   video.addEventListener('loadedmetadata', () => {
-    if (!pending || !video.readyState) return;
-    if (pending.time) video.currentTime = Math.min(pending.time, video.duration);
-    video.playbackRate = pending.rate;
-    pending = null;
+    if (!video.readyState) return;
+    if (pendingTime) video.currentTime = Math.min(pendingTime, video.duration);
+    pendingTime = null;
   }, options);
   video.addEventListener('error', () => {
     if (!video.error) return;

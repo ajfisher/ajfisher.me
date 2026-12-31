@@ -9,6 +9,7 @@ function player(matches, dataset = files) {
   const loads = [];
   const video = Object.assign(new EventTarget(), {
     dataset, readyState: 1, duration: 23, paused: true,
+    currentTime: 0, playbackRate: 1,
     async play() { this.paused = false; },
     pause() { this.paused = true; },
     removeAttribute(key) { delete this[key]; },
@@ -75,6 +76,23 @@ test('play changes during a pending switch keep the original seek and rate', () 
   assert.equal(p.video.currentTime, 9);
   assert.equal(p.video.playbackRate, 1.5);
   p.close();
+});
+
+test('a speed change during loading survives metadata and fallback', () => {
+  for (const fallback of [false, true]) {
+    const p = player(false);
+    p.ready();
+    p.video.currentTime = 5.5;
+    p.video.playbackRate = 1.25;
+    p.rotate();
+    assert.equal(p.video.playbackRate, 1.25);
+    p.video.playbackRate = 1.75;
+    if (fallback) p.fail();
+    p.ready();
+    assert.equal(p.video.playbackRate, 1.75);
+    assert.equal(p.video.currentTime, 5.5);
+    p.close();
+  }
 });
 
 test('a pause while loading survives an automatic fallback', () => {
