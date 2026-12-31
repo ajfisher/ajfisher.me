@@ -5,7 +5,14 @@ export function playCuts(dialog, portrait) {
   const sources = { ...video.dataset };
   video.muted = true;
   let current;
-  let pending = { playing: true, time: 0, rate: 1 };
+  let pending;
+  let playing = true;
+
+  // Sample the live control state before replacing src. A failed load can
+  // pause the element itself, so keep the last intent when falling back.
+  function rememberPlayback() {
+    if (!video.error) playing = !video.paused && !video.ended;
+  }
 
   function choose() {
     const order = portrait.matches ? ['portrait', 'wide'] : ['wide', 'portrait'];
@@ -17,23 +24,22 @@ export function playCuts(dialog, portrait) {
     }
     if (next === current) return;
 
-    // A second rotation or a failed load can arrive before the first seek.
-    pending ??= {
-      playing: !video.paused && !video.ended,
-      time: video.currentTime,
-      rate: video.playbackRate,
-    };
+    if (current) rememberPlayback();
+    // Keep the original seek across rapid rotations, even if play changes.
+    pending ??= { time: video.currentTime, rate: video.playbackRate };
     current = next;
     dialog.dataset.cut = next;
     video.src = sources[next];
     // A paused switch still needs metadata to restore the playhead.
     video.preload = 'metadata';
-    if (pending.playing) video.play().catch(() => {});
+    if (playing) video.play().catch(() => {});
   }
 
   const lifecycle = new AbortController();
   const options = { signal: lifecycle.signal };
   portrait.addEventListener('change', choose, options);
+  video.addEventListener('play', rememberPlayback, options);
+  video.addEventListener('pause', rememberPlayback, options);
   video.addEventListener('loadedmetadata', () => {
     if (!pending || !video.readyState) return;
     if (pending.time) video.currentTime = Math.min(pending.time, video.duration);

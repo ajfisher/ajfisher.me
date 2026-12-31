@@ -18,6 +18,8 @@ function player(matches, dataset = files) {
     configurable: true,
     set(value) {
       loads.push(value);
+      this.error = null;
+      this.readyState = 0;
       this.currentTime = 0;
       this.playbackRate = 1;
       this.paused = true;
@@ -35,14 +37,56 @@ function player(matches, dataset = files) {
       media.matches = !media.matches;
       media.dispatchEvent(new Event('change'));
     },
-    ready() { video.dispatchEvent(new Event('loadedmetadata')); },
+    ready() {
+      video.readyState = 1;
+      video.dispatchEvent(new Event('loadedmetadata'));
+    },
     fail() {
       video.error = new Error('unavailable');
+      video.pause();
+      video.dispatchEvent(new Event('pause'));
       video.dispatchEvent(new Event('error'));
     },
     close() { dialog.dispatchEvent(new Event('close')); },
   };
 }
+
+test('a pause before metadata survives rotation before the pause event', () => {
+  const p = player(true);
+  p.video.pause();
+  p.rotate();
+  p.ready();
+  assert.equal(p.video.paused, true);
+  assert.deepEqual(p.loads, [files.portrait, files.wide]);
+  p.close();
+});
+
+test('play changes during a pending switch keep the original seek and rate', () => {
+  const p = player(false);
+  p.ready();
+  p.video.currentTime = 9;
+  p.video.playbackRate = 1.5;
+  p.video.pause();
+  p.rotate();
+  p.video.play();
+  p.rotate();
+  p.ready();
+  assert.equal(p.video.paused, false);
+  assert.equal(p.video.currentTime, 9);
+  assert.equal(p.video.playbackRate, 1.5);
+  p.close();
+});
+
+test('a pause while loading survives an automatic fallback', () => {
+  const p = player(true);
+  p.video.pause();
+  p.video.dispatchEvent(new Event('pause'));
+  p.fail();
+  p.ready();
+  assert.equal(p.video.paused, true);
+  assert.deepEqual(p.loads, [files.portrait, files.wide]);
+  p.close();
+});
 
 test('rotation preserves a paused seek, then continues playing on return', () => {
   const p = player(true);
