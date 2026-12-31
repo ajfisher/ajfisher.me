@@ -3,23 +3,26 @@ overclock:
   video:
     wide: /video/overclock.mp4
     duration: '2:07'
-    caption: Flashing lights, rapid movement and a sudden jump in volume.
+    caption: 'Content warning: Flashing lights, movement and volume changes.'
   title: Overclock
   date: 2026-12-14
   excerpt: >-
-    Fly over the Yarra to 68 bars of synth music. Take the controls or
-    sit back and watch. Contains flashing lights.
+    Getting back to my teenage demo roots to put the new Astra model
+    through its paces. Fly over the Yarra to some synth music. You can
+    take the controls or just sit back and watch it play out.
+    Contains flashing lights.
 
 cabin-loops:
   title: Cabin Loops
   date: 2026-12-11
   excerpt: >-
-    A pocket sequencer for long flights. Try a seven-step woodblock loop
-    against a four-beat kick, then take the whole thing offline.
+    A quickfire experiment to make a web-based pocket sequencer to play
+    with during flights that can work fully offline.
 
 godbelly:
   title: Godbelly
   date: 2026-11-19
   excerpt: >-
-    A god ate the moon. You and a slightly earlier version of you are
-    going in to get it back. Mind the teeth.
+    Testing the first Astra drop and its ability to make one-shot 3D games.
+    A god came along and ate the moon and your job is to fly inside the beast
+    and get it back. Mind the teeth.
