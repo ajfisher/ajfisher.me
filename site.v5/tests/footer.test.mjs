@@ -103,6 +103,21 @@ test('a visible card or article suppresses its experiment in the footer', () => 
   }
 });
 
+test('a recording, transcript and experiment share one footer slot', () => {
+  const transcript = post('transcript', 7, { experiment: { slug: 'radio' } });
+  const entries = posts.map(p => p.slug === transcript.slug ? transcript : p);
+  for (const lead of ['sydney', 'featured', 'radio']) {
+    const items = selectFooter({
+      config: { ...config, lead: [lead] }, path: '/', posts: entries,
+    });
+    assert.equal(items.length, 3);
+    assert.equal(items[0].subject, 'radio');
+    assert.equal(items.filter(item => item.subject === 'radio').length, 1);
+    assert.equal(items.filter(item => item.post === transcript).length,
+      lead === 'radio' ? 0 : 1);
+  }
+});
+
 test('an article sharing an experiment slug keeps its own destination', () => {
   const story = post('radio', 9, { experiment: { slug: 'radio' } });
   const choose = lead => selectFooter({

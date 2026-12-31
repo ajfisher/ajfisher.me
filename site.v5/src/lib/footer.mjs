@@ -32,6 +32,8 @@ const schema = z.strictObject({
 
 export const parseFooter = source => schema.parse(parse(source));
 
+const postSubject = post => post.experiment?.slug ?? post.slug;
+
 // A recording and its transcript share a subject, but are distinct links.
 // A transcript in a list needn't hide its recording on the homepage.
 export function selectFooter({
@@ -63,7 +65,8 @@ export function selectFooter({
       if (here === slug) seen.add(item.transcript);
       if (here === slug || here === transcript.uri.slice(0, -1)) continue;
       candidates.set(slug, {
-        ...item, href: `/${slug}/`, subject: item.transcript, post: transcript,
+        ...item, href: `/${slug}/`, subject: postSubject(transcript),
+        post: transcript,
       });
     } else if (item.type === 'experiment') {
       if (onPage.has(slug)) continue;
@@ -86,7 +89,7 @@ export function selectFooter({
     if (!post.featured && (sharesKey || !lead.includes(post.slug))) continue;
     const candidate = {
       type: 'post', label: 'Featured post', title: post.title,
-      subject: post.experiment?.slug ?? post.slug, href: `/${post.uri}`, post,
+      subject: postSubject(post), href: `/${post.uri}`, post,
       ...(!sharesKey && features[post.slug]),
     };
     candidates.set(sharesKey ? post : post.slug, candidate);
