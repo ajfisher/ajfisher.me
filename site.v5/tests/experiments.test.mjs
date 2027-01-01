@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { getRssString } from '@astrojs/rss';
 import {
-  archivePage, experiment, experimentLinks, experimentUrl, homeLists,
+  archivePage, experiment, experimentLinks, experimentUrl, feedItems, homeLists,
   listEntries,
 } from '../src/lib/experiments.mjs';
 import { tagList, tagListings } from '../src/lib/tags.mjs';
@@ -29,6 +30,46 @@ const article = (day, tags, extra = {}) => post(day, {
 
 test('the final link can be retired without breaking Recent', () => {
   assert.deepEqual(experimentLinks('# Only posts remain', String), []);
+});
+
+test('RSS interleaves short links and posts by their original dates', () => {
+  const site = new URL('https://ajfisher.me/');
+  const older = article(1, 'web', { title: 'Older' });
+  const newer = article(13, 'web', { title: 'Newer', featured: true });
+  const items = feedItems([older, newer], links, site);
+  assert.deepEqual(items.map(item => item.link), [
+    'https://ajfisher.me/day-13/',
+    'https://experiments.ajf.io/loops/',
+    'https://ajfisher.me/day-1/',
+  ]);
+  assert.deepEqual(items[1], {
+    title: 'Cabin Loops', description: 'Make a beat.',
+    pubDate: new Date('2026-12-11'), link: 'https://experiments.ajf.io/loops/',
+  });
+});
+
+test('RSS gives a published write-up a new ID and skips drafts', async () => {
+  const site = 'https://ajfisher.me';
+  const story = article(14, 'web', {
+    title: 'How I built it', experiment: project, draft: true,
+  });
+  const render = () => getRssString({
+    title: 'Posts', description: 'Feed', site,
+    items: feedItems([story], links, site),
+  });
+  const before = await render();
+  story.data.draft = false;
+  const after = await render();
+  for (const [xml, url] of [
+    [before, 'https://experiments.ajf.io/loops/'],
+    [after, 'https://ajfisher.me/day-14/'],
+  ]) {
+    assert.equal(xml.match(/<item>/g)?.length, 1);
+    assert.ok(xml.includes(`<link>${url}</link>`));
+    assert.ok(xml.includes(`<guid isPermaLink="true">${url}</guid>`));
+  }
+  assert.doesNotMatch(before, /How I built it/);
+  assert.match(after, /How I built it/);
 });
 
 test('the archive keeps backdated, untagged links in their own period', () => {

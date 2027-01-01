@@ -48,8 +48,24 @@ export function listEntries(posts, links) {
   ].sort((a, b) => b.data.date - a.data.date);
 }
 
+function publishedEntries(posts, links) {
+  return listEntries(posts, links).filter(entry => !entry.data.draft);
+}
+
+export function feedItems(posts, links, site) {
+  // Astro uses the link as the RSS GUID. A later write-up gets its own ID.
+  return publishedEntries(posts, links).map(({ data }) => ({
+    title: data.title,
+    pubDate: data.date,
+    description: data.excerpt ?? '',
+    link: data.uri
+      ? new URL(`/${data.uri}`, site).toString()
+      : experimentUrl(data.experiment.slug),
+  }));
+}
+
 export function homeLists(posts, links) {
-  const entries = listEntries(posts, links).filter(p => !p.data.draft);
+  const entries = publishedEntries(posts, links);
   const featured = entries.filter(p => p.data.featured).slice(0, 3);
   const recent = entries.filter(p => !featured.includes(p)).slice(0, 10);
   return { featured, recent };

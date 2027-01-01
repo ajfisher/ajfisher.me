@@ -105,13 +105,18 @@ other entries from that time. Only articles can lead an archive page.
 
 The link also competes for one of the ten **Recent** places by date. Optional
 comma-separated `tags` put it on existing topic pages. Only articles create
-topic pages. Short links have no article page or feed item.
+topic pages. Short links have no article page.
+
+RSS uses the title, excerpt and original date, and links straight to the
+experiment. Readers may mark a backfilled item as new the first time they
+see its URL.
 
 Publishing an article with the same `experiment.slug` retires the short
-link from the archive, Recent and all topics. The article's date and tags
-take over. Keep the original date in its front matter to preserve its place
-in the archive. Drafts leave the link visible. Once the article is published
-you can remove the old YAML entry.
+link from RSS, the archive, Recent and all topics. The article has its own
+URL and RSS ID so subscribers can receive it as a new post. Its date and
+tags take over. Keep the original date in its front matter to preserve its
+place in the archive. Drafts leave the link visible. Once the article is
+published you can remove the old YAML entry.
 
 ### Optional video
 
