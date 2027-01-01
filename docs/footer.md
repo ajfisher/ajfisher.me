@@ -15,7 +15,7 @@ or slashes. The first eligible item wins.
 | Let featured posts take over automatically | `lead: [featured]` |
 | Promote Sydney, then try a post before Redshift | `lead: [aiesyd26, featured, redshift]` |
 | Give one article a turn | `lead: [qantas-breach-toxic-waste, featured]` |
-| Run Wrongwave everywhere | `lead: [wrongwave]` |
+| Lead with Hearthvale where eligible | `lead: [hearthvale, featured]` |
 
 **Order matters.** With `lead: [aiesyd26, redshift, featured]`, the
 [homepage](https://ajfisher.me/#footer) promotes Sydney. On the
@@ -40,7 +40,9 @@ slots. A post entry in `features` only changes its appearance.
 - Supporting links try to include one of each kind across the whole footer.
   They try a talk, an experiment and a featured post in that order, skipping
   the lead's kind. Talks and experiments follow **`features` order**. To show
-  Redshift alongside Sydney, move its entry above Wrongwave in `features`.
+  Redshift alongside Sydney, move its entry above Hearthvale in `features`.
+- The footer skips experiments already shown on the page. When Hearthvale
+  is in the list, Redshift takes its place in the supporting links.
 - To retire a talk or experiment completely, remove it from both `lead` and
   `features`. If no lead matches, even with `lead: []`, the footer tries a
   featured post and then the first available item. It fills gaps with other

@@ -34,11 +34,11 @@ features:
     layout: after-hours
     until: '2027-01-01T00:00:00+11:00'
 
-  wrongwave:
+  hearthvale:
     type: experiment
-    title: Wrongwave FM
+    title: Hearthvale
     label: Have a play
-    description: Pirate radio from three parallel Melbournes.
+    description: Follow a family through generations of village life.
     layout: after-hours
 
   redshift:
