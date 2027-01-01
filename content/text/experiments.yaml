@@ -1,0 +1,33 @@
+# Links for RSS, the archive, Recent and existing topics. Tags are optional.
+# Use the original release date when adding older work.
+# A published post with the same experiment slug takes over.
+overclock:
+  video:
+    wide: /video/overclock.mp4
+    duration: '2:07'
+    caption: 'Content warning: Flashing lights, movement and volume changes.'
+  title: Overclock
+  date: 2026-12-14
+  tags: creative coding, generative ai
+  excerpt: >-
+    Getting back to my teenage demo roots to put the new Astra model
+    through its paces. Fly over the Yarra to some synth music. You can
+    take the controls or just sit back and watch it play out.
+    Contains flashing lights.
+
+cabin-loops:
+  title: Cabin Loops
+  date: 2026-12-11
+  tags: creative coding, web
+  excerpt: >-
+    A quickfire experiment to make a web-based pocket sequencer to play
+    with during flights that can work fully offline.
+
+godbelly:
+  title: Godbelly
+  date: 2026-11-19
+  tags: creative coding, gaming, generative ai
+  excerpt: >-
+    Testing the first Astra drop and its ability to make one-shot 3D games.
+    A god came along and ate the moon and your job is to fly inside the beast
+    and get it back. Mind the teeth.

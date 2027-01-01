@@ -5,6 +5,8 @@ import { Icon } from 'astro-icon/components';
 import humanize from 'humanize-plus';
 
 import { longDate, imageTransform } from '../lib/utils.mjs';
+import PlayExperiment from './PlayExperiment.astro';
+import WatchExperiment from './WatchExperiment.astro';
 
 const {
   title: rawTitle = "This is a title",
@@ -19,16 +21,19 @@ const {
   readingTime = 0,
   wordCount = 0,
   postCount = 0,
+  experimentCount = 0,
   isFeatured = false,
   draft = false,
   uri,
+  experiment,
 } = Astro.props;
 
 const Heading = isFeatured ? 'h2' : 'h1';
 const title = rawTitle.trim();
 const addStop = !/[.!?…]$/.test(title);
+const articles = `${postCount} ${humanize.pluralize(postCount, 'article')}`;
 ---
-<header>
+<header class:list={{ experiment }}>
   <div class="art">
     {featureimage && (
       <Image src={imageTransform(featureimage)} priority alt=""
@@ -39,7 +44,7 @@ const addStop = !/[.!?…]$/.test(title);
   <div class="wrapper">
     <div>
       <div class="title-block">
-        {draft ? <p>Local draft</p> : isFeatured && <p>Featured post</p>}
+        {draft ? <p>Local draft</p> : isFeatured && !experiment && <p>Featured post</p>}
         <Heading class:list={{ enlarge: largetitle, shrink: smalltitle }}>
           {isFeatured
             ? <a href={`/${uri}`} class:list={{ 'full-stop': addStop }}>{title}</a>
@@ -63,8 +68,17 @@ const addStop = !/[.!?…]$/.test(title);
         {postCount > 0 && (
           <span>
             <Icon name="fa7-regular:newspaper"/>
-            Read {postCount} {humanize.pluralize(postCount, "article")} in this topic
+            {experimentCount > 0
+              ? `${articles} and ${experimentCount} ` +
+                humanize.pluralize(experimentCount, 'experiment')
+              : `Read ${articles} in this topic`}
           </span>
+        )}
+        {experiment && (
+          <div class="actions">
+            <PlayExperiment {experiment} />
+            {experiment.video && <WatchExperiment {experiment} />}
+          </div>
         )}
       </div>
     </div>
@@ -74,6 +88,21 @@ const addStop = !/[.!?…]$/.test(title);
   header {
     background: var(--surface);
     border-bottom: 1px solid var(--rule);
+
+    &.experiment {
+      .wrapper { padding-bottom: 2.25rem }
+      .details { margin-top: 1.15rem }
+
+      @media (max-width: 820px) {
+        .wrapper { padding-bottom: 1.6rem }
+        .art:has(img) { height: clamp(25rem, 47vw, 41rem) }
+      }
+
+      @media (max-width: 540px) {
+        .art:has(img) { height: auto; aspect-ratio: 1.75 }
+        .title-block { margin-top: -4rem }
+      }
+    }
 
     .art {
       height: clamp(30rem, min(47vw, 56vh), 68rem);
@@ -170,6 +199,24 @@ const addStop = !/[.!?…]$/.test(title);
       color: var(--muted);
 
       &:not(:empty) { margin-top: 1.8rem }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0 1.9rem;
+
+        @media (min-width: 1120px) {
+          &::before {
+            content: "";
+            width: 1px;
+            height: 1.6rem;
+            background: color-mix(in srgb, var(--muted) 38%, transparent);
+          }
+        }
+
+        @media (width < 1120px) { flex-basis: 100% }
+      }
 
       span {
         display: flex;

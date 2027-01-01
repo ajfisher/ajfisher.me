@@ -93,6 +93,42 @@ test('either experiment can lead without featuring a second experiment', () => {
   }
 });
 
+test('a visible card or article suppresses its experiment in the footer', () => {
+  const experiment = { slug: 'radio', title: 'Radio' };
+  for (const entry of [{ experiment }, post('story', 9, { experiment })]) {
+    const items = selectFooter({
+      config, path: '/', posts, shownPosts: [{ data: entry }],
+    });
+    assert.equal(items.find(item => item.type === 'experiment').subject, 'race');
+  }
+});
+
+test('a recording, transcript and experiment share one footer slot', () => {
+  const transcript = post('transcript', 7, { experiment: { slug: 'radio' } });
+  const entries = posts.map(p => p.slug === transcript.slug ? transcript : p);
+  for (const lead of ['sydney', 'featured', 'radio']) {
+    const items = selectFooter({
+      config: { ...config, lead: [lead] }, path: '/', posts: entries,
+    });
+    assert.equal(items.length, 3);
+    assert.equal(items[0].subject, 'radio');
+    assert.equal(items.filter(item => item.subject === 'radio').length, 1);
+    assert.equal(items.filter(item => item.post === transcript).length,
+      lead === 'radio' ? 0 : 1);
+  }
+});
+
+test('an article sharing an experiment slug keeps its own destination', () => {
+  const story = post('radio', 9, { experiment: { slug: 'radio' } });
+  const choose = lead => selectFooter({
+    config: { ...config, lead }, posts: [...posts, story], path: '/',
+  });
+  assert.equal(choose(['radio'])[0].href, 'https://experiments.ajf.io/radio/');
+  const items = choose(['featured']);
+  assert.equal(items[0].href, '/' + story.uri);
+  assert.equal(items.filter(item => item.subject === 'radio').length, 1);
+});
+
 test('an expired experiment leaves both slots at the specified instant', () => {
   const seasonal = parseFooter(`
     lead: [tree, sydney, radio]

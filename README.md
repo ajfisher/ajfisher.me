@@ -25,6 +25,13 @@ Start the development server with:
 make dev
 ```
 
+## Experiments
+
+Add a direct link to [experiments.yaml](content/text/experiments.yaml) or
+add an `experiment` block to a normal article. The
+[authoring guide](site.v5/README.md#experiments) covers both options and
+portrait and widescreen video.
+
 ## Footer
 
 Edit [footer.yaml](content/text/footer.yaml) to choose what leads. Put

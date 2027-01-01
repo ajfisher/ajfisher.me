@@ -3,7 +3,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { pageUri, postUri } from './lib/content-route.mjs';
-import { slugifyTag } from './lib/utils.mjs';
+import { experiment } from './lib/experiments.mjs';
+import { tagList } from './lib/tags.mjs';
 
 const imagePosition = z.string()
   .regex(/^(?:100|\d{1,2})% (?:100|\d{1,2})%$/)
@@ -46,18 +47,7 @@ const buildBaseSchema = (image) => z.object({
   wordCount: z.number().optional().default(0),
   readingTime: z.number().optional().default(0),
 
-  // Convert "tag1, tag2" into ["tag1", "tag2"]
-  tags: z.string()
-    .default('')
-    .transform(val =>
-      val.split(',')
-        .map(t => t.trim())
-        .filter(Boolean)
-        .map(tag => ({
-          name: tag,
-          slug: slugifyTag(tag),
-        }))
-    ),
+  tags: tagList,
 });
 
 // Injected by the local-drafts integration for the current Astro command.
@@ -68,12 +58,12 @@ const markdown = (collection) => glob({
 
 const posts = defineCollection({
   loader: markdown('posts'),
-  schema: ({ image }) => buildBaseSchema(image).transform((data) => {
-    return {
-      ...data,
-      uri: postUri(data.date, data.slug)
-    };
-  }),
+  schema: ({ image }) => buildBaseSchema(image).extend({
+    experiment: experiment.optional(),
+  }).transform(data => ({
+    ...data,
+    uri: postUri(data.date, data.slug),
+  })),
 });
 
 const pages = defineCollection({

@@ -1,0 +1,151 @@
+---
+import { Icon } from 'astro-icon/components';
+import PlayExperiment from './PlayExperiment.astro';
+
+const { experiment, overlay = false } = Astro.props;
+const { title, video } = experiment;
+const { wide, portrait, duration, caption } = video;
+---
+<a class:list={['watch', { overlay }]} data-watch href={wide ?? portrait}
+  aria-label={`Watch ${title}, ${duration}`}>
+  <span>
+    <Icon name="fa7-solid:play" aria-hidden="true" />
+    Watch <small>{duration}</small>
+  </span>
+</a>
+<dialog aria-label={`Watch ${title}`}>
+  <div class="bar">
+    <strong>{title} <small>{duration}</small></strong>
+    <form method="dialog">
+      <button aria-label="Close video">
+        <Icon name="fa7-solid:xmark" aria-hidden="true" />
+      </button>
+    </form>
+  </div>
+  <video controls muted playsinline preload="none" aria-label={caption || title}
+    data-wide={wide} data-portrait={portrait}></video>
+  <p hidden role="status">Video unavailable. You can still play below.</p>
+  <div class="info">
+    {caption && <p>{caption}</p>}
+    <PlayExperiment {experiment} />
+  </div>
+</dialog>
+
+<script>
+  import { initWatch } from '../lib/experiment-player.mjs';
+  document.querySelectorAll('[data-watch]').forEach(initWatch);
+</script>
+
+<style>
+  .watch {
+    display: flex;
+    align-items: center;
+    min-height: 4.4rem;
+    font: 650 1.56rem/1.1 var(--heading-font-family);
+    letter-spacing: -.02em;
+    text-decoration: none;
+
+    span { display: flex; align-items: center; gap: .6rem }
+    svg { font-size: 1.15rem }
+    small { font-size: 1.44rem; font-weight: 540 }
+    &:is(:hover, :focus-visible) { text-decoration: underline }
+
+    &.overlay {
+      position: absolute;
+      z-index: 2;
+      bottom: .75rem;
+      left: 0;
+      color: #251f22;
+      font-size: 1.5rem;
+      font-weight: 750;
+      text-decoration: none;
+
+      span {
+        padding: .82rem 1.35rem .82rem 1.15rem;
+        border-radius: 0 .5rem .5rem 0;
+        background: #ffbfd7;
+      }
+      svg { color: #b5114e }
+      small { color: #70243e; font-size: 1.37rem; font-weight: 610 }
+      &:is(:hover, :focus-visible) span {
+        background: #fff5f8;
+        color: #ad134d;
+      }
+      &:focus-visible { outline-offset: -.3rem }
+    }
+  }
+
+  dialog {
+    color-scheme: dark;
+    background: #252225;
+    color: #fff8fa;
+    font: 550 1.5rem/1.4 var(--heading-font-family);
+    border: 0;
+    border-radius: var(--image-radius);
+    padding: 0;
+    width: min(94vw, 100rem);
+    max-height: 94dvh;
+    overscroll-behavior: contain;
+
+    &::backdrop { background: #100e10d9 }
+    &:not([open]) { display: none }
+    :global(a) { color: #ff96bc }
+
+    .bar, .info {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem 1.5rem;
+    }
+
+    strong {
+      padding-left: 3rem;
+      background: url('../assets/experiments-mark.svg') left center / 2rem no-repeat;
+      font-size: 2rem;
+      letter-spacing: -.025em;
+    }
+    small {
+      margin-left: .6rem;
+      font-size: 1.45rem;
+      font-weight: 510;
+      color: #d7cbd0;
+    }
+    button {
+      font-size: 1.8rem;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid #776b72;
+      border-radius: 50%;
+      width: 4.4rem;
+      height: 4.4rem;
+      &:hover { border-color: #ff96bc }
+    }
+    .info { flex-wrap: wrap }
+    p { margin: 0; max-width: 52ch }
+    [role="status"] { padding: 2rem }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(94dvh - 16rem);
+      background: #131113;
+      object-fit: contain;
+    }
+    &[data-cut="portrait"] {
+      width: min(94vw, 36dvh + 2rem, 47rem);
+      video {
+        aspect-ratio: 9 / 16;
+        max-height: min(64dvh, 94dvh - 22rem);
+      }
+    }
+    @media (max-height: 540px) {
+      .bar, .info { padding-block: .25rem }
+      .info { justify-content: end }
+      .info p { display: none }
+      video { max-height: calc(94dvh - 10rem) }
+      &[data-cut="portrait"] { width: min(94vw, 40rem) }
+      &[data-cut="portrait"] video { max-height: calc(94dvh - 10rem) }
+    }
+  }
+</style>

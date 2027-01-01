@@ -7,10 +7,11 @@ const {
   compact = false,
 } = Astro.props;
 
-const resolvedItems = items.map(mergeEntryData);
+const resolvedItems = Array.from(items, mergeEntryData);
+const mixed = !compact && resolvedItems.some(item => item.experiment);
 
 ---
-<ul>
+<ul class:list={{ mixed }}>
   {resolvedItems.map((item) => (
     <ListItem {...item} compact={compact} />
   ))}
@@ -26,6 +27,12 @@ const resolvedItems = items.map(mergeEntryData);
 
     @media (min-width: 601px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      &.mixed {
+        --action-height: 4.4rem;
+        --action-margin: auto;
+        row-gap: 3.5rem;
+      }
     }
   }
 </style>

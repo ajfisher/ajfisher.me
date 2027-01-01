@@ -6,6 +6,7 @@ export const mergeEntryData = (entry) => {
   return {
     ...entry.data,
     ...frontmatter,
+    experiment: entry.data.experiment,
     featureimage: entry.data.featureimage ?? frontmatter.featureimage,
     listimage: entry.data.listimage ?? frontmatter.listimage,
   };
