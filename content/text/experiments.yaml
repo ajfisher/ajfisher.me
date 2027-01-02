@@ -1,6 +1,15 @@
 # Links for RSS, the archive, Recent and existing topics. Tags are optional.
 # Use the original release date when adding older work.
 # A published post with the same experiment slug takes over.
+hearthvale:
+  title: Hearthvale
+  date: 2027-01-01
+  tags: creative coding, gaming
+  excerpt: >-
+    Pick a spot for a medieval village then leave the villagers to build their
+    lives. Follow someone to work, meet their family and see how their
+    grandchildren make the place over time.
+
 overclock:
   video:
     wide: /video/overclock.mp4
