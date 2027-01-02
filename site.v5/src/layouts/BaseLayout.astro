@@ -177,6 +177,13 @@ const structuredDataJson = structuredData
         </script>
       </Fragment>
     )}
+    <script>
+      import { observeSelections } from '../lib/experiment-selection.mjs';
+
+      if (import.meta.env.PROD && location.origin === 'https://ajfisher.me') {
+        observeSelections(document, window);
+      }
+    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#article">Skip to content</a>
