@@ -29,7 +29,7 @@ features:
   evergreen:
     type: experiment
     title: Evergreen
-    label: Have a play
+    label: Decorate
     description: Start decorating a Christmas tree and send it to a mate to finish.
     layout: after-hours
     until: '2027-01-01T00:00:00+11:00'
@@ -38,13 +38,13 @@ features:
     type: experiment
     title: Hearthvale
     label: Have a play
-    description: Follow a family through generations of village life.
+    description: Follow the lives of a simulated village through generations.
     layout: after-hours
 
   redshift:
     type: experiment
     title: Redshift
-    label: Have a play
+    label: Race Melbourne
     description: Kings Way to Melbourne Airport in six minutes?
     layout: after-hours
 
